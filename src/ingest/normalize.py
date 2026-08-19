@@ -331,16 +331,31 @@ def main() -> None:
     repairs = 0
 
     print(f"Normalizing {len(profiles)} profiles with {MODEL}...")
+    stopped_early = None
     for i, p in enumerate(profiles, 1):
-        card, was_repaired = normalize_profile(
-            cache, client, taxonomy, p["profile_id"], p["raw_profile_text"],
-            p.get("gender", "Prefer not to say")
-        )
+        try:
+            card, was_repaired = normalize_profile(
+                cache, client, taxonomy, p["profile_id"], p["raw_profile_text"],
+                p.get("gender", "Prefer not to say")
+            )
+        except anthropic.APIStatusError as e:
+            # A spend cap, rate limit or outage must not discard the work
+            # already done. Everything completed is cached, but the cards only
+            # reach disk if we write them -- so stop cleanly and save.
+            stopped_early = f"{type(e).__name__} at {p['profile_id']}: {e}"
+            print(f"\n  STOPPED at {i}/{len(profiles)}: {e}")
+            print(f"  Keeping the {len(cards)} cards completed so far.")
+            break
         cards.append(card)
         checks.append(compare_to_truth(card, p))
         repairs += was_repaired
         if i % 25 == 0 or i == len(profiles):
             print(f"  {i}/{len(profiles)}  (cache {cache.stats.hits}h/{cache.stats.misses}m)")
+
+    if not cards:
+        print("No cards produced; nothing written.")
+        cache.close()
+        return
 
     args.out.write_text(
         json.dumps([c.model_dump() for c in cards], indent=2, ensure_ascii=False)
@@ -368,6 +383,13 @@ def main() -> None:
 
     cost = sum(u.cost_usd for u in cache.stats.usage_by_node.values())
     print(f"\nLLM calls: {cache.stats.total} ({cache.stats.hits} cached) | cost: ${cost:.2f}")
+    if stopped_early:
+        print(
+            f"\nIncomplete: {len(cards)}/{len(profiles)} profiles.\n"
+            f"  Reason: {stopped_early}\n"
+            f"  Everything above is cached -- re-running resumes for free and\n"
+            f"  only bills the profiles that never completed."
+        )
     cache.close()
 
 
