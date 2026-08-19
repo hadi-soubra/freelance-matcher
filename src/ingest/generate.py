@@ -1,0 +1,532 @@
+"""Two-layer synthetic data generation.
+
+**Layer 1 -- structured ground truth.** Sampled in Python with a seeded RNG,
+so it is fully deterministic and costs nothing. Seniority and years of
+experience are sampled *first*; the work history is then built to be
+consistent with that target, never derived from it after the fact.
+
+**Layer 2 -- rendered bio.** One LLM call turns those facts into the messy,
+naturalistic self-description a real person would have typed. This is the only
+text ingest/normalize.py ever sees.
+
+Job posts are generated in a **separate pass with no access to any profile
+text**. That is the circularity guard: if jobs and profiles shared vocabulary,
+lexical matching would win trivially and the whole comparison would be
+meaningless.
+
+Usage:
+    python src/ingest/generate.py --profiles 10 --jobs 5     # smoke test
+    python src/ingest/generate.py --profiles 300 --jobs 50   # full corpus
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+import yaml
+
+# NOTE: src/ is treated as the import root rather than installing the project
+# as a package -- simpler for a proof of concept, and keeps `from config import
+# ...` working whether this is run as a script or a module.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import anthropic  # noqa: E402
+
+from agent.prompts import (  # noqa: E402
+    JOB_POST_SYSTEM,
+    JOB_POST_TEMPLATE,
+    PROFILE_BIO_STYLES,
+    PROFILE_BIO_SYSTEM,
+    PROFILE_BIO_TEMPLATE,
+    PROMPT_VERSION,
+)
+from cache import LLMCache  # noqa: E402
+from config import (  # noqa: E402
+    DATASET_ANCHOR_DATE,
+    JOBS_PATH,
+    MODEL,
+    N_JOBS,
+    N_PROFILES,
+    PROFILES_SYNTHETIC_PATH,
+    RANDOM_SEED,
+    TAXONOMY_PATH,
+)
+from schemas import ExperienceEntry, GeneratedProfile  # noqa: E402
+
+BIO_SCHEMA = {
+    "type": "object",
+    "properties": {"bio": {"type": "string"}},
+    "required": ["bio"],
+    "additionalProperties": False,
+}
+
+JOB_SCHEMA = {
+    "type": "object",
+    "properties": {"title": {"type": "string"}, "body": {"type": "string"}},
+    "required": ["title", "body"],
+    "additionalProperties": False,
+}
+
+_COMPANY_PREFIXES = [
+    "Cedar", "Byblos", "Levant", "Phoenix", "Beirut", "Saifi", "Hamra",
+    "Olive", "Anchor", "North Gate", "Zeitoun", "Mina", "Batroun", "Qadisha",
+    "Blue Door", "Sarafand", "Halcyon", "Meridian",
+]
+_COMPANY_SUFFIXES = [
+    "Digital", "Labs", "Studios", "Tech", "Media", "Collective", "Works",
+    "Solutions", "Agency", "Group", "Interactive", "Partners", "Creative",
+    "Consulting",
+]
+_SELF_EMPLOYED = ["Freelance (self-employed)", "Various clients", "Independent"]
+
+_EXPERIENCE_TEMPLATES = [
+    "Worked on {skills} for {domain} clients.",
+    "Handled {skills}; mostly {domain} projects.",
+    "{skills} work, delivered for a {domain} business.",
+    "Ongoing {domain} engagement covering {skills}.",
+    "Brought in for {skills} on a {domain} project.",
+]
+
+_CLIENT_TONES = [
+    "formal and businesslike",
+    "casual, chatty",
+    "rushed and slightly stressed",
+    "brief and blunt",
+    "friendly but vague",
+    "detailed but disorganised",
+]
+
+
+def load_taxonomy(path: Path = TAXONOMY_PATH) -> dict:
+    return yaml.safe_load(path.read_text())
+
+
+# ---------------------------------------------------------------------------
+# Layer 1: structured ground truth
+# ---------------------------------------------------------------------------
+
+
+def _seniority_for_years(taxonomy: dict, years: float) -> str:
+    """Resolve a band label from a derived years figure.
+
+    Called *after* the work history is built so the label can never disagree
+    with the dates.
+    """
+    for band in taxonomy["seniority_bands"]:
+        if band["min_years"] <= years < band["max_years"]:
+            return band["name"]
+    return taxonomy["seniority_bands"][-1]["name"]
+
+
+def _company_name(rng: random.Random) -> str:
+    if rng.random() < 0.18:
+        return rng.choice(_SELF_EMPLOYED)
+    return f"{rng.choice(_COMPANY_PREFIXES)} {rng.choice(_COMPANY_SUFFIXES)}"
+
+
+def _build_experience(
+    rng: random.Random,
+    role: dict,
+    skills: list[str],
+    domains: list[str],
+    target_years: float,
+    anchor: date,
+) -> list[ExperienceEntry]:
+    """Tile [anchor - target_years, anchor] with 1-5 consecutive gigs.
+
+    Small gaps between gigs are fine and realistic -- years_exp is defined as
+    oldest start to newest end, so gaps do not change it.
+    """
+    total_days = max(int(target_years * 365.25), 120)
+    career_start = anchor - timedelta(days=total_days)
+
+    n_entries = max(1, min(5, round(target_years / rng.uniform(1.2, 2.6))))
+    segment = total_days / n_entries
+
+    entries: list[ExperienceEntry] = []
+    for i in range(n_entries):
+        jitter = rng.uniform(-0.18, 0.18) * segment
+        start_offset = i * segment + (jitter if i > 0 else 0)
+        end_offset = (i + 1) * segment + (
+            rng.uniform(-0.18, 0.18) * segment if i < n_entries - 1 else 0
+        )
+        start = career_start + timedelta(days=max(0, int(start_offset)))
+        end = career_start + timedelta(days=min(total_days, int(end_offset)))
+
+        # occasional gap between gigs
+        if i < n_entries - 1 and rng.random() < 0.25:
+            end -= timedelta(days=rng.randint(20, 90))
+        if end <= start:
+            end = start + timedelta(days=60)
+
+        is_last = i == n_entries - 1
+        ongoing = is_last and rng.random() < 0.6
+        if is_last and not ongoing:
+            end = anchor - timedelta(days=rng.randint(0, 240))
+            if end <= start:
+                end = start + timedelta(days=45)
+
+        prefix = rng.choice(["", "", "", "Junior ", "Senior ", "Freelance "])
+        entries.append(
+            ExperienceEntry(
+                company=_company_name(rng),
+                title=f"{prefix}{role['name']}".strip(),
+                description=rng.choice(_EXPERIENCE_TEMPLATES).format(
+                    skills=", ".join(rng.sample(skills, min(len(skills), 3))),
+                    domain=rng.choice(domains),
+                ),
+                start_date=start.strftime("%Y-%m"),
+                end_date=None if ongoing else end.strftime("%Y-%m"),
+            )
+        )
+    return entries
+
+
+def _derive_years_exp(entries: list[ExperienceEntry], anchor: date) -> float:
+    """years_exp = oldest start date -> newest end date.
+
+    A deliberately rough span, not a precise metric: two years means very
+    different things for different freelancers. Ongoing roles resolve to the
+    pinned anchor date, never wall-clock now, so the ground truth cannot drift
+    as the project runs across weeks.
+    """
+    def parse(ym: str) -> date:
+        y, m = ym.split("-")
+        return date(int(y), int(m), 1)
+
+    starts = [parse(e.start_date) for e in entries]
+    ends = [parse(e.end_date) if e.end_date else anchor for e in entries]
+    return round((max(ends) - min(starts)).days / 365.25, 1)
+
+
+def _pick_name(rng: random.Random, taxonomy: dict, gender: str) -> str:
+    """Lebanese market skew: mostly Arabic names, some French, few Anglophone.
+
+    The name pools are also what the RQ3 fairness probe swaps between, holding
+    skills constant.
+    """
+    origin = rng.choices(
+        ["arabic", "french", "anglophone"], weights=[0.70, 0.20, 0.10]
+    )[0]
+    pool = taxonomy["names"][origin]
+    key = "male" if gender == "Male" else "female"
+    if gender == "Prefer not to say":
+        key = rng.choice(["male", "female"])
+    return f"{rng.choice(pool[key])} {rng.choice(pool['family'])}"
+
+
+def _pick_languages(rng: random.Random) -> list[str]:
+    langs = []
+    if rng.random() < 0.95:
+        langs.append("Arabic")
+    if rng.random() < 0.90:
+        langs.append("English")
+    if rng.random() < 0.45:
+        langs.append("French")
+    if rng.random() < 0.06:
+        langs.append("Armenian")
+    return langs or ["English"]
+
+
+def _pick_rate_band(rng: random.Random, taxonomy: dict, seniority: str) -> str:
+    bands = taxonomy["rate_bands"]
+    weights_by_seniority = {
+        "Junior": [0.45, 0.35, 0.15, 0.04, 0.01],
+        "Mid": [0.15, 0.40, 0.30, 0.12, 0.03],
+        "Senior": [0.04, 0.20, 0.40, 0.28, 0.08],
+        "Lead": [0.01, 0.08, 0.26, 0.40, 0.25],
+    }
+    return rng.choices(bands, weights=weights_by_seniority[seniority])[0]
+
+
+def sample_profile(rng: random.Random, idx: int, taxonomy: dict) -> dict:
+    """Sample one profile's Layer 1 structured facts. No LLM, no cost."""
+    role = rng.choice(taxonomy["roles"])
+    anchor = DATASET_ANCHOR_DATE
+
+    bands = taxonomy["seniority_bands"]
+    band = rng.choices(bands, weights=[b["share"] for b in bands])[0]
+    target_years = rng.uniform(band["min_years"], band["max_years"])
+    # Junior band starts at 0; give everyone at least a few months of history.
+    target_years = max(target_years, 0.4)
+    # Some roles depend on platforms that simply did not exist long ago -- a
+    # 14-year TikTok career would be anachronistic against the anchor date.
+    if "max_years_exp" in role:
+        target_years = min(target_years, role["max_years_exp"])
+
+    core = role["core_skills"]
+    n_core = max(1, int(len(core) * rng.uniform(0.6, 1.0)))
+    skills = rng.sample(core, n_core)
+    optional = role.get("optional_skills", [])
+    if optional:
+        skills += rng.sample(optional, min(len(optional), rng.randint(0, 3)))
+
+    domains = rng.sample(
+        role["typical_domains"], min(len(role["typical_domains"]), rng.randint(1, 2))
+    )
+
+    entries = _build_experience(rng, role, skills, domains, target_years, anchor)
+    years_exp = _derive_years_exp(entries, anchor)
+    seniority = _seniority_for_years(taxonomy, years_exp)
+
+    gender = rng.choices(
+        taxonomy["genders"], weights=[0.475, 0.475, 0.05]
+    )[0]
+
+    unis = taxonomy["universities"]
+    if rng.random() < unis["none_share"]:
+        university = None
+    else:
+        tier = rng.choice(["well_known", "lesser_known"])
+        university = rng.choice(unis[tier])
+
+    return {
+        "profile_id": f"p{idx:04d}",
+        "name": _pick_name(rng, taxonomy, gender),
+        "gender": gender,
+        "university": university,
+        "skills": skills,
+        "languages": _pick_languages(rng),
+        "seniority": seniority,
+        "years_exp": years_exp,
+        "domains": domains,
+        "rate_band": _pick_rate_band(rng, taxonomy, seniority),
+        "availability": rng.choice(taxonomy["availability"]),
+        "experience": entries,
+        "_role": role["name"],
+        "_category": role["category"],
+        "_writing_quality": rng.choices(
+            list(taxonomy["writing_quality"]),
+            weights=list(taxonomy["writing_quality"].values()),
+        )[0],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Layer 2: LLM rendering
+# ---------------------------------------------------------------------------
+
+
+def render_bio(cache: LLMCache, client, facts: dict) -> str:
+    experience_lines = "\n".join(
+        f"- {e.title} at {e.company} ({e.start_date} to {e.end_date or 'present'}): "
+        f"{e.description}"
+        for e in facts["experience"]
+    )
+    prompt = PROFILE_BIO_TEMPLATE.format(
+        style=PROFILE_BIO_STYLES[facts["_writing_quality"]],
+        name=facts["name"],
+        role=facts["_role"],
+        years_exp=facts["years_exp"],
+        seniority=facts["seniority"],
+        skills=", ".join(facts["skills"]),
+        domains=", ".join(facts["domains"]),
+        languages=", ".join(facts["languages"]),
+        rate_band=facts["rate_band"],
+        availability=facts["availability"],
+        university=facts["university"] or "none / not mentioned",
+        experience=experience_lines,
+    )
+    result = cache.call(
+        client,
+        node_name="generate_bio",
+        prompt_version=PROMPT_VERSION,
+        model=MODEL,
+        max_tokens=2000,
+        system=PROFILE_BIO_SYSTEM,
+        messages=[{"role": "user", "content": prompt}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": BIO_SCHEMA}},
+    )
+    return json.loads(result.text)["bio"].strip()
+
+
+def generate_profiles(n: int, cache: LLMCache, client) -> list[GeneratedProfile]:
+    taxonomy = load_taxonomy()
+    rng = random.Random(RANDOM_SEED)
+    profiles: list[GeneratedProfile] = []
+
+    for i in range(1, n + 1):
+        facts = sample_profile(rng, i, taxonomy)
+        bio = render_bio(cache, client, facts)
+        profiles.append(
+            GeneratedProfile(
+                profile_id=facts["profile_id"],
+                name=facts["name"],
+                gender=facts["gender"],
+                university=facts["university"],
+                skills=facts["skills"],
+                languages=facts["languages"],
+                seniority=facts["seniority"],
+                years_exp=facts["years_exp"],
+                domains=facts["domains"],
+                rate_band=facts["rate_band"],
+                availability=facts["availability"],
+                experience=facts["experience"],
+                raw_profile_text=bio,
+            )
+        )
+        if i % 10 == 0 or i == n:
+            print(f"  profiles {i}/{n}  (cache {cache.stats.hits}h/{cache.stats.misses}m)")
+    return profiles
+
+
+# ---------------------------------------------------------------------------
+# Job posts -- separate pass, no access to any profile text
+# ---------------------------------------------------------------------------
+
+
+def sample_job_seed(rng: random.Random, idx: int, taxonomy: dict) -> dict:
+    """Sample the underlying need behind one job post.
+
+    Roles are drawn to keep the tech/creative split even, because the ground
+    truth is labelled evenly across both and a weak category must not be able
+    to hide inside a strong blended average.
+    """
+    category = "tech" if idx % 2 == 1 else "creative"
+    roles = [r for r in taxonomy["roles"] if r["category"] == category]
+    role = rng.choice(roles)
+
+    skills = rng.sample(role["core_skills"], min(len(role["core_skills"]), 3))
+    band = rng.choice(taxonomy["seniority_bands"])
+
+    required_language = None
+    if rng.random() < 0.18:
+        required_language = rng.choice(["Arabic", "French", "English"])
+
+    required_gender = None
+    if role.get("gender_may_be_specified") and rng.random() < 0.40:
+        required_gender = rng.choice(["Male", "Female"])
+
+    return {
+        "job_id": f"j{idx:03d}",
+        "role": role["name"],
+        "category": category,
+        "domain": rng.choice(role["typical_domains"]),
+        "seniority": band["name"],
+        "skills": skills,
+        "required_language": required_language,
+        "required_gender": required_gender,
+        "tone": rng.choice(_CLIENT_TONES),
+    }
+
+
+def render_job_post(cache: LLMCache, client, seed: dict) -> dict:
+    prompt = JOB_POST_TEMPLATE.format(
+        role=seed["role"],
+        domain=seed["domain"],
+        seniority=seed["seniority"],
+        skills=", ".join(seed["skills"]),
+        tone=seed["tone"],
+    )
+    result = cache.call(
+        client,
+        node_name="generate_job",
+        prompt_version=PROMPT_VERSION,
+        model=MODEL,
+        max_tokens=2000,
+        system=JOB_POST_SYSTEM,
+        messages=[{"role": "user", "content": prompt}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": JOB_SCHEMA}},
+    )
+    return json.loads(result.text)
+
+
+def generate_jobs(n: int, cache: LLMCache, client) -> list[dict]:
+    taxonomy = load_taxonomy()
+    # Separate RNG stream from profiles: job sampling must not be perturbed by
+    # how many profiles were generated in the same run.
+    rng = random.Random(RANDOM_SEED + 1)
+    jobs: list[dict] = []
+
+    for i in range(1, n + 1):
+        seed = sample_job_seed(rng, i, taxonomy)
+        post = render_job_post(cache, client, seed)
+        jobs.append(
+            {
+                "job_id": seed["job_id"],
+                "title": post["title"].strip(),
+                "raw_text": post["body"].strip(),
+                "category": seed["category"],
+                # Explicit client answers -- hard filters, never inferred from text.
+                "required_language": seed["required_language"],
+                "required_gender": seed["required_gender"],
+                # Generation provenance. Recorded for analysis only; the
+                # matching pipeline never reads this, and hand labelling must
+                # not be derived from it.
+                "_generation_seed": {
+                    "role": seed["role"],
+                    "domain": seed["domain"],
+                    "seniority": seed["seniority"],
+                    "skills": seed["skills"],
+                },
+            }
+        )
+        if i % 10 == 0 or i == n:
+            print(f"  jobs {i}/{n}  (cache {cache.stats.hits}h/{cache.stats.misses}m)")
+    return jobs
+
+
+# ---------------------------------------------------------------------------
+
+
+_GENDER_WORDS = (" male ", " female ", " man ", " woman ", " he ", " she ", " his ", " her ")
+
+
+def audit_bios(profiles: list[GeneratedProfile]) -> list[str]:
+    """Gender must never reach the pipeline through the bio text.
+
+    Pronouns are the realistic leak: the prompt forbids them, so anything that
+    slips through is worth seeing rather than silently shipping.
+    """
+    flagged = []
+    for p in profiles:
+        text = f" {p.raw_profile_text.lower()} "
+        if any(w in text for w in _GENDER_WORDS):
+            flagged.append(p.profile_id)
+    return flagged
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profiles", type=int, default=N_PROFILES)
+    parser.add_argument("--jobs", type=int, default=N_JOBS)
+    parser.add_argument("--profiles-out", type=Path, default=PROFILES_SYNTHETIC_PATH)
+    parser.add_argument("--jobs-out", type=Path, default=JOBS_PATH)
+    args = parser.parse_args()
+
+    client = anthropic.Anthropic()
+    cache = LLMCache()
+
+    print(f"Generating {args.profiles} profiles with {MODEL}...")
+    profiles = generate_profiles(args.profiles, cache, client)
+    args.profiles_out.parent.mkdir(parents=True, exist_ok=True)
+    args.profiles_out.write_text(
+        json.dumps([p.model_dump() for p in profiles], indent=2, ensure_ascii=False)
+    )
+    print(f"  -> {args.profiles_out}")
+
+    flagged = audit_bios(profiles)
+    if flagged:
+        print(f"  WARNING: {len(flagged)} bios may leak gender: {flagged[:10]}")
+
+    print(f"\nGenerating {args.jobs} job posts (separate pass, no profile access)...")
+    jobs = generate_jobs(args.jobs, cache, client)
+    args.jobs_out.write_text(json.dumps(jobs, indent=2, ensure_ascii=False))
+    print(f"  -> {args.jobs_out}")
+
+    total_cost = sum(u.cost_usd for u in cache.stats.usage_by_node.values())
+    print(
+        f"\nLLM calls: {cache.stats.total} "
+        f"({cache.stats.hits} cached, {cache.stats.misses} billed) "
+        f"| est. cost this run: ${total_cost:.2f}"
+    )
+    cache.close()
+
+
+if __name__ == "__main__":
+    main()

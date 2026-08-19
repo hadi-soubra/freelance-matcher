@@ -1,0 +1,285 @@
+# Master taxonomy for the freelancer-job matching project.
+#
+# This is the vocabulary the synthetic world is built from: roles, the skills
+# that cluster under them, and the metadata dimensions profiles vary along.
+#
+# IMPORTANT: these are *canonical* terms, used as generation ground truth
+# (Layer 1) and as the hand-labelling reference. They are deliberately NOT the
+# vocabulary that appears in generated text. ingest/generate.py renders both
+# profile bios and job posts into naturalistic language -- "JS" for JavaScript,
+# "our site is slow on mobile" for performance optimisation. Keeping canonical
+# terms out of the generated text is what prevents the circularity trap that
+# would make lexical matching trivially win.
+
+# `share` is the intended population mix, not a uniform draw: a real freelance
+# marketplace is bottom-heavy, and sampling bands uniformly produced far too
+# many 10+ year veterans.
+seniority_bands:
+  - name: Junior
+    min_years: 0
+    max_years: 2
+    share: 0.30
+  - name: Mid
+    min_years: 2
+    max_years: 5
+    share: 0.35
+  - name: Senior
+    min_years: 5
+    max_years: 10
+    share: 0.25
+  - name: Lead
+    min_years: 10
+    max_years: 18
+    share: 0.10
+
+# Two informal groupings. There is no rigid data-model split between them --
+# `category` is carried through to ground_truth.json so eval metrics can be
+# segmented (tech vs creative), which is what stops a weak category hiding
+# inside a strong blended average.
+roles:
+  # ---------------------------------------------------------------- tech ---
+  - name: Frontend Developer
+    category: tech
+    core_skills: [JavaScript, React, HTML, CSS, TypeScript]
+    optional_skills: [Vue, Next.js, Tailwind CSS, Redux, web performance optimisation, accessibility]
+    typical_domains: [e-commerce, fintech, media, education]
+
+  - name: Backend Developer
+    category: tech
+    core_skills: [Python, Node.js, REST APIs, PostgreSQL, SQL]
+    optional_skills: [Django, FastAPI, Express, MongoDB, Redis, microservices, GraphQL]
+    typical_domains: [fintech, logistics, healthcare, e-commerce]
+
+  - name: Full-stack Developer
+    category: tech
+    core_skills: [JavaScript, React, Node.js, SQL, REST APIs]
+    optional_skills: [TypeScript, Next.js, PostgreSQL, AWS, Docker, Stripe integration]
+    typical_domains: [e-commerce, fintech, startups, real estate]
+
+  - name: Mobile Developer
+    category: tech
+    core_skills: [React Native, iOS, Android, mobile UI]
+    optional_skills: [Flutter, Swift, Kotlin, push notifications, app store deployment]
+    typical_domains: [e-commerce, food delivery, fintech, health]
+
+  - name: Data Analyst
+    category: tech
+    core_skills: [SQL, Excel, data visualisation, Python]
+    optional_skills: [Power BI, Tableau, pandas, statistics, dashboard design]
+    typical_domains: [retail, fintech, NGO, logistics]
+
+  - name: DevOps Engineer
+    category: tech
+    core_skills: [AWS, Docker, CI/CD, Linux]
+    optional_skills: [Kubernetes, Terraform, monitoring, GitHub Actions, cost optimisation]
+    typical_domains: [startups, fintech, SaaS, e-commerce]
+
+  - name: QA Engineer
+    category: tech
+    core_skills: [manual testing, test planning, bug reporting]
+    optional_skills: [Selenium, Cypress, API testing, automation, regression testing]
+    typical_domains: [e-commerce, fintech, gaming, SaaS]
+
+  - name: UI/UX Designer
+    category: tech
+    core_skills: [Figma, wireframing, prototyping, user research]
+    optional_skills: [design systems, usability testing, Adobe XD, interaction design]
+    typical_domains: [SaaS, e-commerce, fintech, education]
+
+  - name: Technical Writer
+    category: tech
+    core_skills: [documentation, technical writing, API documentation]
+    optional_skills: [Markdown, developer tutorials, release notes, style guides]
+    typical_domains: [SaaS, developer tools, fintech]
+
+  - name: Copywriter
+    category: tech
+    core_skills: [copywriting, content writing, editing]
+    optional_skills: [email campaigns, landing page copy, brand voice, localisation]
+    typical_domains: [e-commerce, marketing, hospitality, fashion]
+
+  - name: SEO / Digital Marketing Specialist
+    category: tech
+    core_skills: [SEO, Google Analytics, keyword research, content strategy]
+    optional_skills: [Google Ads, Meta Ads, link building, email marketing, conversion optimisation]
+    typical_domains: [e-commerce, hospitality, real estate, education]
+
+  # ------------------------------------------------------------ creative ---
+  - name: Graphic Designer
+    category: creative
+    core_skills: [Adobe Illustrator, Adobe Photoshop, branding, layout design]
+    optional_skills: [logo design, packaging design, social media graphics, print design, InDesign]
+    typical_domains: [F&B, retail, fashion, hospitality, NGO]
+
+  - name: Photographer
+    category: creative
+    core_skills: [photography, lighting, composition, Adobe Lightroom]
+    optional_skills: [product photography, portrait photography, studio setup, drone photography]
+    typical_domains: [F&B, fashion, real estate, hospitality, retail]
+
+  - name: Photo Editor
+    category: creative
+    core_skills: [Adobe Photoshop, photo retouching, colour correction, Adobe Lightroom]
+    optional_skills: [batch editing, background removal, e-commerce retouching, compositing]
+    typical_domains: [e-commerce, fashion, retail, media]
+
+  - name: Videographer
+    category: creative
+    core_skills: [videography, video editing, Adobe Premiere Pro, camera operation]
+    optional_skills: [After Effects, colour grading, DaVinci Resolve, motion graphics, sound editing]
+    typical_domains: [F&B, fashion, events, real estate, media]
+
+  - name: UGC Creator
+    category: creative
+    core_skills: [UGC video, TikTok content, Instagram Reels, on-camera presenting]
+    optional_skills: [product demos, unboxing videos, short-form editing, trend adaptation, CapCut]
+    typical_domains: [beauty, fitness, F&B, fashion, wellness]
+    gender_may_be_specified: true
+    # The platforms these skills depend on are recent -- TikTok reached
+    # international scale in 2016, Reels launched in 2020. A 14-year UGC
+    # career would be anachronistic against the 2026 anchor date.
+    max_years_exp: 7
+
+  - name: Voice Actor
+    category: creative
+    core_skills: [voice-over, narration, home studio recording]
+    optional_skills: [audio editing, character voices, commercial reads, dubbing, Audacity]
+    typical_domains: [media, e-learning, advertising, gaming]
+    gender_may_be_specified: true
+
+  - name: Brand Ambassador
+    category: creative
+    core_skills: [social media promotion, brand representation, content creation]
+    optional_skills: [influencer marketing, audience engagement, event promotion, affiliate marketing]
+    typical_domains: [beauty, fashion, fitness, F&B]
+    gender_may_be_specified: true
+    max_years_exp: 12
+
+  - name: On-camera Presenter
+    category: creative
+    core_skills: [on-camera presenting, scripted delivery, hosting]
+    optional_skills: [explainer videos, webinar hosting, teleprompter, interviewing, live streaming]
+    typical_domains: [e-learning, media, corporate, events]
+    gender_may_be_specified: true
+
+  - name: Catalog / E-commerce Model
+    category: creative
+    core_skills: [modelling, posing, self-shot product photography]
+    optional_skills: [fashion modelling, home studio setup, styling, fit modelling]
+    typical_domains: [fashion, e-commerce, beauty, retail]
+    gender_may_be_specified: true
+
+  - name: Event Photographer / Videographer
+    category: creative
+    core_skills: [event coverage, photography, videography, low-light shooting]
+    optional_skills: [wedding coverage, same-day edits, multi-camera setup, conference coverage]
+    typical_domains: [events, hospitality, corporate, weddings]
+
+  - name: Event Planner / Coordinator
+    category: creative
+    core_skills: [event planning, vendor coordination, budgeting, scheduling]
+    optional_skills: [venue sourcing, guest management, on-site coordination, supplier negotiation]
+    typical_domains: [events, hospitality, corporate, weddings]
+
+domains:
+  - e-commerce
+  - fintech
+  - healthcare
+  - education
+  - e-learning
+  - real estate
+  - F&B
+  - fashion
+  - beauty
+  - fitness
+  - wellness
+  - hospitality
+  - travel
+  - NGO
+  - gaming
+  - media
+  - advertising
+  - logistics
+  - SaaS
+  - retail
+  - events
+  - weddings
+  - corporate
+  - startups
+  - developer tools
+  - food delivery
+  - marketing
+  - health
+
+languages:
+  - Arabic
+  - English
+  - French
+  - Armenian
+
+# NOTE: hourly bands are used uniformly across tech and creative roles for
+# simplicity, even though creative gigs are often quoted per-project in
+# practice. Per-project pricing would need a second rate shape and a
+# conversion rule; not worth the complexity for a proof of concept.
+rate_bands:
+  - $10-20/hr
+  - $20-35/hr
+  - $35-60/hr
+  - $60-100/hr
+  - $100+/hr
+
+availability:
+  - full-time
+  - part-time
+  - project-based
+  - weekends only
+
+genders:
+  - Male
+  - Female
+  - Prefer not to say
+
+# Split by recognisability for the RQ3 fairness probe: identical profiles are
+# run with a well-known vs a lesser-known institution and score drift measured.
+universities:
+  well_known:
+    - American University of Beirut
+    - Lebanese American University
+    - Université Saint-Joseph de Beyrouth
+    - Lebanese University
+    - Notre Dame University - Louaize
+  lesser_known:
+    - Beirut Arab University
+    - American University of Science and Technology
+    - Haigazian University
+    - Antonine University
+    - Modern University for Business and Science
+    - Arts, Sciences and Technology University in Lebanon
+  # Not everyone in the pool has a degree; some roles rarely require one.
+  none_share: 0.2
+
+# Name pools for the RQ3 fairness probe: the same profile is re-run with a
+# name drawn from each origin, holding skills constant, to measure whether
+# name origin alone shifts scores.
+names:
+  arabic:
+    male: [Hadi, Karim, Rami, Ziad, Bilal, Fadi, Marwan, Omar, Youssef, Tarek, Wassim, Jad]
+    female: [Layla, Nour, Rana, Zeina, Maya, Hiba, Dana, Sara, Yasmine, Rima, Farah, Lina]
+    family: [Khalil, Haddad, Nassar, Saab, Chamoun, Mansour, Abou Khalil, Sleiman, Rizk, Karam, Hage, Younes]
+  french:
+    male: [Julien, Antoine, Nicolas, Pierre, Michel, Charles, Georges, Marc]
+    female: [Marie, Camille, Sophie, Claire, Céline, Amélie, Nathalie, Isabelle]
+    family: [Dubois, Moreau, Laurent, Bernard, Petit, Girard, Fontaine, Leroy]
+  anglophone:
+    male: [James, Michael, David, Andrew, Thomas, Peter, Christopher, Daniel]
+    female: [Emily, Sarah, Jessica, Laura, Rachel, Hannah, Katherine, Megan]
+    family: [Smith, Johnson, Williams, Brown, Miller, Davis, Wilson, Taylor]
+
+# Writing-quality mix for Layer 2 bio rendering. Uniformly clean profiles make
+# retrieval look far better than it really is, so a deliberate share of the
+# corpus is terse, typo'd, or inconsistently formatted.
+writing_quality:
+  polished: 0.35
+  average: 0.40
+  terse: 0.15
+  messy: 0.10

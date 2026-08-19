@@ -1,0 +1,23 @@
+# Query pipeline
+langgraph>=0.2
+
+# LLM: parsing, normalization, generation, reranking
+anthropic>=0.95
+pydantic>=2.9
+
+# Retrieval
+chromadb>=0.5
+sentence-transformers>=3.0
+rank_bm25>=0.2.2
+scikit-learn>=1.5
+
+# Storage
+SQLAlchemy>=2.0
+
+# Data + analysis
+PyYAML>=6.0
+pandas>=2.2
+matplotlib>=3.9
+
+# Demo UI
+streamlit>=1.38
