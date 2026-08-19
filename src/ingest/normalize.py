@@ -117,8 +117,8 @@ def normalize_profile(
     profile_id: str,
     raw_text: str,
     gender: str,
-) -> tuple[ProfileCard, bool]:
-    """Return (card, was_repaired).
+) -> tuple[ProfileCard, bool, str]:
+    """Return (card, was_repaired, model_seniority).
 
     On a validation failure the raw response is re-requested once with a
     repair instruction. The malformed rate is worth reporting -- it is one of
@@ -167,7 +167,14 @@ def normalize_profile(
         gender=gender,  # passed through, never inferred -- see module docstring
         university=fields.university,
         skills=fields.skills,
-        seniority=fields.seniority,
+        # Derived from years, not taken from the model. The taxonomy *defines*
+        # seniority as a function of experience, so deriving it is
+        # definitionally correct, guarantees the card cannot contradict itself,
+        # and leans on years_exp -- the more reliable field (0.11y mean error).
+        # The model's own label is kept in the accuracy record: asked for a
+        # band without being told the year ranges, it systematically
+        # under-called, reading 15 years as "Senior" rather than "Lead".
+        seniority=_band_for_years(fields.years_exp),
         years_exp=fields.years_exp,
         domains=fields.domains,
         languages=fields.languages,
@@ -178,7 +185,7 @@ def normalize_profile(
         raw_text=raw_text,
     )
     _assert_summary_fits(card)
-    return card, repaired
+    return card, repaired, fields.seniority
 
 
 def _assert_summary_fits(card: ProfileCard) -> None:
@@ -334,7 +341,7 @@ def main() -> None:
     stopped_early = None
     for i, p in enumerate(profiles, 1):
         try:
-            card, was_repaired = normalize_profile(
+            card, was_repaired, model_seniority = normalize_profile(
                 cache, client, taxonomy, p["profile_id"], p["raw_profile_text"],
                 p.get("gender", "Prefer not to say")
             )
@@ -347,7 +354,9 @@ def main() -> None:
             print(f"  Keeping the {len(cards)} cards completed so far.")
             break
         cards.append(card)
-        checks.append(compare_to_truth(card, p))
+        chk = compare_to_truth(card, p)
+        chk['model_seniority_agrees'] = model_seniority == card.seniority
+        checks.append(chk)
         repairs += was_repaired
         if i % 25 == 0 or i == len(profiles):
             print(f"  {i}/{len(profiles)}  (cache {cache.stats.hits}h/{cache.stats.misses}m)")
@@ -375,7 +384,8 @@ def main() -> None:
     print(f"  university            {pct('university_ok'):>5.0%}")
     print(f"  rate band             {pct('rate_band_exact'):>5.0%}")
     print(f"  availability          {pct('availability_exact'):>5.0%}")
-    print(f"  seniority self-consistent      {pct('seniority_consistent'):>5.0%}")
+    print(f"  seniority self-consistent      {pct('seniority_consistent'):>5.0%}  (derived, so 100% by construction)")
+    print(f"  model's own band agreed        {pct('model_seniority_agrees'):>5.0%}  (before deriving)")
     print(f"  years abs err (mean)  {pct('years_abs_err'):.2f}y")
     print(f"  malformed responses   {repairs}/{n}")
 

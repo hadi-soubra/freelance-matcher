@@ -14,7 +14,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0002",
@@ -31,15 +32,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0003",
     "role_exact": false,
     "role_loose": false,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -48,7 +50,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0004",
@@ -65,7 +68,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0005",
@@ -82,7 +86,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0006",
@@ -99,7 +104,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0007",
@@ -116,7 +122,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0008",
@@ -133,7 +140,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0009",
@@ -150,7 +158,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0010",
@@ -167,7 +176,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0011",
@@ -184,15 +194,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0012",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.19999999999999973,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -201,7 +212,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0013",
@@ -218,7 +230,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0014",
@@ -235,7 +248,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0015",
@@ -252,7 +266,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0016",
@@ -269,7 +284,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0017",
@@ -286,7 +302,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0018",
@@ -303,7 +320,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0019",
@@ -320,7 +338,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0020",
@@ -337,7 +356,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0021",
@@ -354,7 +374,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0022",
@@ -371,7 +392,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0023",
@@ -388,15 +410,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0024",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": true,
+    "seniority_exact": false,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.19999999999999996,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -405,15 +428,16 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0025",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.20000000000000018,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -422,7 +446,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0026",
@@ -439,7 +464,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0027",
@@ -456,15 +482,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0028",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.25,
@@ -473,15 +500,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0029",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.0,
@@ -490,7 +518,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0030",
@@ -507,7 +536,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0031",
@@ -524,15 +554,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0032",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.3333333333333333,
@@ -541,7 +572,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0033",
@@ -558,7 +590,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0034",
@@ -575,7 +608,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0035",
@@ -592,7 +626,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0036",
@@ -609,7 +644,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0037",
@@ -626,7 +662,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0038",
@@ -643,7 +680,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0039",
@@ -660,7 +698,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0040",
@@ -677,7 +716,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0041",
@@ -694,7 +734,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0042",
@@ -711,7 +752,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0043",
@@ -728,7 +770,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0044",
@@ -745,7 +788,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0045",
@@ -762,15 +806,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0046",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.0,
@@ -779,7 +824,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0047",
@@ -796,7 +842,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0048",
@@ -813,7 +860,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0049",
@@ -830,7 +878,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0050",
@@ -847,15 +896,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0051",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.3999999999999986,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.0,
@@ -864,7 +914,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0052",
@@ -881,7 +932,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0053",
@@ -898,15 +950,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0054",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.2999999999999998,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -915,7 +968,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0055",
@@ -932,7 +986,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0056",
@@ -949,7 +1004,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0057",
@@ -966,15 +1022,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0058",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.20000000000000018,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -983,15 +1040,16 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0059",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -1000,7 +1058,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0060",
@@ -1017,7 +1076,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0061",
@@ -1034,7 +1094,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0062",
@@ -1051,7 +1112,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0063",
@@ -1068,15 +1130,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0064",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -1085,7 +1148,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0065",
@@ -1102,7 +1166,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0066",
@@ -1119,7 +1184,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0067",
@@ -1136,7 +1202,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0068",
@@ -1153,7 +1220,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0069",
@@ -1170,7 +1238,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0070",
@@ -1187,7 +1256,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0071",
@@ -1204,7 +1274,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0072",
@@ -1221,7 +1292,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0073",
@@ -1238,7 +1310,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0074",
@@ -1255,7 +1328,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0075",
@@ -1272,15 +1346,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0076",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -1289,7 +1364,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0077",
@@ -1306,7 +1382,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0078",
@@ -1323,7 +1400,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0079",
@@ -1340,7 +1418,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0080",
@@ -1357,7 +1436,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0081",
@@ -1374,7 +1454,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0082",
@@ -1391,7 +1472,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0083",
@@ -1408,7 +1490,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0084",
@@ -1425,7 +1508,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0085",
@@ -1442,7 +1526,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0086",
@@ -1459,7 +1544,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0087",
@@ -1476,7 +1562,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0088",
@@ -1493,7 +1580,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0089",
@@ -1510,7 +1598,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0090",
@@ -1527,7 +1616,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0091",
@@ -1544,15 +1634,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0092",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.75,
@@ -1561,7 +1652,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0093",
@@ -1578,15 +1670,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0094",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -1595,15 +1688,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0095",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.3333333333333333,
@@ -1612,7 +1706,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0096",
@@ -1629,15 +1724,16 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0097",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -1646,7 +1742,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0098",
@@ -1663,7 +1760,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0099",
@@ -1680,15 +1778,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0100",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -1697,7 +1796,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0101",
@@ -1714,7 +1814,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0102",
@@ -1731,7 +1832,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0103",
@@ -1748,7 +1850,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0104",
@@ -1765,7 +1868,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0105",
@@ -1782,7 +1886,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0106",
@@ -1799,7 +1904,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0107",
@@ -1816,7 +1922,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0108",
@@ -1833,7 +1940,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0109",
@@ -1850,7 +1958,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0110",
@@ -1867,7 +1976,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0111",
@@ -1884,15 +1994,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0112",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.25,
@@ -1901,7 +2012,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0113",
@@ -1918,7 +2030,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0114",
@@ -1935,7 +2048,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0115",
@@ -1952,7 +2066,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0116",
@@ -1969,7 +2084,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0117",
@@ -1986,7 +2102,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0118",
@@ -2003,7 +2120,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0119",
@@ -2020,7 +2138,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0120",
@@ -2037,7 +2156,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0121",
@@ -2054,7 +2174,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0122",
@@ -2071,7 +2192,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0123",
@@ -2088,7 +2210,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0124",
@@ -2105,7 +2228,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0125",
@@ -2122,7 +2246,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0126",
@@ -2139,7 +2264,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0127",
@@ -2156,7 +2282,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0128",
@@ -2173,15 +2300,16 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0129",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.3333333333333333,
@@ -2190,7 +2318,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0130",
@@ -2207,7 +2336,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0131",
@@ -2224,7 +2354,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0132",
@@ -2241,7 +2372,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0133",
@@ -2258,7 +2390,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0134",
@@ -2275,7 +2408,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0135",
@@ -2292,7 +2426,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0136",
@@ -2309,7 +2444,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0137",
@@ -2326,7 +2462,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0138",
@@ -2343,7 +2480,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0139",
@@ -2360,7 +2498,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0140",
@@ -2377,7 +2516,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0141",
@@ -2394,7 +2534,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0142",
@@ -2411,7 +2552,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0143",
@@ -2428,7 +2570,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0144",
@@ -2445,7 +2588,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0145",
@@ -2462,7 +2606,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0146",
@@ -2479,7 +2624,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0147",
@@ -2496,7 +2642,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0148",
@@ -2513,7 +2660,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0149",
@@ -2530,7 +2678,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0150",
@@ -2547,15 +2696,16 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0151",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.75,
@@ -2564,7 +2714,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0152",
@@ -2581,7 +2732,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0153",
@@ -2598,7 +2750,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0154",
@@ -2615,7 +2768,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0155",
@@ -2632,7 +2786,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0156",
@@ -2649,7 +2804,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0157",
@@ -2666,7 +2822,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0158",
@@ -2683,7 +2840,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0159",
@@ -2700,7 +2858,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0160",
@@ -2717,7 +2876,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0161",
@@ -2734,7 +2894,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0162",
@@ -2751,7 +2912,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0163",
@@ -2768,7 +2930,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0164",
@@ -2785,7 +2948,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0165",
@@ -2802,7 +2966,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0166",
@@ -2819,7 +2984,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0167",
@@ -2836,7 +3002,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0168",
@@ -2853,7 +3020,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0169",
@@ -2870,7 +3038,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0170",
@@ -2887,7 +3056,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0171",
@@ -2904,7 +3074,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0172",
@@ -2921,15 +3092,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0173",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.75,
@@ -2938,7 +3110,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0174",
@@ -2955,7 +3128,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0175",
@@ -2972,7 +3146,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0176",
@@ -2989,7 +3164,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0177",
@@ -3006,7 +3182,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0178",
@@ -3023,7 +3200,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0179",
@@ -3040,7 +3218,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0180",
@@ -3057,15 +3236,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0181",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -3074,7 +3254,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0182",
@@ -3091,7 +3272,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0183",
@@ -3108,7 +3290,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0184",
@@ -3125,7 +3308,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0185",
@@ -3142,7 +3326,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0186",
@@ -3159,7 +3344,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0187",
@@ -3176,7 +3362,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0188",
@@ -3193,7 +3380,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0189",
@@ -3210,7 +3398,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0190",
@@ -3227,7 +3416,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0191",
@@ -3244,7 +3434,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0192",
@@ -3261,7 +3452,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0193",
@@ -3278,7 +3470,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0194",
@@ -3295,7 +3488,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0195",
@@ -3312,7 +3506,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0196",
@@ -3329,7 +3524,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0197",
@@ -3346,7 +3542,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0198",
@@ -3363,7 +3560,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0199",
@@ -3380,7 +3578,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0200",
@@ -3397,7 +3596,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0201",
@@ -3414,15 +3614,16 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0202",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.75,
@@ -3431,7 +3632,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0203",
@@ -3448,7 +3650,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0204",
@@ -3465,7 +3668,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0205",
@@ -3482,7 +3686,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0206",
@@ -3499,7 +3704,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0207",
@@ -3516,7 +3722,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0208",
@@ -3533,7 +3740,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0209",
@@ -3550,7 +3758,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0210",
@@ -3567,7 +3776,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0211",
@@ -3584,15 +3794,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0212",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.8333333333333334,
@@ -3601,7 +3812,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0213",
@@ -3618,7 +3830,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0214",
@@ -3635,7 +3848,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0215",
@@ -3652,7 +3866,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0216",
@@ -3669,7 +3884,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0217",
@@ -3686,7 +3902,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0218",
@@ -3703,7 +3920,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0219",
@@ -3720,15 +3938,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0220",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.10000000000000009,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -3737,7 +3956,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0221",
@@ -3754,7 +3974,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0222",
@@ -3771,15 +3992,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0223",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.8333333333333334,
@@ -3788,7 +4010,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0224",
@@ -3805,7 +4028,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0225",
@@ -3822,15 +4046,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0226",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -3839,7 +4064,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0227",
@@ -3856,7 +4082,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0228",
@@ -3873,7 +4100,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0229",
@@ -3890,15 +4118,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0230",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.1999999999999993,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6,
@@ -3907,7 +4136,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0231",
@@ -3924,7 +4154,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0232",
@@ -3941,7 +4172,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0233",
@@ -3958,7 +4190,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0234",
@@ -3975,7 +4208,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0235",
@@ -3992,7 +4226,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0236",
@@ -4009,7 +4244,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0237",
@@ -4026,7 +4262,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0238",
@@ -4043,7 +4280,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0239",
@@ -4060,7 +4298,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0240",
@@ -4077,7 +4316,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0241",
@@ -4094,15 +4334,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0242",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.1999999999999993,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6666666666666666,
@@ -4111,7 +4352,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0243",
@@ -4128,7 +4370,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0244",
@@ -4145,7 +4388,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0245",
@@ -4162,7 +4406,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0246",
@@ -4179,15 +4424,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0247",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.8333333333333334,
@@ -4196,7 +4442,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0248",
@@ -4213,7 +4460,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0249",
@@ -4230,7 +4478,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0250",
@@ -4247,7 +4496,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0251",
@@ -4264,7 +4514,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0252",
@@ -4281,7 +4532,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0253",
@@ -4298,7 +4550,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0254",
@@ -4315,7 +4568,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0255",
@@ -4332,7 +4586,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0256",
@@ -4349,7 +4604,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0257",
@@ -4366,7 +4622,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0258",
@@ -4383,7 +4640,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0259",
@@ -4400,7 +4658,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0260",
@@ -4417,7 +4676,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0261",
@@ -4434,7 +4694,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0262",
@@ -4451,15 +4712,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0263",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.6666666666666666,
@@ -4468,15 +4730,16 @@
     "university_ok": true,
     "domain_recall_loose": 0.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0264",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": true,
+    "seniority_exact": false,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.19999999999999996,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -4485,7 +4748,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0265",
@@ -4502,7 +4766,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0266",
@@ -4519,7 +4784,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0267",
@@ -4536,7 +4802,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0268",
@@ -4553,7 +4820,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0269",
@@ -4570,7 +4838,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0270",
@@ -4587,7 +4856,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0271",
@@ -4604,7 +4874,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0272",
@@ -4621,7 +4892,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0273",
@@ -4638,15 +4910,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0274",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.10000000000000009,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.3333333333333333,
@@ -4655,15 +4928,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0275",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.2,
@@ -4672,7 +4946,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0276",
@@ -4689,7 +4964,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0277",
@@ -4706,15 +4982,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0278",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.1999999999999993,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -4723,7 +5000,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0279",
@@ -4740,15 +5018,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0280",
     "role_exact": false,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.5,
@@ -4757,7 +5036,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0281",
@@ -4774,15 +5054,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0282",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.20000000000000018,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -4791,7 +5072,8 @@
     "university_ok": false,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0283",
@@ -4808,7 +5090,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0284",
@@ -4825,7 +5108,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0285",
@@ -4842,7 +5126,8 @@
     "university_ok": false,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0286",
@@ -4859,7 +5144,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0287",
@@ -4876,7 +5162,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0288",
@@ -4893,7 +5180,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0289",
@@ -4910,15 +5198,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0290",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.09999999999999964,
     "delivery_mode_exact": true,
     "skill_recall_exact": 0.4,
@@ -4927,7 +5216,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0291",
@@ -4944,7 +5234,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0292",
@@ -4961,15 +5252,16 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0293",
     "role_exact": true,
     "role_loose": true,
-    "seniority_exact": false,
+    "seniority_exact": true,
     "seniority_adjacent": true,
-    "seniority_consistent": false,
+    "seniority_consistent": true,
     "years_abs_err": 0.0,
     "delivery_mode_exact": true,
     "skill_recall_exact": 1.0,
@@ -4978,7 +5270,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": false
   },
   {
     "profile_id": "p0294",
@@ -4995,7 +5288,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0295",
@@ -5012,7 +5306,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0296",
@@ -5029,7 +5324,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0297",
@@ -5046,7 +5342,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0298",
@@ -5063,7 +5360,8 @@
     "university_ok": true,
     "domain_recall_loose": 0.5,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0299",
@@ -5080,7 +5378,8 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   },
   {
     "profile_id": "p0300",
@@ -5097,6 +5396,7 @@
     "university_ok": true,
     "domain_recall_loose": 1.0,
     "rate_band_exact": true,
-    "availability_exact": true
+    "availability_exact": true,
+    "model_seniority_agrees": true
   }
 ]
