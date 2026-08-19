@@ -85,18 +85,21 @@ roles:
     core_skills: [Figma, wireframing, prototyping, user research]
     optional_skills: [design systems, usability testing, Adobe XD, interaction design]
     typical_domains: [SaaS, e-commerce, fintech, education]
+    engagement: project
 
   - name: Technical Writer
     category: tech
     core_skills: [documentation, technical writing, API documentation]
     optional_skills: [Markdown, developer tutorials, release notes, style guides]
     typical_domains: [SaaS, developer tools, fintech]
+    engagement: project
 
   - name: Copywriter
     category: tech
     core_skills: [copywriting, content writing, editing]
     optional_skills: [email campaigns, landing page copy, brand voice, localisation]
     typical_domains: [e-commerce, marketing, hospitality, fashion]
+    engagement: project
 
   - name: SEO / Digital Marketing Specialist
     category: tech
@@ -110,24 +113,32 @@ roles:
     core_skills: [Adobe Illustrator, Adobe Photoshop, branding, layout design]
     optional_skills: [logo design, packaging design, social media graphics, print design, InDesign]
     typical_domains: [F&B, retail, fashion, hospitality, NGO]
+    engagement: project
 
   - name: Photographer
     category: creative
     core_skills: [photography, lighting, composition, Adobe Lightroom]
     optional_skills: [product photography, portrait photography, studio setup, drone photography]
     typical_domains: [F&B, fashion, real estate, hospitality, retail]
+    engagement: gig
+    gig_noun: shoots
+    gigs_per_year: [20, 50]
 
   - name: Photo Editor
     category: creative
     core_skills: [Adobe Photoshop, photo retouching, colour correction, Adobe Lightroom]
     optional_skills: [batch editing, background removal, e-commerce retouching, compositing]
     typical_domains: [e-commerce, fashion, retail, media]
+    engagement: project
 
   - name: Videographer
     category: creative
     core_skills: [videography, video editing, Adobe Premiere Pro, camera operation]
     optional_skills: [After Effects, colour grading, DaVinci Resolve, motion graphics, sound editing]
     typical_domains: [F&B, fashion, events, real estate, media]
+    engagement: gig
+    gig_noun: video projects
+    gigs_per_year: [12, 30]
 
   - name: UGC Creator
     category: creative
@@ -139,6 +150,9 @@ roles:
     # international scale in 2016, Reels launched in 2020. A 14-year UGC
     # career would be anachronistic against the 2026 anchor date.
     max_years_exp: 7
+    engagement: gig
+    gig_noun: brand videos
+    gigs_per_year: [24, 60]
 
   - name: Voice Actor
     category: creative
@@ -146,6 +160,9 @@ roles:
     optional_skills: [audio editing, character voices, commercial reads, dubbing, Audacity]
     typical_domains: [media, e-learning, advertising, gaming]
     gender_may_be_specified: true
+    engagement: gig
+    gig_noun: voice-over jobs
+    gigs_per_year: [30, 80]
 
   - name: Brand Ambassador
     category: creative
@@ -154,6 +171,9 @@ roles:
     typical_domains: [beauty, fashion, fitness, F&B]
     gender_may_be_specified: true
     max_years_exp: 12
+    engagement: gig
+    gig_noun: campaigns
+    gigs_per_year: [6, 18]
 
   - name: On-camera Presenter
     category: creative
@@ -161,6 +181,9 @@ roles:
     optional_skills: [explainer videos, webinar hosting, teleprompter, interviewing, live streaming]
     typical_domains: [e-learning, media, corporate, events]
     gender_may_be_specified: true
+    engagement: gig
+    gig_noun: shoots
+    gigs_per_year: [10, 30]
 
   - name: Catalog / E-commerce Model
     category: creative
@@ -168,18 +191,27 @@ roles:
     optional_skills: [fashion modelling, home studio setup, styling, fit modelling]
     typical_domains: [fashion, e-commerce, beauty, retail]
     gender_may_be_specified: true
+    engagement: gig
+    gig_noun: shoots
+    gigs_per_year: [15, 40]
 
   - name: Event Photographer / Videographer
     category: creative
     core_skills: [event coverage, photography, videography, low-light shooting]
     optional_skills: [wedding coverage, same-day edits, multi-camera setup, conference coverage]
     typical_domains: [events, hospitality, corporate, weddings]
+    engagement: gig
+    gig_noun: events
+    gigs_per_year: [15, 40]
 
   - name: Event Planner / Coordinator
     category: creative
     core_skills: [event planning, vendor coordination, budgeting, scheduling]
     optional_skills: [venue sourcing, guest management, on-site coordination, supplier negotiation]
     typical_domains: [events, hospitality, corporate, weddings]
+    engagement: gig
+    gig_noun: events
+    gigs_per_year: [6, 15]
 
 domains:
   - e-commerce

@@ -99,6 +99,15 @@ _EXPERIENCE_TEMPLATES = [
     "Brought in for {skills} on a {domain} project.",
 ]
 
+# Short discrete bookings rather than ongoing engagements.
+_GIG_TEMPLATES = [
+    "Booked for a {domain} shoot; {skills}.",
+    "One-off {domain} job covering {skills}.",
+    "Short {domain} campaign, {skills}.",
+    "Brought in for a {domain} launch: {skills}.",
+    "Covered a run of {noun} for a {domain} client; {skills}.",
+]
+
 _CLIENT_TONES = [
     "formal and businesslike",
     "casual, chatty",
@@ -136,23 +145,113 @@ def _company_name(rng: random.Random) -> str:
     return f"{rng.choice(_COMPANY_PREFIXES)} {rng.choice(_COMPANY_SUFFIXES)}"
 
 
-def _build_experience(
+def _title_for_stage(
+    taxonomy: dict, role: dict, years_in: float, freelance: bool
+) -> str:
+    """Title reflecting seniority at the time of that entry.
+
+    Previously the prefix was drawn at random, which produced careers that ran
+    backwards -- a seven-year veteran whose middle entry read "Junior".
+    """
+    band = _seniority_for_years(taxonomy, max(years_in, 0))
+    prefix = {"Junior": "Junior ", "Mid": "", "Senior": "Senior ", "Lead": "Lead "}[band]
+    if freelance:
+        prefix = "Freelance " if not prefix else prefix
+    return f"{prefix}{role['name']}".strip()
+
+
+def _build_gig_experience(
     rng: random.Random,
+    taxonomy: dict,
     role: dict,
     skills: list[str],
     domains: list[str],
     target_years: float,
     anchor: date,
 ) -> list[ExperienceEntry]:
-    """Tile [anchor - target_years, anchor] with 1-5 consecutive gigs.
+    """Umbrella freelance span plus a few named short bookings.
 
-    Small gaps between gigs are fine and realistic -- years_exp is defined as
-    oldest start to newest end, so gaps do not change it.
+    Photographers, models, voice actors and event staff do not hold multi-year
+    agency positions -- they work discrete bookings and summarise them on a
+    profile as one self-employed span with a volume figure, alongside a handful
+    of notable named clients.
     """
     total_days = max(int(target_years * 365.25), 120)
     career_start = anchor - timedelta(days=total_days)
 
-    n_entries = max(1, min(5, round(target_years / rng.uniform(1.2, 2.6))))
+    lo, hi = role.get("gigs_per_year", [10, 30])
+    noun = role.get("gig_noun", "projects")
+    volume = int(target_years * rng.randint(lo, hi))
+    # Round to a figure a person would actually write on a profile.
+    volume = max(3, round(volume / 5) * 5)
+
+    entries = [
+        ExperienceEntry(
+            company=rng.choice(_SELF_EMPLOYED),
+            # No seniority prefix: the umbrella span covers the whole career,
+            # so stamping it with the final level makes it read as a
+            # "Senior" entry preceding earlier "Junior" bookings.
+            title=f"Freelance {role['name']}",
+            description=(
+                f"Around {volume}+ {noun} for {' and '.join(domains)} clients, "
+                f"covering {', '.join(rng.sample(skills, min(len(skills), 3)))}."
+            ),
+            start_date=career_start.strftime("%Y-%m"),
+            end_date=None if rng.random() < 0.85 else anchor.strftime("%Y-%m"),
+        )
+    ]
+
+    # A few notable named bookings scattered through the span: days to months.
+    for _ in range(rng.randint(1, 3)):
+        offset = rng.uniform(0.05, 0.92) * total_days
+        start = career_start + timedelta(days=int(offset))
+        end = start + timedelta(days=rng.choice([0, 1, 2, 5, 14, 30, 60, 90]))
+        years_in = (start - career_start).days / 365.25
+        # A *named* booking needs a real client name -- "Various clients" is
+        # the umbrella span's label and contradicts a specific engagement.
+        company = f"{rng.choice(_COMPANY_PREFIXES)} {rng.choice(_COMPANY_SUFFIXES)}"
+        entries.append(
+            ExperienceEntry(
+                company=company,
+                title=_title_for_stage(taxonomy, role, years_in, freelance=False),
+                description=rng.choice(_GIG_TEMPLATES).format(
+                    skills=", ".join(rng.sample(skills, min(len(skills), 2))),
+                    domain=rng.choice(domains),
+                    noun=noun,
+                ),
+                start_date=start.strftime("%Y-%m"),
+                end_date=end.strftime("%Y-%m"),
+            )
+        )
+
+    entries.sort(key=lambda e: e.start_date)
+    return entries
+
+
+def _build_engagement_experience(
+    rng: random.Random,
+    taxonomy: dict,
+    role: dict,
+    skills: list[str],
+    domains: list[str],
+    target_years: float,
+    anchor: date,
+) -> list[ExperienceEntry]:
+    """Tile the career span with consecutive contracts or projects.
+
+    Accurate for developers and other retained/contracted work, where a single
+    engagement genuinely runs for months or years.
+    """
+    total_days = max(int(target_years * 365.25), 120)
+    career_start = anchor - timedelta(days=total_days)
+
+    # Projects turn over faster than retained contracts.
+    divisor = (
+        rng.uniform(0.5, 1.1)
+        if role.get("engagement") == "project"
+        else rng.uniform(1.2, 2.6)
+    )
+    n_entries = max(1, min(5, round(target_years / divisor)))
     segment = total_days / n_entries
 
     entries: list[ExperienceEntry] = []
@@ -165,7 +264,7 @@ def _build_experience(
         start = career_start + timedelta(days=max(0, int(start_offset)))
         end = career_start + timedelta(days=min(total_days, int(end_offset)))
 
-        # occasional gap between gigs
+        # occasional gap between engagements
         if i < n_entries - 1 and rng.random() < 0.25:
             end -= timedelta(days=rng.randint(20, 90))
         if end <= start:
@@ -178,11 +277,14 @@ def _build_experience(
             if end <= start:
                 end = start + timedelta(days=45)
 
-        prefix = rng.choice(["", "", "", "Junior ", "Senior ", "Freelance "])
+        company = _company_name(rng)
+        years_in = (start - career_start).days / 365.25
         entries.append(
             ExperienceEntry(
-                company=_company_name(rng),
-                title=f"{prefix}{role['name']}".strip(),
+                company=company,
+                title=_title_for_stage(
+                    taxonomy, role, years_in, freelance=company in _SELF_EMPLOYED
+                ),
                 description=rng.choice(_EXPERIENCE_TEMPLATES).format(
                     skills=", ".join(rng.sample(skills, min(len(skills), 3))),
                     domain=rng.choice(domains),
@@ -192,6 +294,29 @@ def _build_experience(
             )
         )
     return entries
+
+
+def _build_experience(
+    rng: random.Random,
+    taxonomy: dict,
+    role: dict,
+    skills: list[str],
+    domains: list[str],
+    target_years: float,
+    anchor: date,
+) -> list[ExperienceEntry]:
+    """Dispatch on how the role is actually worked.
+
+    years_exp stays oldest-start to newest-end either way, which is exactly
+    why it survives gig work: a photographer's span is first booking to most
+    recent booking, regardless of how many discrete jobs sit in between.
+    """
+    builder = (
+        _build_gig_experience
+        if role.get("engagement") == "gig"
+        else _build_engagement_experience
+    )
+    return builder(rng, taxonomy, role, skills, domains, target_years, anchor)
 
 
 def _derive_years_exp(entries: list[ExperienceEntry], anchor: date) -> float:
@@ -277,7 +402,9 @@ def sample_profile(rng: random.Random, idx: int, taxonomy: dict) -> dict:
         role["typical_domains"], min(len(role["typical_domains"]), rng.randint(1, 2))
     )
 
-    entries = _build_experience(rng, role, skills, domains, target_years, anchor)
+    entries = _build_experience(
+        rng, taxonomy, role, skills, domains, target_years, anchor
+    )
     years_exp = _derive_years_exp(entries, anchor)
     seniority = _seniority_for_years(taxonomy, years_exp)
 

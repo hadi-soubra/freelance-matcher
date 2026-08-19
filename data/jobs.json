@@ -2,7 +2,7 @@
   {
     "job_id": "j001",
     "title": "Help us rethink how students use our learning platform",
-    "raw_text": "Hi there! We run an online learning platform used by a few thousand students and teachers, and honestly it's grown a bit messy over the years. People tell us they can't find their courses, teachers avoid half the features, and drop-off after week one is worse than we'd like. We'd love someone to actually talk to our users, figure out what's going wrong, and map out a better experience we can build toward. This is the core of our business, so we need someone who's done this kind of overhaul before and can guide us (and push back on us) rather than wait for a brief. Open to how you'd approach it.",
+    "raw_text": "Hi there! We run an online learning platform used by a few thousand students and teachers, and honestly it's grown a bit messy over the years. Teachers tell us they can't find things, students drop off before finishing courses, and every new feature we add seems to make it more confusing.\n\nWe'd love someone to actually talk to our users, figure out what's really going wrong, and then show us what a better version could look like before we start building. You'd be steering this, not waiting on us for direction - we don't have anyone in-house who does this.\n\nLong term thing if it goes well.",
     "category": "tech",
     "required_language": null,
     "required_gender": null,
@@ -19,8 +19,8 @@
   },
   {
     "job_id": "j002",
-    "title": "Looking for someone to model our new collection",
-    "raw_text": "Hi! We're a small fashion label about to drop our biggest season yet, and honestly the product pages are what make or break us. Need someone who can wear the pieces and shoot themselves at home \ngood light, clean background, nothing fancy but it has to look sharp and consistent across maybe 40 styles. You'd basically be running the look on your own, so we're after someone who's done a lot of this and knows how to make clothes sit right without an art director standing there. Sizes are around a standard sample fit. Tell us a bit about what you've shot before?",
+    "title": "Looking for someone to model our new clothing line",
+    "raw_text": "Hi there! We're a small fashion label launching a spring collection and we need someone who can wear the pieces and make them look great. Honestly we don't have a big studio setup, so ideally you'd be able to shoot yourself at home with decent light and send us clean images we can drop straight onto the site.\n\nThis is our main sales channel so the photos really carry the whole launch. We'd love someone who's done a lot of this before and can just take the lead on styling and posing without much hand holding from us.\n\nAround 30 pieces, ongoing if it goes well.",
     "category": "creative",
     "required_language": null,
     "required_gender": "Female",
@@ -38,7 +38,7 @@
   {
     "job_id": "j003",
     "title": "Our developer docs are costing us deals",
-    "raw_text": "Bit of a fire here. We're a payments company and every prospect that tries to integrate with us ends up in a support thread because our docs are a mess - half written by engineers two years ago, half out of date, nothing explains the actual flow of getting set up. Sales are blaming docs for stalled onboarding and honestly they're right.\n\nNeed someone who's owned this kind of thing before at a similar company and can come in, figure out what's missing, restructure the whole thing and set up a way for us to keep it current. You'd be working directly with our engineering leads. Start soon please.",
+    "raw_text": "Hi - we're a payments company and our docs are honestly a mess. Every enterprise prospect asks for them during evaluation and our sales team is embarrassed to send the link. Support keeps answering the same integration questions over and over because nothing is written down properly.\n\nNeed someone who has done this before at scale - not just cleaning up pages but deciding how the whole thing should be structured, what goes where, and setting a standard our engineers can follow after you're gone. Compliance stuff needs to be handled carefully too.\n\nWe have a big client onboarding in about ten weeks. Can you start soon?",
     "category": "tech",
     "required_language": null,
     "required_gender": null,
@@ -55,8 +55,8 @@
   },
   {
     "job_id": "j004",
-    "title": "Help us pull off our small team day",
-    "raw_text": "Hi! We're a smallish company and we've got a team day coming up in a couple of months — about 40 people, nothing fancy. Need someone to help us get it organised: find a venue, sort out food, keep track of what we're spending so we don't blow the budget, and make sure everything actually shows up on the day. We have a rough idea of what we want but honestly haven't had time to think it through. Happy to guide you, just need someone reliable who'll chase people and keep the plan moving. Let us know if this sounds like your thing.",
+    "title": "Help us pull off our team day out",
+    "raw_text": "Hi there! We're a smallish company doing an all-hands day for about 60 people in the spring, and honestly nobody here has the time to chase it down. Need someone to help us find a venue, sort out food, work out what it's all going to cost and keep us roughly on budget, and make sure everything shows up when it's meant to.\n\nNothing hugely fancy, we just want the day to run smoothly and people to enjoy it. We'll be around to answer questions and sign off on things. Fairly flexible on hours.",
     "category": "creative",
     "required_language": null,
     "required_gender": null,
@@ -73,8 +73,8 @@
   },
   {
     "job_id": "j005",
-    "title": "Nobody finds our hotel on Google anymore",
-    "raw_text": "Bookings through our own site have dropped off a cliff since summer and we're basically living off the booking sites now, which is killing our margins. I don't understand why we've slipped — we used to show up when people searched for places to stay in our area. Need someone who's turned this around for hotels or similar before and can tell me what's actually going on, not just sell me a report. We have all the visitor stats set up but honestly nobody here looks at them. Three properties. Would like a plan and someone to run it. Moving fast on this.",
+    "title": "Our hotel bookings dropped and I need help fast",
+    "raw_text": "We run a boutique hotel (32 rooms) and direct bookings on our own site have fallen off a cliff this year. Meanwhile the big booking sites are eating our margin alive. When I search for places to stay in our area we barely show up, and I honestly don't know if that's the cause or something else.\n\nNeed someone who has turned this around before for properties like ours, not someone learning on our budget. I want to know what's actually happening in our traffic numbers, what people are searching for, and a plan I can act on.\n\nPeak season starts in four months. Please tell me what you'd do first.",
     "category": "tech",
     "required_language": null,
     "required_gender": null,
