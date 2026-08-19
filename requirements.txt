@@ -1,12 +1,25 @@
-# Query pipeline
-langgraph>=0.2
+# Python 3.14. Install with --only-binary=:all: so pip fails fast instead of
+# silently compiling from source -- a stray version pin sent numpy into a
+# 40-minute C++ build that looked like a hung download.
+#
+#   python -m venv .venv
+#   .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+#
+# torch pulls ~2.5GB of CUDA by default and we only ever run the embedding
+# model on CPU. Install it from the CPU index first (~200MB):
+#
+#   .venv/bin/python -m pip install --only-binary=:all: \
+#       torch --index-url https://download.pytorch.org/whl/cpu
 
-# LLM: parsing, normalization, generation, reranking
+# LLM: generation, normalization, parsing, reranking
 anthropic>=0.95
 pydantic>=2.9
 
+# Query pipeline (tiers 3 and 4)
+langgraph>=0.2
+
 # Retrieval
-chromadb>=0.5
+chromadb>=1.0
 sentence-transformers>=3.0
 rank_bm25>=0.2.2
 scikit-learn>=1.5
