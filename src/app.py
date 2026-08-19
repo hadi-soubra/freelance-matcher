@@ -198,6 +198,90 @@ def load_pool() -> dict:
     return json.loads(POOL_PATH.read_text()) if POOL_PATH.exists() else {}
 
 
+@st.cache_data
+def load_truth() -> dict[str, dict]:
+    """The facts each profile was generated from.
+
+    Only exists because the corpus is synthetic -- a real resume has no such
+    record. It is never used for matching, only to show what extraction was
+    supposed to recover.
+    """
+    from config import PROFILES_SYNTHETIC_PATH
+
+    if not PROFILES_SYNTHETIC_PATH.exists():
+        return {}
+    return {p["profile_id"]: p for p in json.loads(PROFILES_SYNTHETIC_PATH.read_text())}
+
+
+@st.cache_data
+def load_extraction_accuracy() -> dict[str, dict]:
+    from config import DATA_DIR
+
+    path = DATA_DIR / "normalization_accuracy.json"
+    if not path.exists():
+        return {}
+    return {c["profile_id"]: c for c in json.loads(path.read_text())}
+
+
+def render_pipeline(p: dict) -> None:
+    """Three stages side by side: what was true, what they wrote, what we read.
+
+    The middle column is the only thing a real system ever sees. The left
+    column exists solely because this corpus is synthetic, and it is what makes
+    the extraction step checkable rather than merely trusted.
+    """
+    truth = load_truth().get(p["profile_id"])
+    acc = load_extraction_accuracy().get(p["profile_id"])
+
+    if acc:
+        marks = [
+            chip("role ", "✓" if acc["role_loose"] else "✗", "ok" if acc["role_loose"] else "bad"),
+            chip("seniority ", "✓" if acc["seniority_adjacent"] else "✗",
+                 "ok" if acc["seniority_adjacent"] else "bad"),
+            chip("skills ", f"{acc['skill_recall_loose']:.0%}",
+                 "ok" if acc["skill_recall_loose"] >= .7 else "bad"),
+            chip("years off by ", f"{acc['years_abs_err']:.1f}y",
+                 "ok" if acc["years_abs_err"] < 1 else "bad"),
+        ]
+        st.markdown(chips(marks), unsafe_allow_html=True)
+
+    cols = st.columns(3, gap="medium") if truth else st.columns(2, gap="medium")
+
+    if truth:
+        with cols[0]:
+            st.markdown('<div class="fm-eyebrow">1 · Ground truth</div>'
+                        '<div class="fm-meta">the facts this profile was built from</div>',
+                        unsafe_allow_html=True)
+            st.markdown(chips([
+                chip("", truth["role"]), chip("", truth["seniority"]),
+                chip("", f"{truth['years_exp']}y"), chip("", truth["delivery_mode"]),
+            ]), unsafe_allow_html=True)
+            st.markdown(chips([chip("", s) for s in truth["skills"]]), unsafe_allow_html=True)
+            st.caption(f"{len(truth['experience'])} roles · "
+                       f"{', '.join(truth['languages'])} · {truth['rate_band']}")
+
+    with cols[-2]:
+        st.markdown('<div class="fm-eyebrow">2 · As the freelancer wrote it</div>'
+                    '<div class="fm-meta">the only thing a real system would receive</div>',
+                    unsafe_allow_html=True)
+        st.markdown(f'<div class="fm-bio">{html.escape(p["raw_text"])}</div>',
+                    unsafe_allow_html=True)
+
+    with cols[-1]:
+        st.markdown('<div class="fm-eyebrow">3 · What the AI extracted</div>'
+                    '<div class="fm-meta">the summary below is what gets matched</div>',
+                    unsafe_allow_html=True)
+        st.markdown(f'<div class="fm-summary">{html.escape(p["summary"])}</div>',
+                    unsafe_allow_html=True)
+        st.markdown(chips([
+            chip("", p["role"]), chip("", p["seniority"]),
+            chip("", f"{p['years_exp']:.1f}y"), chip("", p["delivery_mode"]),
+        ]), unsafe_allow_html=True)
+        st.markdown(chips([chip("", s) for s in p["skills"]]), unsafe_allow_html=True)
+        st.caption(f"{', '.join(p['languages'])} · {p['rate_band']} · "
+                   f"{p['university'] or 'no degree listed'}")
+
+
 def get_labels() -> dict[tuple[str, str], tuple[int, str | None]]:
     """Deliberately not cached -- it changes on every click."""
     with Session(get_engine()) as s:
@@ -611,9 +695,8 @@ def page_post_job() -> None:
                                 chips([chip("", g, "req") for g in detail.gaps]),
                                 unsafe_allow_html=True,
                             )
-                    with st.expander("profile"):
-                        st.write(p["summary"])
-                        st.caption(", ".join(p["skills"]))
+                    with st.expander("see the full profile and how it was transformed"):
+                        render_pipeline(p)
 
 
 PAGES = {
