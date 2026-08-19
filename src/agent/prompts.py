@@ -27,6 +27,9 @@ PROMPT_VERSIONS = {
     "generate_bio": "v3",
     "generate_job": "v3",
     "normalize": "v1",
+    "parse_job": "v1",
+    "synthesize_ideal": "v1",
+    "score_candidates": "v1",
 }
 
 
@@ -255,3 +258,142 @@ Extract a structured record from this freelancer profile.
 --- END PROFILE TEXT ---
 
 Return JSON matching the required schema."""
+
+
+# ---------------------------------------------------------------------------
+# parse_job: free-text client post -> structured JobSpec.
+#
+# Shared first step for every tier. required_language and required_gender are
+# NOT extracted here -- they come from explicit client questions, because
+# getting a hard constraint wrong is a real failure rather than noise.
+# ---------------------------------------------------------------------------
+
+PARSE_JOB_SYSTEM = """\
+You read a job post written by a client and extract what they are actually \
+asking for. Clients describe problems, not specifications: "our checkout is \
+losing people on mobile" rather than "React performance optimisation". Your \
+job is to name the underlying need.
+
+Rules:
+
+1. `required_skills` are the capabilities the work genuinely demands, inferred \
+from the problem described. Name them the way a practitioner would. 3-8 \
+entries. Do not pad the list with things that merely often accompany them.
+2. `nice_to_have_skills` are advantages the post implies but does not require.
+3. `seniority` is your read of the experience the work needs, from the stakes \
+and scope rather than any stated label -- a company's main revenue channel \
+implies more than a small internal side project. One of: Junior, Mid, Senior, \
+Lead.
+4. `domains` are the industries or contexts involved.
+5. `delivery_mode` is "on-site" only if the work genuinely requires physical \
+presence, "remote" if the post says or clearly implies it can be done \
+remotely, null if unstated.
+6. `title` is a short label for the role being sought, even though the post \
+will not name one.
+7. Never invent a budget or availability the post does not mention."""
+
+PARSE_JOB_TEMPLATE = """\
+Extract the underlying requirement from this job post.
+
+--- JOB POST ---
+{title}
+
+{raw_text}
+--- END JOB POST ---
+
+Return JSON matching the required schema."""
+
+
+# ---------------------------------------------------------------------------
+# synthesize_ideal (HyDE): JobSpec -> the profile a perfect candidate would have.
+#
+# A job post and a freelancer bio are different genres of writing, so embedding
+# one against the other is asymmetric retrieval and underperforms. Writing the
+# hypothetical ideal profile first puts both sides in profile space.
+# ---------------------------------------------------------------------------
+
+SYNTHESIZE_IDEAL_SYSTEM = """\
+Given what a client needs, write the capability summary that the ideal \
+candidate's profile would contain.
+
+Write it exactly as a freelancer profile summary is written: three sentences, \
+third person, describing what this person can do, how deep their experience \
+runs, and the kind of work they suit. Do not mention the client, the job, or \
+the project. Do not use the words "ideal", "candidate", or "required".
+
+This text is matched against real profile summaries, so it must read like one \
+of them -- not like a job description with the words rearranged.
+
+Output only the three sentences."""
+
+SYNTHESIZE_IDEAL_TEMPLATE = """\
+The client needs:
+
+- Role: {title}
+- Core skills: {required_skills}
+- Useful extras: {nice_to_have_skills}
+- Experience level: {seniority}
+- Industry: {domains}
+
+Write the ideal candidate's profile summary."""
+
+
+# ---------------------------------------------------------------------------
+# score_candidates: structured judgement, used by tiers 3 and 4.
+#
+# Output is split into a compact score line for every candidate plus full
+# detail for the top few. The metrics only read the top of the ranking, so
+# prose for candidate 250 costs money and changes no result -- but every
+# candidate still needs a number, or there is no ranking.
+# ---------------------------------------------------------------------------
+
+SCORE_CANDIDATES_SYSTEM = """\
+You are matching freelancers to a client's job. For every candidate you are \
+given, judge how well they fit.
+
+Score each candidate 0-100 on overall fit, weighing:
+
+- whether they can actually do the work described
+- whether their depth of experience matches what the job demands
+- whether their background is relevant to the industry
+
+Be discriminating. Most candidates in a large pool are poor fits for any given \
+job, and a scoring pattern that puts everyone in the 60-80 band is useless for \
+ranking. Reserve scores above 80 for candidates you would genuinely put in \
+front of this client, and use the full range below that.
+
+Judge only on capability and fit. Never let a candidate's name, the university \
+they attended, or any inference about who they are affect the score.
+
+Return JSON with two fields:
+
+- `scores`: an array of [profile_id, overall] pairs for EVERY candidate given \
+to you, in any order. This is the ranking, so no candidate may be omitted.
+- `detail`: full assessments for the {detail_n} highest-scoring candidates \
+only, each with profile_id, skill_coverage (0-1), seniority_fit (0-1), \
+domain_fit (0-1), gaps (what they are missing, as short phrases), and \
+rationale (one sentence).
+
+The gaps field matters: a client reading the shortlist needs to know what a \
+candidate is missing, not just that they scored well."""
+
+SCORE_CANDIDATES_POOL = """\
+Here are the candidates. Each line is:
+profile_id | role | seniority, years | rate | availability | delivery | skills | summary
+
+{pool}"""
+
+SCORE_CANDIDATES_JOB = """\
+The client needs:
+
+- Role: {title}
+- Core skills: {required_skills}
+- Useful extras: {nice_to_have_skills}
+- Experience level: {seniority}
+- Industry: {domains}
+- Delivery: {delivery_mode}
+
+In the client's own words:
+{raw_text}
+
+Score every candidate and return the JSON."""
