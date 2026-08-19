@@ -32,6 +32,10 @@ seniority_bands:
     max_years: 18
     share: 0.10
 
+# `delivery_mode` defaults to `remote` when unset -- the remote-export segment
+# the project is really about. Roles that require physical presence declare it
+# explicitly. On a profile it is capability; on a job, a requirement.
+#
 # Two informal groupings. There is no rigid data-model split between them --
 # `category` is carried through to ground_truth.json so eval metrics can be
 # segmented (tech vs creative), which is what stops a weak category hiding
@@ -123,6 +127,7 @@ roles:
     engagement: gig
     gig_noun: shoots
     gigs_per_year: [20, 50]
+    delivery_mode: on-site
 
   - name: Photo Editor
     category: creative
@@ -139,6 +144,7 @@ roles:
     engagement: gig
     gig_noun: video projects
     gigs_per_year: [12, 30]
+    delivery_mode: hybrid
 
   - name: UGC Creator
     category: creative
@@ -174,6 +180,7 @@ roles:
     engagement: gig
     gig_noun: campaigns
     gigs_per_year: [6, 18]
+    delivery_mode: hybrid
 
   - name: On-camera Presenter
     category: creative
@@ -194,6 +201,7 @@ roles:
     engagement: gig
     gig_noun: shoots
     gigs_per_year: [15, 40]
+    delivery_mode: hybrid
 
   - name: Event Photographer / Videographer
     category: creative
@@ -203,6 +211,7 @@ roles:
     engagement: gig
     gig_noun: events
     gigs_per_year: [15, 40]
+    delivery_mode: on-site
 
   - name: Event Planner / Coordinator
     category: creative
@@ -212,6 +221,7 @@ roles:
     engagement: gig
     gig_noun: events
     gigs_per_year: [6, 15]
+    delivery_mode: hybrid
 
 domains:
   - e-commerce

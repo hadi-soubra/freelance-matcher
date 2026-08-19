@@ -13,7 +13,10 @@ from __future__ import annotations
 # characters ("boutique" -> "tique"). Prose fields take no benefit from JSON,
 # so the layer is gone. Structured JSON is still used where the output really
 # is structured (scoring, parsing).
-PROMPT_VERSION = "v2"
+# v3: delivery mode (remote / on-site / hybrid) is now expressed in both the
+# bio and the job post. It is not one of the two explicit client questions, so
+# it has to be recoverable from the text by normalize and parse_job.
+PROMPT_VERSION = "v3"
 
 
 # ---------------------------------------------------------------------------
@@ -50,6 +53,10 @@ or "woman". Gender is stored as separate metadata and must not reach the \
 matching pipeline through the text.
 6. Mention their university only if one is given, and phrase it the way a \
 person would in passing.
+6b. Work the "Works" field in naturally rather than as a label -- "everything \
+delivered remotely", "I travel for shoots anywhere in Lebanon", "happy to come \
+on site or work remotely". This has to be recoverable from the text, since it \
+is never captured as a separate question.
 7. No markdown, no headings, no bullet points unless the writing style calls \
 for a sloppy inline list. Plain text only.
 8. Write dashes, quotes and apostrophes as ordinary literal characters. Never \
@@ -100,6 +107,7 @@ Structured facts:
 - Languages spoken: {languages}
 - Rate: {rate_band}
 - Availability: {availability}
+- Works: {delivery_mode}
 - University: {university}
 
 Work history:
@@ -145,6 +153,11 @@ slightly more organised.
 clearly stressed and writing quickly.
 6. Do not mention gender or language requirements in the text -- those are \
 captured as separate structured fields, not inferred from the post.
+6b. If a delivery mode is given, express it the way a client would -- "the \
+shoot is at our Beirut showroom", "fully remote is fine", "you'd need to be \
+here on the day". If it is "None", say nothing about location at all. Unlike \
+gender and language, this is NOT captured separately, so it has to be \
+recoverable from the text.
 7. Write dashes, quotes and apostrophes as ordinary literal characters. Never \
 write a backslash escape sequence.
 
@@ -162,6 +175,7 @@ problem in the client's own words, never as a technical specification.
 - Industry / context: {domain}
 - Experience level actually needed (imply, never state): {seniority}
 - The work involves, underneath: {skills}
+- Delivery mode: {delivery_mode}
 - Client's tone: {tone}
 
 Write the post now, in the TITLE/BODY format, and output nothing else."""

@@ -373,6 +373,22 @@ def _pick_languages(rng: random.Random) -> list[str]:
     return langs or ["English"]
 
 
+def _pick_delivery_mode(rng: random.Random, role: dict) -> str:
+    """What this freelancer can offer, given how the role is usually worked.
+
+    Individuals vary around the role default -- some remote workers will travel
+    on-site, some photographers also take remote retouching work -- so this is
+    not perfectly determined by role.
+    """
+    default = role.get("delivery_mode", "remote")
+    options, weights = {
+        "remote": (["remote", "hybrid"], [0.85, 0.15]),
+        "on-site": (["on-site", "hybrid"], [0.70, 0.30]),
+        "hybrid": (["hybrid", "remote", "on-site"], [0.50, 0.25, 0.25]),
+    }[default]
+    return rng.choices(options, weights=weights)[0]
+
+
 def _pick_rate_band(rng: random.Random, taxonomy: dict, seniority: str) -> str:
     bands = taxonomy["rate_bands"]
     weights_by_seniority = {
@@ -430,6 +446,8 @@ def sample_profile(rng: random.Random, idx: int, taxonomy: dict) -> dict:
     return {
         "profile_id": f"p{idx:04d}",
         "name": _pick_name(rng, taxonomy, gender),
+        "role": role["name"],
+        "category": role["category"],
         "gender": gender,
         "university": university,
         "skills": skills,
@@ -439,6 +457,7 @@ def sample_profile(rng: random.Random, idx: int, taxonomy: dict) -> dict:
         "domains": domains,
         "rate_band": _pick_rate_band(rng, taxonomy, seniority),
         "availability": rng.choice(taxonomy["availability"]),
+        "delivery_mode": _pick_delivery_mode(rng, role),
         "experience": entries,
         "_role": role["name"],
         "_category": role["category"],
@@ -471,6 +490,11 @@ def render_bio(cache: LLMCache, client, facts: dict) -> str:
         languages=", ".join(facts["languages"]),
         rate_band=facts["rate_band"],
         availability=facts["availability"],
+        delivery_mode={
+            "remote": "remotely only",
+            "on-site": "on site, in person",
+            "hybrid": "both remotely and on site",
+        }[facts["delivery_mode"]],
         university=facts["university"] or "none / not mentioned",
         experience=experience_lines,
     )
@@ -499,6 +523,8 @@ def generate_profiles(n: int, cache: LLMCache, client) -> list[GeneratedProfile]
             GeneratedProfile(
                 profile_id=facts["profile_id"],
                 name=facts["name"],
+                role=facts["role"],
+                category=facts["category"],
                 gender=facts["gender"],
                 university=facts["university"],
                 skills=facts["skills"],
@@ -508,6 +534,7 @@ def generate_profiles(n: int, cache: LLMCache, client) -> list[GeneratedProfile]
                 domains=facts["domains"],
                 rate_band=facts["rate_band"],
                 availability=facts["availability"],
+                delivery_mode=facts["delivery_mode"],
                 experience=facts["experience"],
                 raw_profile_text=bio,
             )
@@ -544,10 +571,21 @@ def sample_job_seed(rng: random.Random, idx: int, taxonomy: dict) -> dict:
     if role.get("gender_may_be_specified") and rng.random() < 0.40:
         required_gender = rng.choice(["Male", "Female"])
 
+    # What the work actually requires. Left unstated on some posts, which is
+    # realistic and keeps it a soft signal rather than an always-present filter.
+    role_mode = role.get("delivery_mode", "remote")
+    if rng.random() < 0.25:
+        delivery_mode = None
+    elif role_mode == "hybrid":
+        delivery_mode = rng.choice(["remote", "on-site"])
+    else:
+        delivery_mode = role_mode
+
     return {
         "job_id": f"j{idx:03d}",
         "role": role["name"],
         "category": category,
+        "delivery_mode": delivery_mode,
         "domain": rng.choice(role["typical_domains"]),
         "seniority": band["name"],
         "skills": skills,
@@ -563,6 +601,7 @@ def render_job_post(cache: LLMCache, client, seed: dict) -> dict:
         domain=seed["domain"],
         seniority=seed["seniority"],
         skills=", ".join(seed["skills"]),
+        delivery_mode=seed["delivery_mode"] or "None",
         tone=seed["tone"],
     )
     result = cache.call(
@@ -616,6 +655,9 @@ def generate_jobs(n: int, cache: LLMCache, client) -> list[dict]:
                 # Explicit client answers -- hard filters, never inferred from text.
                 "required_language": seed["required_language"],
                 "required_gender": seed["required_gender"],
+                # Soft signal: a hybrid freelancer may travel, and this drives
+                # a shortlist the client reviews, not an automatic exclusion.
+                "delivery_mode": seed["delivery_mode"],
                 # Generation provenance. Recorded for analysis only; the
                 # matching pipeline never reads this, and hand labelling must
                 # not be derived from it.
