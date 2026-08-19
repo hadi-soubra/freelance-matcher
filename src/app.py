@@ -377,7 +377,160 @@ def page_profiles() -> None:
     )
 
 
-PAGES = {"Label ground truth": page_label, "Profiles": page_profiles}
+# ---------------------------------------------------------------------------
+# Post a job
+# ---------------------------------------------------------------------------
+
+
+@st.cache_resource(show_spinner="Loading retrievers (first run loads the embedding model)…")
+def get_retrievers(include_llm: bool):
+    """Built once per session -- the embedding model takes ~30s to load."""
+    from eval.harness import build_retrievers, load_cards
+
+    return {r.name: r for r in build_retrievers(load_cards(), None, include_llm=include_llm)}
+
+
+TIER_BLURB = {
+    "lexical": "Word overlap (BM25). The baseline.",
+    "dense": "Meaning similarity via embeddings.",
+    "agentic": "Claude reads all 300 profiles. Costs money.",
+    "cascade": "Retrieval narrows to 20, then Claude judges. Costs money.",
+}
+
+
+def page_post_job() -> None:
+    from schemas import JobSpec
+
+    st.markdown('<div class="fm-eyebrow">Post a job</div>', unsafe_allow_html=True)
+    jobs = load_jobs()
+
+    preset = st.selectbox(
+        "Start from a corpus job, or write your own",
+        ["— write my own —"] + sorted(jobs),
+        format_func=lambda j: j if j.startswith("—") else f"{j} · {jobs[j]['title'][:70]}",
+    )
+    seed = jobs.get(preset)
+
+    text = st.text_area(
+        "Describe the work the way a client would — the problem, not the technology",
+        value=seed["raw_text"] if seed else "",
+        height=170,
+        placeholder="e.g. our checkout is losing people on mobile and we can't work out why",
+    )
+    title = st.text_input("Short title", value=seed["title"] if seed else "")
+
+    c1, c2, c3 = st.columns([1, 1, 2])
+    lang = c1.selectbox("Must speak", ["— any —", "Arabic", "English", "French", "Armenian"],
+                        index=0 if not (seed and seed["required_language"]) else
+                        ["— any —", "Arabic", "English", "French", "Armenian"].index(
+                            seed["required_language"]))
+    gender = c2.selectbox("Must be", ["— any —", "Male", "Female"],
+                          index=0 if not (seed and seed["required_gender"]) else
+                          ["— any —", "Male", "Female"].index(seed["required_gender"]))
+    c3.caption(
+        "These two are asked outright rather than inferred, because getting a "
+        "hard constraint wrong is a real failure. Everything else is read from "
+        "the text."
+    )
+
+    tiers = st.multiselect(
+        "Compare which approaches?",
+        list(TIER_BLURB), default=["lexical", "dense"],
+        format_func=lambda t: f"{t} — {TIER_BLURB[t]}",
+    )
+    paid = bool(set(tiers) & {"agentic", "cascade"})
+    if paid:
+        st.info(
+            "**agentic** and **cascade** call the Claude API — roughly $0.58 and "
+            "$0.09 per job. Repeat runs of the same job are free (cached)."
+        )
+
+    k = st.slider("Shortlist size", 3, 20, 10)
+
+    if not st.button("Find freelancers", type="primary", disabled=not (text and tiers)):
+        return
+
+    job = JobSpec(
+        job_id=preset if seed else "adhoc",
+        raw_text=text, title=title or "Untitled role",
+        category=seed["category"] if seed else "adhoc",
+        required_skills=[],
+        required_language=None if lang.startswith("—") else lang,
+        required_gender=None if gender.startswith("—") else gender,
+        delivery_mode=seed.get("delivery_mode") if seed else None,
+    )
+
+    import time
+
+    retrievers = get_retrievers(paid)
+    profiles = load_profiles()
+    cols = st.columns(len(tiers))
+
+    for col, name in zip(cols, tiers):
+        r = retrievers.get(name)
+        with col:
+            st.markdown(f"#### {name}")
+            if r is None:
+                st.error("not available")
+                continue
+
+            start = time.perf_counter()
+            with st.spinner(f"running {name}…"):
+                if hasattr(r, "ranked"):
+                    ranked = r.ranked(job, k)
+                    rows = [(rc.profile_id, rc.composite_score, rc.rerank_score)
+                            for rc in ranked]
+                else:
+                    rows = [(s.profile_id, s.retrieval_score, None) for s in r.search(job, k)]
+            elapsed = time.perf_counter() - start
+
+            diag = getattr(r, "diagnostics", {}).get(job.job_id, {})
+            usage = diag.get("usage")
+            bits = [f"{elapsed:.1f}s"]
+            if usage:
+                bits.append(f"${usage.cost_usd:.3f}")
+            if diag.get("missing"):
+                bits.append(f"{diag['missing']} unscored")
+            st.caption(" · ".join(bits))
+
+            if not rows:
+                st.warning("Nothing survived the hard filters.")
+                continue
+
+            for rank, (pid, score, detail) in enumerate(rows, 1):
+                p = profiles.get(pid)
+                if not p:
+                    continue
+                with st.container(border=True):
+                    st.markdown(
+                        f'<div style="display:flex;justify-content:space-between;'
+                        f'align-items:baseline"><b>{rank}. {html.escape(p["role"])}</b>'
+                        f'<span class="fm-pid">{score:.1f}</span></div>'
+                        f'<div class="fm-meta">{html.escape(p["name"])} · '
+                        f'{p["seniority"]} {p["years_exp"]:.1f}y · {p["rate_band"]} · '
+                        f'{p["delivery_mode"]}</div>',
+                        unsafe_allow_html=True,
+                    )
+                    if detail is not None and detail.rationale:
+                        st.markdown(
+                            f'<div class="fm-summary">{html.escape(detail.rationale)}</div>',
+                            unsafe_allow_html=True,
+                        )
+                        if detail.gaps:
+                            st.markdown(
+                                chips([chip("gap ", g, "req") for g in detail.gaps]),
+                                unsafe_allow_html=True,
+                            )
+                    with st.expander("profile"):
+                        st.write(p["summary"])
+                        st.caption(", ".join(p["skills"]))
+
+
+PAGES = {
+    "Post a job": page_post_job,
+    "Label ground truth": page_label,
+    "Profiles": page_profiles,
+}
 
 
 def main() -> None:
@@ -390,7 +543,7 @@ def main() -> None:
         "**0** — wrong fit\n\n"
         "Keep the rule fixed; drifting mid-way is the main threat to label quality."
     )
-    st.sidebar.caption("Post a Job and Evaluation appear once the tiers and labels exist.")
+    st.sidebar.caption("Evaluation appears once ground-truth labels exist.")
     PAGES[choice]()
 
 

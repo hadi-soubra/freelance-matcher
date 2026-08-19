@@ -3,7 +3,12 @@
 What each piece does, in plain English, and what's actually finished. Later
 steps depend on earlier ones working, so we don't skip ahead.
 
-**Status:** steps 0–2 done (code); full corpus generation is the next thing to run.
+**Status:** everything is built and working except the hand-labelling. Four
+matching methods run end to end; none of them has a *measured* score yet,
+because the answer key does not exist.
+
+**The one thing blocking real results:** labelling 851 job–freelancer pairs
+(~2 hours) in the web app.
 
 ---
 
@@ -44,7 +49,7 @@ else agrees on these shapes to talk to each other.
 
 ---
 
-## 2. `taxonomy.yaml` + `generate.py` — build the fake world — ✅ code done
+## 2. `taxonomy.yaml` + `generate.py` — build the fake world — ✅ done
 
 `taxonomy.yaml` is the master list of everything that can exist: roles, skills,
 seniority levels, domains, rate bands, languages, name pools, universities.
@@ -90,81 +95,119 @@ seniority levels, domains, rate bands, languages, name pools, universities.
       **soft** signal, not a hard filter, since this produces a shortlist a human
       reviews rather than an automatic decision.
 
-- [ ] **Run the full corpus: `python src/ingest/generate.py --profiles 300 --jobs 50`**
-      (~$4.09, ~34 min — estimated from measured smoke-test usage)
+- [x] **Full corpus generated: 300 profiles, 50 job posts** ($5.47)
+  - [x] circularity verified by measurement, not assumption: only **1%** of
+        canonical skill terms appear verbatim in job text, **0/50** posts name
+        their seeded role, **0/50** use forbidden seniority words
+  - [x] token overlap between a job and profiles of its correct role is **1.71x**
+        that of unrelated profiles — high enough that the keyword baseline is
+        not a strawman, low enough that meaning-based search has room to win
 
 ---
 
-## 3. `normalize.py` + `index.py` — clean up and store the profiles — ⬜ not started
+## 3. `normalize.py` + `index.py` — clean up and store the profiles — ✅ done
 
-- [ ] `normalize.py` — the AI reads each messy bio and pulls out a clean profile
-      card: role, skills, seniority, years of experience, languages, remote or
-      on-site, plus a 3-sentence summary. It only ever sees the messy text, never
-      the true facts — which is the whole point.
-- [ ] Bonus check for free: compare what the AI extracted against the true facts
-      from step 2 to measure how accurate the clean-up actually is
-- [ ] `index.py` — store the results: structured fields into a normal database
-      (SQLite), and the summary converted into a vector (a list of numbers
-      capturing its meaning) into a vector database (Chroma)
-- [ ] Verify on 10 profiles before running all 300
+- [x] All 300 bios read and turned into clean profile cards ($4.74)
+- [x] Measured how well extraction worked, against the facts we know are true:
 
----
+      | field | strict | loose |
+      |---|---|---|
+      | role | 71% | **98%** |
+      | seniority | 99% | 100% |
+      | skills recalled | 66% | **90%** |
+      | domains | — | 95% |
+      | delivery mode, rate, availability | **100%** | — |
+      | years of experience | ±0.11 years | |
+      | malformed AI responses | **0 / 300** | |
 
-## 4. `lexical.py` — Tier 1, the simplest matcher — ⬜ not started
-
-- [ ] Plain keyword overlap between the job post and the profile text
-- [ ] Deliberately the dumbest approach in the project — it's the baseline
-      everything else has to beat, which is what makes the other numbers mean
-      anything
-
----
-
-## 5. `metrics.py` + `harness.py` — the grading system — ⬜ not started
-
-- [ ] `metrics.py` — Precision@5 (of the top 5 recommended, how many were good),
-      MRR (how high the first good one ranked), NDCG@10 (rewards putting the
-      *best* people highest, not just good ones)
-- [ ] `harness.py` — runs every matching technique against every labelled job and
-      produces one results table
-- [ ] Report results **separately for tech and creative jobs**, not just an
-      overall average — otherwise "great at tech, useless at photography" hides
-      inside a single good-looking number
-- [ ] Also record time taken and money spent per technique — RQ2 is a
-      cost-benefit question and can't be answered without them
-- [ ] Bootstrap confidence intervals: with only ~50 jobs, small differences are
-      noise, and the report has to say so honestly
+- [x] **Seniority is computed from years rather than asked for.** 41 cards
+      originally contradicted themselves. The cause was a prompt gap: the model
+      was offered the labels Junior/Mid/Senior/Lead but never told what they
+      mean in years, so it invented its own boundaries and called a 15-year
+      freelancer "Senior". Since the taxonomy *defines* seniority by years,
+      computing it is definitionally right, free, and cannot contradict itself.
+- [x] `index.py` — 300 profiles and 50 jobs in SQLite; two separate vector
+      collections (normalized summary, and raw bio) so the
+      normalized-vs-raw comparison can actually be run
+- [x] **Caught a silent corruption bug:** the vector database quietly attaches
+      its own default embedding model to new collections. Any query written the
+      obvious way would have been converted by *that* model while the stored
+      vectors came from ours — two incompatible number spaces, meaningless
+      results, and no error message. Now disabled explicitly.
 
 ---
 
-## 6. Label the ground truth (by hand — the highest-value hours in the project) — ⬜ not started
+## 4. `lexical.py` — Method 1, plain keyword matching — ✅ done
 
-Sit down and personally grade each job post against the profiles: `2` = strong
-match, `1` = partial, `0` = no match. This is the answer key everything else is
-measured against.
-
-- [ ] Even split between tech and creative jobs so neither category hides behind
-      the other
-- [ ] Store in SQLite with a notes field — the cases agonised over become the
-      report's discussion section
-
-**Note — this moved later than originally planned.** 50 jobs × 300 profiles is
-15,000 pairs, which is far too many to grade by hand. The standard fix (used by
-TREC, so it's defensible in the report) is *pooling*: take the top ~20 from each
-technique, and hand-label only that pool — realistically 30–60 profiles per job.
-Anything no technique surfaced counts as 0. That requires tiers 1 and 2 to exist
-first, which is why labelling now sits after step 5.
+- [x] BM25 word overlap between the job post and the profile text
+- [x] **No stemming on purpose.** "photography" and "photographer" stay
+      different words. Merging them would flatter the baseline, and a baseline
+      that looks artificially strong makes the other methods look artificially
+      weak.
+- [x] Ties break by profile id, so re-running can never reshuffle results and
+      move the scores
 
 ---
 
-## 7. `dense.py` — Tier 2, semantic search — ⬜ not started
+## 5. `metrics.py` + `harness.py` — the grading system — ✅ done
 
-- [ ] Match on *meaning* rather than shared words, so "front-end engineer" can
-      match "React developer" despite sharing no vocabulary
-- [ ] Build a fake "ideal candidate" profile from the job post first, then search
-      profile-to-profile — comparing a client's problem description directly
-      against a CV is comparing two different kinds of writing
-- [ ] Ablation: measure how much that ideal-profile trick actually helps
-- [ ] **Answers RQ1** — does understanding meaning beat keyword search?
+- [x] Precision@5, MRR, NDCG@10, recall, and bootstrap confidence intervals
+- [x] **Every number verified against arithmetic done by hand.** This is the one
+      file where a silent bug would corrupt every result in the report with
+      nothing downstream to reveal it.
+- [x] Results reported per category as well as overall, so "great at tech,
+      useless at photography" cannot hide inside one good-looking average
+- [x] Jobs with no good match are skipped rather than scored zero — they say
+      nothing about a method and would drag all four down equally
+- [x] Time and money recorded per method, since RQ2 is a cost question
+
+---
+
+## 6. Label the ground truth — ⬜ **NOT STARTED — this is the blocker**
+
+Grade each job against its candidates: `2` = would shortlist, `1` = partial fit
+with a real gap, `0` = wrong. This is the answer key every result is measured
+against, and it is the one part that cannot be automated — an answer key written
+by a computer would only be checking whether the computer agrees with itself.
+
+- [x] Pooling built: **851 pairs instead of 15,000** (5.7%), 13–20 per job
+- [x] Labelling app built (see step 11)
+- [ ] **Label the 851 pairs (~2 hours)**
+- [ ] Use the notes field on anything you hesitate over — those cases are the
+      report's discussion section and cannot be reconstructed later
+
+**Why this sits after the methods rather than before.** 50 jobs × 300 profiles
+is 15,000 pairs, far beyond hand-grading, and a random sample would be useless
+since almost every random pair is an obvious non-match. Pooling takes what each
+method actually ranked highly and grades only that — the approach TREC uses, so
+it is defensible in the report. It does require the methods to exist first.
+
+Pool depth 10 is not a shortcut: Precision@5 and NDCG@10 only read the top 10,
+so a profile no method ranked that highly cannot affect either score.
+
+---
+
+## 7. `dense.py` — Method 2, meaning-based search — ✅ done
+
+- [x] Matches on meaning, so "front-end engineer" can match "React developer"
+      despite sharing no words
+- [x] A second version that searches the raw bios instead of the clean summaries,
+      so the normalized-vs-raw question can be answered with numbers
+
+**Early signal (rough proxy, not the real answer key):**
+
+| method | top 1 | top 5 | top 10 |
+|---|---|---|---|
+| keyword | 60% | 84% | 92% |
+| **meaning** | **76%** | **92%** | 96% |
+| meaning, raw bios | 58% | 90% | **100%** |
+
+Meaning beats keyword by 16 points at the top — against a baseline that turned
+out genuinely competitive rather than a strawman. The normalized-vs-raw result
+is the more interesting one: cleaning up the text before matching wins at the
+top of the list but *loses* on deep recall, because the raw bio carries more
+incidental vocabulary. A trade-off, not a clean win — and only the real answer
+key can settle it.
 
 ---
 
@@ -182,11 +225,16 @@ first, which is why labelling now sits after step 5.
 
 ---
 
-## 9. `cascade.py` — Tier 4, the combined approach — ⬜ not started
+## 9. `cascade.py` — Method 4, the combined approach — ✅ built and verified
 
-- [ ] Keyword + vector search narrow 300 down to 20, *then* the AI judges those 20
-- [ ] **Answers RQ2 alongside tier 3** — is combining techniques worth it, or does
-      narrowing first add complexity for no gain?
+- [x] Keyword + meaning search narrow 300 to 20, then Claude judges those 20
+- [x] Includes a fallback that widens the search when too few candidates survive
+- [x] Measured: **56s and $0.088 per job — about 7x cheaper than method 3**, and
+      on the test job it picked the same top candidate
+
+That gap is RQ2 in miniature. If method 4 matches method 3 at a seventh of the
+cost, narrowing first is vindicated; if it does not, the narrowing was throwing
+away people the AI would have found — which is a finding, not a bug to tune away.
 
 ---
 
@@ -206,17 +254,17 @@ Take an identical profile, change exactly one thing, and see if the score moves.
 
 ---
 
-## 11. `app.py` — the interface (Streamlit) — ⬜ not started
+## 11. `app.py` — the web interface — 🟡 mostly done
 
-Built gradually as each piece behind it starts working, not saved for the end.
+- [x] **Post a Job** — write or pick a job description, answer the two quick
+      questions, tick which methods to compare, and see the shortlists side by
+      side with reasons, gaps, cost and speed per method
+- [x] **Label ground truth** — the labelling tool from step 6
+- [x] **Profiles** — browse and filter all 300 freelancers
+- [ ] **Evaluation** — the results table, live. Waits on labels existing.
 
-- [ ] **Profiles** — add a freelancer, browse and filter everyone in the system
-- [ ] **Post a Job** — paste the description, answer the 2 quick questions
-      (required language, required gender), tick which techniques to compare, see
-      the ranked shortlists side by side with reasons and gaps
-- [ ] **Evaluation** — a button that runs the full grading live and shows the
-      results table, cost and speed per technique, and the fairness results
-      (safe to click repeatedly — everything is cached)
+Also available from the terminal for quick checks:
+`.venv/bin/python src/match.py --job j002 --llm --why`
 
 ---
 
@@ -226,6 +274,37 @@ Built gradually as each piece behind it starts working, not saved for the end.
 - [ ] **Report** — 2–4 pages. The reflection section is graded, so it gets written
       honestly, including what broke and what would be done differently.
 - [ ] **Video** — 3 minutes: the plan, the execution, a live query, the results table
+
+---
+
+## Spend so far
+
+| | |
+|---|---|
+| Generating 300 profiles + 50 jobs | $5.47 |
+| Reading and structuring all 300 bios | $4.74 |
+| Verifying methods 3 and 4 on one job | ~$0.70 |
+| **Total** | **~$11** |
+
+Every API response is cached, so re-running any finished step is free. Only
+genuinely new work bills.
+
+Still to spend: **~$13** to run methods 3 and 4 across all 50 jobs. That run is
+not extra — it is the same work the final results table needs, just done
+earlier so its candidates are included in the answer key.
+
+---
+
+## What to do next, in order
+
+1. **Try it in the web app** — `.venv/bin/streamlit run src/app.py` → *Post a
+   job*. Confirm the recommendations look sensible before spending on all 50.
+2. **Run all four methods across the 50 jobs** to build the candidate list:
+   `.venv/bin/python src/eval/pool.py --depth 10 --llm` (~$13, ~60–90 min)
+3. **Label the 851 pairs** in the app (~2 hours). ← *the real bottleneck*
+4. **Run the grading** — `.venv/bin/python src/eval/harness.py --llm` — and the
+   results table becomes real
+5. Bias testing (step 10), the Evaluation page, then the report and video
 
 ---
 
@@ -241,3 +320,5 @@ Built gradually as each piece behind it starts working, not saved for the end.
 | Labels by hand, never from the taxonomy | Deriving the answer key from the same data that generated the profiles would make the results circular |
 | Metrics split by category | A weak category can hide inside a strong overall average |
 | It's a recommender, not a hiring decision | The client contacts, interviews and chooses — so gaps get flagged rather than candidates silently dropped |
+| Build methods 3 and 4 *before* labelling | Otherwise the answer key only covers what methods 1 and 2 found, and a second labelling session would be needed later |
+| Verify each expensive step on one item first | Testing method 3 on a single job caught three API schema restrictions that would each have failed 50 times over |
