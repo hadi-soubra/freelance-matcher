@@ -78,11 +78,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depth", type=int, default=CASCADE_SHORTLIST_K)
     parser.add_argument("--out", type=Path, default=POOL_PATH)
+    parser.add_argument("--llm", action="store_true",
+                        help="include the paid agentic tiers in the pool")
     args = parser.parse_args()
 
     cards = load_cards()
     jobs = load_jobs()
-    retrievers = build_retrievers(cards, None)
+    retrievers = build_retrievers(cards, None, include_llm=args.llm)
     print(f"pooling top-{args.depth} from: {', '.join(r.name for r in retrievers)}")
     if len(retrievers) < 2:
         print(

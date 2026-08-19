@@ -183,6 +183,7 @@ def print_table(aggregates: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tiers", nargs="*", default=None, help="subset to run")
+    parser.add_argument("--llm", action="store_true", help="include the paid agentic tiers")
     parser.add_argument("--k", type=int, default=TOP_K)
     parser.add_argument("--out", type=Path, default=RESULTS_DIR / "results.csv")
     args = parser.parse_args()
@@ -200,7 +201,7 @@ def main() -> None:
         )
         return
 
-    retrievers = build_retrievers(cards, args.tiers)
+    retrievers = build_retrievers(cards, args.tiers, include_llm=args.llm)
     all_rows, aggregates = [], []
     for r in retrievers:
         rows, agg = evaluate(r, jobs, labels, args.k)
@@ -220,23 +221,40 @@ def main() -> None:
     print(f"\n-> {args.out}")
 
 
-def build_retrievers(cards: list[ProfileCard], only: list[str] | None):
-    """Instantiate the tiers that are currently implemented.
+def build_retrievers(
+    cards: list[ProfileCard],
+    only: list[str] | None = None,
+    include_llm: bool = False,
+):
+    """Instantiate the tiers.
 
-    Imported lazily so a missing optional dependency only breaks the tier that
-    needs it, rather than the whole harness.
+    The agentic tiers are opt-in via `include_llm` because they cost money to
+    run. Everything else is free, so callers that only need the cheap tiers do
+    not accidentally spend.
     """
-    built = []
     from retrieval.lexical import LexicalRetriever
 
-    built.append(LexicalRetriever(cards))
+    built = [LexicalRetriever(cards)]
 
     try:
-        from retrieval.dense import DenseRetriever  # noqa: F401
+        from retrieval.dense import DenseRetriever
 
-        built.append(DenseRetriever(cards))
-    except ImportError:
-        pass  # tier 2 not built yet
+        dense = DenseRetriever(cards)
+        built.append(dense)
+    except (ImportError, RuntimeError):
+        dense = None
+
+    if include_llm:
+        import anthropic
+
+        from cache import LLMCache
+        from retrieval.agentic import AgenticRetriever
+        from retrieval.cascade import CascadeRetriever
+
+        cache, client = LLMCache(), anthropic.Anthropic()
+        built.append(AgenticRetriever(cache, client, cards))
+        if dense is not None:
+            built.append(CascadeRetriever(cache, client, cards, built[0], dense))
 
     if only:
         built = [r for r in built if r.name in only]

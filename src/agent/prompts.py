@@ -367,8 +367,9 @@ they attended, or any inference about who they are affect the score.
 
 Return JSON with two fields:
 
-- `scores`: an array of [profile_id, overall] pairs for EVERY candidate given \
-to you, in any order. This is the ranking, so no candidate may be omitted.
+- `scores`: one entry per candidate as {{"id": profile_id, "s": overall}}, for \
+EVERY candidate given to you, in any order. This is the ranking, so no \
+candidate may be omitted.
 - `detail`: full assessments for the {detail_n} highest-scoring candidates \
 only, each with profile_id, skill_coverage (0-1), seniority_fit (0-1), \
 domain_fit (0-1), gaps (what they are missing, as short phrases), and \

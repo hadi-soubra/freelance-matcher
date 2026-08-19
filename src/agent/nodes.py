@@ -53,9 +53,17 @@ _PARSE_SCHEMA = {
         "title": {"type": "string"},
         "required_skills": {"type": "array", "items": {"type": "string"}},
         "nice_to_have_skills": {"type": "array", "items": {"type": "string"}},
-        "seniority": {"type": ["string", "null"], "enum": ["Junior", "Mid", "Senior", "Lead", None]},
+        # A nullable enum has to be expressed as anyOf; the API rejects an
+        # enum whose values do not all match a ["string","null"] type array.
+        "seniority": {"anyOf": [
+            {"type": "string", "enum": ["Junior", "Mid", "Senior", "Lead"]},
+            {"type": "null"},
+        ]},
         "domains": {"type": "array", "items": {"type": "string"}},
-        "delivery_mode": {"type": ["string", "null"], "enum": ["remote", "on-site", "hybrid", None]},
+        "delivery_mode": {"anyOf": [
+            {"type": "string", "enum": ["remote", "on-site", "hybrid"]},
+            {"type": "null"},
+        ]},
     },
     "required": ["title", "required_skills", "nice_to_have_skills", "seniority",
                  "domains", "delivery_mode"],
@@ -154,17 +162,26 @@ def _score_schema(detail_n: int) -> dict:
     return {
         "type": "object",
         "properties": {
+            # Short keys rather than [id, score] tuples: the API rejects
+            # arrays with minItems > 1, so a fixed-length pair cannot be
+            # expressed. Two-character keys keep the token cost close.
             "scores": {
                 "type": "array",
                 "items": {
-                    "type": "array",
-                    "prefixItems": [{"type": "string"}, {"type": "number"}],
-                    "minItems": 2, "maxItems": 2,
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string"},
+                        "s": {"type": "number"},
+                    },
+                    "required": ["id", "s"],
+                    "additionalProperties": False,
                 },
             },
+            # No maxItems: the API's schema subset rejects array length
+            # constraints, so the detail count is enforced by the prompt and
+            # by only reading the entries we need.
             "detail": {
                 "type": "array",
-                "maxItems": detail_n,
                 "items": {
                     "type": "object",
                     "properties": {
@@ -189,6 +206,7 @@ def _score_schema(detail_n: int) -> dict:
 def score_candidates(
     cache, client, job: JobSpec, candidates: list[ProfileCard],
     detail_n: int = RATIONALE_TOP_N, node_suffix: str = "",
+    cache_pool: bool = False,
 ) -> tuple[dict[str, CandidateScore], dict]:
     """Score every candidate; return (scores by id, diagnostics).
 
@@ -205,14 +223,20 @@ def score_candidates(
     node = "score_candidates"
     pool_text = "\n".join(_pool_line(c) for c in candidates)
 
+    # Only worth a cache breakpoint when the pool repeats across queries.
+    # Tier 3 sends the same 300 profiles every time, so the write pays for
+    # itself many times over. Tier 4 sends a different shortlist per job, and
+    # a write that is never read just costs 1.25x for nothing.
+    pool_block: dict = {"type": "text", "text": SCORE_CANDIDATES_POOL.format(pool=pool_text)}
+    if cache_pool:
+        pool_block["cache_control"] = {"type": "ephemeral"}
+
     result = cache.call(
         client, node_name=node + node_suffix, prompt_version=version_for(node),
         model=MODEL, max_tokens=MAX_TOKENS,
         system=[
             {"type": "text", "text": SCORE_CANDIDATES_SYSTEM.format(detail_n=detail_n)},
-            {"type": "text",
-             "text": SCORE_CANDIDATES_POOL.format(pool=pool_text),
-             "cache_control": {"type": "ephemeral"}},
+            pool_block,
         ],
         messages=[{"role": "user", "content": SCORE_CANDIDATES_JOB.format(
             title=job.title,
@@ -260,9 +284,9 @@ def _parse_scores(
     scores: dict[str, CandidateScore] = {}
     unknown = 0
     for entry in data.get("scores", []):
-        if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+        if not isinstance(entry, dict) or "id" not in entry or "s" not in entry:
             continue
-        pid, overall = entry
+        pid, overall = entry["id"], entry["s"]
         if pid not in valid_ids:
             unknown += 1
             continue
