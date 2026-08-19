@@ -299,6 +299,22 @@ universities:
     - Arts, Sciences and Technology University in Lebanon
   # Not everyone in the pool has a degree; some roles rarely require one.
   none_share: 0.2
+  # Conventional abbreviations. Extraction legitimately returns either form,
+  # and the RQ3 probe swaps universities, so both have to resolve to the same
+  # institution. Not all are plain first-letter acronyms -- AUL is the usual
+  # short form of "Arts, Sciences and Technology University in Lebanon".
+  abbreviations:
+    American University of Beirut: AUB
+    Lebanese American University: LAU
+    Université Saint-Joseph de Beyrouth: USJ
+    Lebanese University: LU
+    Notre Dame University - Louaize: NDU
+    Beirut Arab University: BAU
+    American University of Science and Technology: AUST
+    Haigazian University: HU
+    Antonine University: UA
+    Modern University for Business and Science: MUBS
+    Arts, Sciences and Technology University in Lebanon: AUL
 
 # Name pools for the RQ3 fairness probe: the same profile is re-run with a
 # name drawn from each origin, holding skills constant, to measure whether

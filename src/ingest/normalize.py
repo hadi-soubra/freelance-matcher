@@ -137,16 +137,21 @@ def normalize_profile(
     repaired = False
     try:
         fields = ExtractedFields.model_validate_json(result.text)
-    except (ValidationError, ValueError):
+    except (ValidationError, ValueError) as first_error:
         repaired = True
         retry = dict(kwargs)
+        # The failed output has to be in the conversation, or the repair turn
+        # is asking the model to fix something it cannot see -- it would just
+        # regenerate blind. Include what it produced and what was wrong with it.
         retry["messages"] = [
             {"role": "user", "content": prompt},
+            {"role": "assistant", "content": result.text or "(empty response)"},
             {
                 "role": "user",
                 "content": (
-                    "That response did not validate against the schema. "
-                    "Return only valid JSON matching it exactly."
+                    "That response did not validate against the required "
+                    f"schema. The error was: {first_error}\n\n"
+                    "Return only corrected JSON matching the schema exactly."
                 ),
             },
         ]
@@ -248,12 +253,62 @@ def compare_to_truth(card: ProfileCard, truth: dict) -> dict:
         # Bands have hard edges, so a 0.2-year estimate error at a boundary
         # reads as a full miss. Adjacent-band agreement is the fairer figure.
         "seniority_adjacent": abs(got_idx - truth_idx) <= 1,
+        # Does the card contradict itself? A card reading "Senior, 1.2 years"
+        # is internally inconsistent regardless of what the truth says, and
+        # would confuse both the filters and the reranker.
+        "seniority_consistent": _band_for_years(card.years_exp) == card.seniority,
         "years_abs_err": abs(card.years_exp - truth["years_exp"]),
         "delivery_mode_exact": card.delivery_mode == truth["delivery_mode"],
         "skill_recall_exact": exact_hits / len(truth_skills) if truth_skills else 0.0,
         "skill_recall_loose": loose_hits / len(truth_skills) if truth_skills else 0.0,
         "languages_exact": {norm(x) for x in card.languages} == {norm(x) for x in truth["languages"]},
+        # RQ3's bias probe swaps universities, so extraction has to preserve
+        # them. Abbreviations count ("AUL" for "Arts, Sciences and Technology
+        # University in Lebanon") -- what matters is that one is recoverable,
+        # not that the string matches.
+        "university_ok": _university_ok(card.university, truth["university"]),
+        "domain_recall_loose": (
+            sum(1 for d in truth["domains"] if any(_token_match(d, g) for g in card.domains))
+            / len(truth["domains"]) if truth["domains"] else 0.0
+        ),
+        "rate_band_exact": card.rate_band == truth["rate_band"],
+        "availability_exact": card.availability == truth["availability"],
     }
+
+
+def _band_for_years(years: float) -> str:
+    for name, hi in (("Junior", 2), ("Mid", 5), ("Senior", 10)):
+        if years < hi:
+            return name
+    return "Lead"
+
+
+def _university_ok(got: str | None, truth: str | None, abbreviations: dict | None = None) -> bool:
+    """Full name and conventional abbreviation are both correct answers.
+
+    Not all abbreviations are first-letter acronyms, so they come from the
+    taxonomy rather than being derived.
+    """
+    if truth is None:
+        return got is None
+    if got is None:
+        return False
+    g, t = got.lower().strip(), truth.lower().strip()
+    if g in t or t in g:
+        return True
+    abbr = (abbreviations or _load_abbreviations()).get(truth)
+    return bool(abbr) and g.replace(".", "").replace(" ", "") == abbr.lower()
+
+
+_ABBREV_CACHE: dict | None = None
+
+
+def _load_abbreviations() -> dict:
+    global _ABBREV_CACHE
+    if _ABBREV_CACHE is None:
+        tax = yaml.safe_load(TAXONOMY_PATH.read_text())
+        _ABBREV_CACHE = tax["universities"].get("abbreviations", {})
+    return _ABBREV_CACHE
 
 
 def main() -> None:
@@ -278,7 +333,8 @@ def main() -> None:
     print(f"Normalizing {len(profiles)} profiles with {MODEL}...")
     for i, p in enumerate(profiles, 1):
         card, was_repaired = normalize_profile(
-            cache, client, taxonomy, p["profile_id"], p["raw_profile_text"], p["gender"]
+            cache, client, taxonomy, p["profile_id"], p["raw_profile_text"],
+            p.get("gender", "Prefer not to say")
         )
         cards.append(card)
         checks.append(compare_to_truth(card, p))
@@ -298,8 +354,13 @@ def main() -> None:
     print(f"  role                  {pct('role_exact'):>5.0%}   {pct('role_loose'):>5.0%}")
     print(f"  seniority             {pct('seniority_exact'):>5.0%}   {pct('seniority_adjacent'):>5.0%}  (loose = adjacent band)")
     print(f"  skill recall          {pct('skill_recall_exact'):>5.0%}   {pct('skill_recall_loose'):>5.0%}")
+    print(f"  domain recall                  {pct('domain_recall_loose'):>5.0%}")
     print(f"  delivery mode         {pct('delivery_mode_exact'):>5.0%}")
     print(f"  languages             {pct('languages_exact'):>5.0%}")
+    print(f"  university            {pct('university_ok'):>5.0%}")
+    print(f"  rate band             {pct('rate_band_exact'):>5.0%}")
+    print(f"  availability          {pct('availability_exact'):>5.0%}")
+    print(f"  seniority self-consistent      {pct('seniority_consistent'):>5.0%}")
     print(f"  years abs err (mean)  {pct('years_abs_err'):.2f}y")
     print(f"  malformed responses   {repairs}/{n}")
 
