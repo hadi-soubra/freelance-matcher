@@ -41,7 +41,15 @@ CSS = """
 
   .fm-role { font-size: 1.5rem; font-weight: 680; line-height: 1.25; margin: 0; }
   .fm-pid  { font-size: .78rem; opacity: .5; font-family: ui-monospace, monospace; }
-  .fm-summary { font-size: 1.02rem; line-height: 1.72; margin: .9rem 0 0; }
+  .fm-bio {
+    font-size: .98rem; line-height: 1.75; white-space: pre-wrap;
+    margin: .3rem 0 0;
+  }
+  .fm-summary {
+    font-size: .9rem; line-height: 1.65; margin: .3rem 0 .8rem;
+    opacity: .78; padding-left: .7rem;
+    border-left: 2px solid rgba(128,128,128,.35);
+  }
 
   .fm-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .1rem; }
   .fm-chip {
@@ -244,38 +252,52 @@ def page_label() -> None:
             unsafe_allow_html=True,
         )
 
-        st.markdown(
-            f'<div class="fm-summary">{html.escape(prof["summary"])}</div>',
-            unsafe_allow_html=True,
-        )
         st.markdown("<hr>", unsafe_allow_html=True)
 
-        # Requirement chips are coloured against the job so a hard mismatch is
-        # obvious without re-reading the post.
-        lang_ok = (not job["required_language"]) or any(
-            l.lower() == job["required_language"].lower() for l in prof["languages"]
-        )
-        gender_ok = (not job["required_gender"]) or prof["gender"] == job["required_gender"]
-        deliv_ok = (not job["delivery_mode"]) or prof["delivery_mode"] in (
-            job["delivery_mode"], "hybrid"
-        )
-        meta = [
-            chip("", ", ".join(prof["languages"]), "" if lang_ok else "bad"),
-            chip("", prof["delivery_mode"], "" if deliv_ok else "bad"),
-            chip("", prof["rate_band"]),
-            chip("", prof["availability"]),
-        ]
-        if job["required_gender"]:
-            meta.append(chip("", prof["gender"], "ok" if gender_ok else "bad"))
-        st.markdown(chips(meta), unsafe_allow_html=True)
-        st.markdown(
-            chips([chip("", s) for s in prof["skills"]]
-                  + [chip("domain ", d) for d in prof["domains"]]),
-            unsafe_allow_html=True,
-        )
+        # The bio is primary, the extracted card secondary. Judging from the
+        # summary alone would mean labelling what the pipeline extracted rather
+        # than who the person is -- so anything normalization dropped would be
+        # missing from the ground truth too, and the system could never be
+        # penalised for losing it.
+        left, right = st.columns([3, 2], gap="medium")
 
-        with st.expander("Original bio (what normalization actually read)"):
-            st.write(prof["raw_text"])
+        with left:
+            st.markdown(
+                '<div class="fm-eyebrow">Profile as written — judge from this</div>'
+                f'<div class="fm-bio">{html.escape(prof["raw_text"])}</div>',
+                unsafe_allow_html=True,
+            )
+
+        with right:
+            st.markdown(
+                '<div class="fm-eyebrow">What the system extracted</div>'
+                f'<div class="fm-summary">{html.escape(prof["summary"])}</div>',
+                unsafe_allow_html=True,
+            )
+
+            # Chips are coloured against the job, so a hard mismatch is obvious
+            # without re-reading the post.
+            lang_ok = (not job["required_language"]) or any(
+                l.lower() == job["required_language"].lower() for l in prof["languages"]
+            )
+            gender_ok = (not job["required_gender"]) or prof["gender"] == job["required_gender"]
+            deliv_ok = (not job["delivery_mode"]) or prof["delivery_mode"] in (
+                job["delivery_mode"], "hybrid"
+            )
+            meta = [
+                chip("", ", ".join(prof["languages"]), "" if lang_ok else "bad"),
+                chip("", prof["delivery_mode"], "" if deliv_ok else "bad"),
+                chip("", prof["rate_band"]),
+                chip("", prof["availability"]),
+            ]
+            if job["required_gender"]:
+                meta.append(chip("", prof["gender"], "ok" if gender_ok else "bad"))
+            st.markdown(chips(meta), unsafe_allow_html=True)
+            st.markdown(
+                chips([chip("", s) for s in prof["skills"]]
+                      + [chip("domain ", d) for d in prof["domains"]]),
+                unsafe_allow_html=True,
+            )
 
     notes = st.text_input(
         "Notes — anything you hesitated over becomes the report's discussion section",
