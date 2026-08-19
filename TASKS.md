@@ -322,3 +322,5 @@ earlier so its candidates are included in the answer key.
 | It's a recommender, not a hiring decision | The client contacts, interviews and chooses — so gaps get flagged rather than candidates silently dropped |
 | Build methods 3 and 4 *before* labelling | Otherwise the answer key only covers what methods 1 and 2 found, and a second labelling session would be needed later |
 | Verify each expensive step on one item first | Testing method 3 on a single job caught three API schema restrictions that would each have failed 50 times over |
+| Work history is shown, not matched on | Its substance already reaches the matcher through the summary ("four years across NGO and fashion work"); employer names are low signal for fit |
+| Engagement style (one-off gig vs long retainer) deliberately not matched on | The signal is clearly there in profiles — gig work averages 2.5-month engagements, contract work 21.6 — but only 9 of 50 job posts express any preference, and the system's job is recommending the right *people*. Whether the work becomes a gig or a contract is settled between client and freelancer afterwards. |
