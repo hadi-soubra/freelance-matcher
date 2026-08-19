@@ -154,6 +154,19 @@ CSS = """
     white-space: nowrap;
   }
   .fm-why { font-size: .84rem; line-height: 1.6; margin: .1rem 0 .45rem; opacity: .9; }
+
+  /* Work history: shown to the person reading a shortlist, not fed to the
+     matcher. The shape of a career -- many short bookings versus a few long
+     engagements -- is legible here at a glance. */
+  .fm-exps { display: flex; flex-direction: column; gap: .5rem; margin-top: .3rem; }
+  .fm-exp { display: flex; gap: .6rem; font-size: .78rem; line-height: 1.45; }
+  .fm-exp-when {
+    flex: 0 0 6.6rem; font-family: ui-monospace, monospace; font-size: .72rem;
+    opacity: .55; padding-top: .1rem;
+  }
+  .fm-exp-what { flex: 1 1 auto; overflow-wrap: anywhere; }
+  .fm-exp-what b { font-weight: 620; }
+  .fm-exp-desc { display: block; opacity: .6; font-size: .74rem; margin-top: .12rem; }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -257,8 +270,25 @@ def render_pipeline(p: dict) -> None:
                 chip("", f"{truth['years_exp']}y"), chip("", truth["delivery_mode"]),
             ]), unsafe_allow_html=True)
             st.markdown(chips([chip("", s) for s in truth["skills"]]), unsafe_allow_html=True)
-            st.caption(f"{len(truth['experience'])} roles · "
-                       f"{', '.join(truth['languages'])} · {truth['rate_band']}")
+            st.caption(f"{', '.join(truth['languages'])} · {truth['rate_band']}")
+
+            # Work history is shown for the human reviewing a shortlist, not
+            # for matching. Its substance already reaches the scorer through
+            # the summary ("four years of agency experience across NGO
+            # communications and fashion branding"); the employer names it
+            # drops are low signal for deciding who fits a job.
+            st.markdown('<div class="fm-eyebrow" style="margin-top:.7rem">Work history</div>',
+                        unsafe_allow_html=True)
+            rows = "".join(
+                f'<div class="fm-exp">'
+                f'<span class="fm-exp-when">{html.escape(e["start_date"])} – '
+                f'{html.escape(e["end_date"] or "now")}</span>'
+                f'<span class="fm-exp-what"><b>{html.escape(e["title"])}</b><br>'
+                f'{html.escape(e["company"])}'
+                f'<span class="fm-exp-desc">{html.escape(e["description"])}</span></span></div>'
+                for e in sorted(truth["experience"], key=lambda x: x["start_date"], reverse=True)
+            )
+            st.markdown(f'<div class="fm-exps">{rows}</div>', unsafe_allow_html=True)
 
     with cols[-2]:
         st.markdown('<div class="fm-eyebrow">2 · As the freelancer wrote it</div>'
