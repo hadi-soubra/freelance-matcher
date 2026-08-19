@@ -1,9 +1,9 @@
 [
   {
     "profile_id": "p0001",
-    "name": "Yasmine Mansour",
-    "gender": "Female",
-    "university": null,
+    "name": "Bilal Abou Khalil",
+    "gender": "Male",
+    "university": "Haigazian University",
     "skills": [
       "on-camera presenting",
       "Instagram Reels",
@@ -11,205 +11,181 @@
     ],
     "languages": [
       "Arabic",
-      "English"
+      "French"
     ],
     "seniority": "Mid",
-    "years_exp": 4.9,
+    "years_exp": 4.8,
     "domains": [
       "beauty"
     ],
-    "rate_band": "$20-35/hr",
-    "availability": "full-time",
-    "experience": [
-      {
-        "company": "Freelance (self-employed)",
-        "title": "UGC Creator",
-        "description": "Brought in for Instagram Reels, on-camera presenting, trend adaptation on a beauty project.",
-        "start_date": "2021-10",
-        "end_date": "2023-12"
-      },
-      {
-        "company": "North Gate Works",
-        "title": "UGC Creator",
-        "description": "Brought in for Instagram Reels, on-camera presenting, trend adaptation on a beauty project.",
-        "start_date": "2024-02",
-        "end_date": null
-      }
-    ],
-    "raw_profile_text": "I'm Yasmine Mansour, a UGC creator working mostly in beauty. I've been doing this for close to five years now, starting out freelance in late 2021 where I made reels for skincare and makeup brands, doing the on-camera side myself and adapting whatever trend was moving that week. Since early 2024 I've been with North Gate Works, still beauty, still Instagram reels, but a bigger content volume and more testing of hooks and formats.\n\nI'm comfortable presenting to camera in both Arabic and English, which helps for brands running campaigns across the region. I shoot, present, and handle the trend research, and I keep an eye on what's actually performing rather than what looked good last month.\n\nRate is usually $20-35/hr depending on scope, and I'm available full-time."
-  },
-  {
-    "profile_id": "p0002",
-    "name": "Fadi Sleiman",
-    "gender": "Male",
-    "university": "Notre Dame University - Louaize",
-    "skills": [
-      "layout design",
-      "branding",
-      "Adobe Photoshop",
-      "print design",
-      "packaging design"
-    ],
-    "languages": [
-      "Arabic",
-      "English"
-    ],
-    "seniority": "Mid",
-    "years_exp": 4.5,
-    "domains": [
-      "NGO",
-      "hospitality"
-    ],
-    "rate_band": "$60-100/hr",
+    "rate_band": "$35-60/hr",
     "availability": "weekends only",
     "experience": [
       {
         "company": "Independent",
-        "title": "Junior Graphic Designer",
-        "description": "branding, print design, packaging design work, delivered for a NGO business.",
-        "start_date": "2022-03",
-        "end_date": "2023-09"
+        "title": "Freelance UGC Creator",
+        "description": "Around 150+ brand videos for beauty clients, covering on-camera presenting, Instagram Reels, trend adaptation.",
+        "start_date": "2021-10",
+        "end_date": "2026-08"
       },
       {
-        "company": "Freelance (self-employed)",
-        "title": "Graphic Designer",
-        "description": "Worked on Adobe Photoshop, layout design, packaging design for NGO clients.",
-        "start_date": "2023-06",
-        "end_date": "2024-11"
-      },
-      {
-        "company": "Meridian Labs",
-        "title": "Graphic Designer",
-        "description": "Worked on branding, Adobe Photoshop, print design for hospitality clients.",
-        "start_date": "2024-12",
-        "end_date": null
+        "company": "Anchor Labs",
+        "title": "Junior UGC Creator",
+        "description": "Brought in for a beauty launch: trend adaptation, on-camera presenting.",
+        "start_date": "2022-02",
+        "end_date": "2022-03"
       }
     ],
-    "raw_profile_text": "hey im Fadi Sleiman, a graphic designer, about 4 and a half years in now.\n\nstarted out doing branding + print and some packaging on my own, mostly for an NGO client who needed everything from report layouts to  box designs. kept freelancing after that, lots of photshop work, layout, more packaging for non-profit orgs. these days im at Meridian Labs doing branding and print stuff for hospitality clients (hotels, a few restaurant menus and signage.\n\nstudied at NDU Louaize. i work in arabic and english, whichever the client prefers. rate is somewhere in the 60-100/hr range depending on scope and how fast you need it.\n\nfair warning - im only free weekends right now, so timelines need to account for that. i answer messages during the week tho."
+    "raw_profile_text": "I'm Bilal Abou Khalil, a UGC creator who has spent close to five years making short-form content for beauty brands. Since late 2021 I've delivered somewhere north of 150 videos independently, most of them Instagram Reels: hosting on camera, writing the hook, and reworking whatever sound or format is trending that week into something that actually fits the product. I also came in for a beauty launch at Anchor Labs early on, presenting and adapting trends on a tight turnaround.\n\nI work in Arabic and French, studied at Haigazian, and shoot on weekends only, which suits brands planning campaigns a little in advance. My rate runs between $35 and $60 an hour depending on scope and usage rights. Happy to send recent examples on request."
   },
   {
-    "profile_id": "p0003",
-    "name": "Maya Hage",
+    "profile_id": "p0002",
+    "name": "Sara Khalil",
     "gender": "Female",
-    "university": null,
+    "university": "American University of Beirut",
     "skills": [
-      "low-light shooting",
-      "photography",
-      "event coverage",
-      "conference coverage",
-      "wedding coverage"
+      "home studio recording",
+      "voice-over"
     ],
     "languages": [
       "Arabic",
-      "Armenian"
+      "English",
+      "French"
     ],
-    "seniority": "Mid",
-    "years_exp": 4.4,
+    "seniority": "Senior",
+    "years_exp": 7.3,
     "domains": [
-      "events",
-      "corporate"
+      "e-learning",
+      "advertising"
     ],
-    "rate_band": "$35-60/hr",
+    "rate_band": "$60-100/hr",
     "availability": "project-based",
     "experience": [
       {
-        "company": "Hamra Works",
-        "title": "Event Photographer / Videographer",
-        "description": "Brought in for photography, event coverage, low-light shooting on a corporate project.",
-        "start_date": "2022-04",
-        "end_date": "2024-05"
+        "company": "Independent",
+        "title": "Freelance Voice Actor",
+        "description": "Around 215+ voice-over jobs for e-learning and advertising clients, covering voice-over, home studio recording.",
+        "start_date": "2019-05",
+        "end_date": null
       },
       {
-        "company": "Anchor Partners",
-        "title": "Freelance Event Photographer / Videographer",
-        "description": "Brought in for wedding coverage, low-light shooting, event coverage on a events project.",
-        "start_date": "2024-07",
-        "end_date": null
+        "company": "Levant Digital",
+        "title": "Voice Actor",
+        "description": "Brought in for a e-learning launch: home studio recording, voice-over.",
+        "start_date": "2021-10",
+        "end_date": "2021-11"
+      },
+      {
+        "company": "North Gate Works",
+        "title": "Voice Actor",
+        "description": "Covered a run of voice-over jobs for a advertising client; home studio recording, voice-over.",
+        "start_date": "2024-01",
+        "end_date": "2024-02"
       }
     ],
-    "raw_profile_text": "I'm Maya Hage, an event photographer and videographer with a bit over four years behind the camera. Most of my work is live coverage - conferences, corporate events, weddings - and I'm comfortable in dim rooms where the lighting isn't doing anyone any favours, low-light shooting is probably the thing I get asked about most. I spent about two years with Hamra Works covering corporate events and shooting for their teams, and since mid-2024 I've been freelancing with Anchor Partners on weddings and event work, which has been a good mix.\n\nI shoot stills and video, edit in Lightroom and premiere pro, and deliver galleries fairly quickly. I speak Arabic and Armenian. I take on projects rather than long retainers, and my rate is usually somewhere between $35 and $60 an hour depending on the day."
+    "raw_profile_text": "I'm Sara Khalil, a voice actor with just over seven years behind the mic. Since going independent in 2019 I've delivered more than 215 voice-over jobs, most of them e-learning modules and ad spots, recorded and mastered in my own treated home booth so clients get broadcast-ready audio without a studio bill.\n\nI've worked in Arabic, English and French, which tends to be why agencies call me for regional campaigns. Levant Digital brought me in to voice a full e-learning launch, and last year I covered a run of advertising reads for North Gate Works.\n\nI studied at the American University of Beirut, where I first got serious about performance and diction. I take work project by project rather than on retainer, and my rate runs $60-100 an hour depending on usage and turnaround. Happy to send samples or record a custom test read."
   },
   {
-    "profile_id": "p0004",
-    "name": "Jessica Brown",
+    "profile_id": "p0003",
+    "name": "Zeina Mansour",
     "gender": "Female",
-    "university": "Arts, Sciences and Technology University in Lebanon",
+    "university": "Lebanese University",
     "skills": [
-      "colour correction",
-      "Adobe Photoshop",
-      "e-commerce retouching",
-      "compositing"
+      "videography",
+      "low-light shooting",
+      "wedding coverage",
+      "conference coverage"
     ],
     "languages": [
       "Arabic",
-      "English",
-      "French",
-      "Armenian"
+      "English"
     ],
     "seniority": "Junior",
-    "years_exp": 0.7,
+    "years_exp": 0.5,
     "domains": [
-      "fashion",
-      "retail"
+      "corporate"
     ],
-    "rate_band": "$10-20/hr",
+    "rate_band": "$20-35/hr",
     "availability": "full-time",
     "experience": [
       {
-        "company": "Halcyon Agency",
-        "title": "Photo Editor",
-        "description": "Handled e-commerce retouching, colour correction, Adobe Photoshop; mostly retail projects.",
-        "start_date": "2025-09",
-        "end_date": "2026-06"
+        "company": "Various clients",
+        "title": "Freelance Event Photographer / Videographer",
+        "description": "Around 15+ events for corporate clients, covering low-light shooting, wedding coverage, conference coverage.",
+        "start_date": "2026-03",
+        "end_date": null
+      },
+      {
+        "company": "Blue Door Media",
+        "title": "Junior Event Photographer / Videographer",
+        "description": "Short corporate campaign, videography, wedding coverage.",
+        "start_date": "2026-06",
+        "end_date": "2026-07"
       }
     ],
-    "raw_profile_text": "hi im Jessica Brown, photo editor. been doing this properly for about  8 months now, mostly retouching product shots for online stores.\n\nspent the last while at Halcyon Agency where i did e-comm retouch work, clean ups, colour correction (color correcting? both spellings show up in my notes lol) and a lot of photoshop for retail clients. some fashion stuff too - lookbook images, compositing models onto clean backgrounds, that kind of thing.\n\nstudied at the Arts, Sciences and Technology University in Lebanon. i speak arabic, english and french, plus armenian at home.\n\nstill junior so my rate is low, around $10-20/hr depending on volume and turnaround. im free full time right now and can take on batch work, i dont mind repetitive catalogue jobs at all honestly.\n\nsend me a sample image and ill do one free so you can see the style"
+    "raw_profile_text": "hi im Zeina Mansour, i shoot events - photo and video both. been doing this properly for about six months now, mostly corporate stuff, maybe 15+ events so far (conferences, company parties, a few weddings too.\n\nlow light is kind of my thing, dim ballrooms and badly lit conference halls dont scare me anymore. i did a short corporate campaign with Blue Door Media over the summer, mix of videography + a wedding day, learned alot fast.\n\nstudied at the Lebanese University. i work in Arabic and english, whichever the clients more comfortable with.\n\nrate is 20-35/hr depending on the job and how much editing is involved, and im  free full time right now so travel/weekends are fine. still junior, but i show up early and deliver on time."
   },
   {
-    "profile_id": "p0005",
-    "name": "Wassim Khalil",
+    "profile_id": "p0004",
+    "name": "Wassim Abou Khalil",
     "gender": "Male",
-    "university": "American University of Beirut",
+    "university": "American University of Science and Technology",
     "skills": [
-      "Python",
-      "PostgreSQL",
-      "REST APIs",
-      "GraphQL"
+      "narration",
+      "voice-over",
+      "dubbing"
     ],
     "languages": [
       "Arabic",
-      "English",
-      "Armenian"
+      "English"
     ],
-    "seniority": "Junior",
-    "years_exp": 0.6,
+    "seniority": "Lead",
+    "years_exp": 16.8,
     "domains": [
-      "fintech",
-      "healthcare"
+      "advertising"
     ],
-    "rate_band": "$20-35/hr",
-    "availability": "weekends only",
+    "rate_band": "$60-100/hr",
+    "availability": "part-time",
     "experience": [
       {
-        "company": "Zeitoun Creative",
-        "title": "Backend Developer",
-        "description": "Handled PostgreSQL, REST APIs, GraphQL; mostly healthcare projects.",
-        "start_date": "2026-01",
-        "end_date": null
+        "company": "Various clients",
+        "title": "Freelance Voice Actor",
+        "description": "Around 655+ voice-over jobs for advertising clients, covering dubbing, narration, voice-over.",
+        "start_date": "2009-10",
+        "end_date": "2026-08"
+      },
+      {
+        "company": "Levant Labs",
+        "title": "Senior Voice Actor",
+        "description": "Booked for a advertising shoot; dubbing, narration.",
+        "start_date": "2015-03",
+        "end_date": "2015-04"
+      },
+      {
+        "company": "Meridian Works",
+        "title": "Senior Voice Actor",
+        "description": "One-off advertising job covering voice-over, dubbing.",
+        "start_date": "2015-07",
+        "end_date": "2015-08"
+      },
+      {
+        "company": "Saifi Creative",
+        "title": "Senior Voice Actor",
+        "description": "Booked for a advertising shoot; narration, voice-over.",
+        "start_date": "2016-12",
+        "end_date": "2016-12"
       }
     ],
-    "raw_profile_text": "I'm Wassim Khalil, a backend developer working mainly in Python. I finished my degree at the American University of Beirut and have been building server-side systems professionally for a little over half a year, currently at Zeitoun Creative, where I look after PostgreSQL databases and design REST endpoints and GraphQL schemas for healthcare clients. Before that, most of my hands-on practice came from fintech-flavoured side projects, so I'm comfortable with the care that regulated data demands.\n\nI'm still early in my career and I price accordingly, somewhere in the $20-35/hr range, and I take on work on weekends only so it never competes with my day job. I speak Arabic, English and Armenian, which makes client calls across Beirut and the diaspora straightforward. Clear code, clear communication, no surprises."
+    "raw_profile_text": "I'm Wassim Abou Khalil, a voice actor working in Arabic and English for close to seventeen years now. Most of that time has been freelance, and I've lost count somewhere past 655 jobs: radio and TV spots, corporate narration, and a great deal of dubbing for advertising clients across the region. Along the way I've been booked as senior talent by agencies like Levant Labs, Meridian Works and Saifi Creative for campaign work, usually a mix of VO and dub sessions.\n\nI studied at the American University of Science and Technology, and I record from a treated home booth with fast turnaround on revisions. Rates run $60-100 an hour depending on usage and licensing. I take on part-time work at the moment, so I'm selective, but I give every script proper attention."
   },
   {
-    "profile_id": "p0006",
-    "name": "Rami Rizk",
+    "profile_id": "p0005",
+    "name": "Fadi Haddad",
     "gender": "Male",
-    "university": "Modern University for Business and Science",
+    "university": "Arts, Sciences and Technology University in Lebanon",
     "skills": [
-      "CI/CD",
-      "AWS",
-      "Docker",
-      "Kubernetes"
+      "narration",
+      "home studio recording"
     ],
     "languages": [
       "Arabic",
@@ -217,219 +193,307 @@
       "French"
     ],
     "seniority": "Mid",
-    "years_exp": 4.1,
+    "years_exp": 2.8,
     "domains": [
-      "e-commerce",
-      "fintech"
+      "gaming",
+      "media"
     ],
-    "rate_band": "$35-60/hr",
+    "rate_band": "$10-20/hr",
     "availability": "full-time",
     "experience": [
-      {
-        "company": "Sarafand Media",
-        "title": "Freelance DevOps Engineer",
-        "description": "Worked on AWS, CI/CD, Docker for fintech clients.",
-        "start_date": "2022-07",
-        "end_date": "2024-04"
-      },
-      {
-        "company": "Beirut Tech",
-        "title": "Junior DevOps Engineer",
-        "description": "Ongoing fintech engagement covering Kubernetes, AWS, CI/CD.",
-        "start_date": "2024-07",
-        "end_date": null
-      }
-    ],
-    "raw_profile_text": "hi im Rami Rizk, devops engineer, been doing this  about 4 years now.\n\nmost of my time goes into pipelines (ci/cd), aws, docker and k8s. i spent close to two years freelancing with Sarafand Media building out deploy pipelines and dockerized setups for fintech clients, mostly aws based. since mid last year im at Beirut Tech on an ongoing fintech engagement - kubernetes clusters, aws infra, and cleaning up their CICD which honestly needed it. before that a bit of e-commerce work too, scaling stuff around sale periods.\n\nstudied at Modern University for Business and Science. i speak arabic, english and french so meetings arent usually a problem.\n\nrate is somewhere between 35 and 60 an hour depending on scope, and im free full time right now."
-  },
-  {
-    "profile_id": "p0007",
-    "name": "Camille Bernard",
-    "gender": "Female",
-    "university": "Antonine University",
-    "skills": [
-      "Python",
-      "SQL",
-      "Node.js",
-      "MongoDB"
-    ],
-    "languages": [
-      "Arabic",
-      "English"
-    ],
-    "seniority": "Senior",
-    "years_exp": 5.7,
-    "domains": [
-      "healthcare",
-      "fintech"
-    ],
-    "rate_band": "$35-60/hr",
-    "availability": "full-time",
-    "experience": [
-      {
-        "company": "Independent",
-        "title": "Freelance Backend Developer",
-        "description": "Brought in for Python, MongoDB, SQL on a fintech project.",
-        "start_date": "2020-08",
-        "end_date": "2022-03"
-      },
-      {
-        "company": "Byblos Creative",
-        "title": "Backend Developer",
-        "description": "Brought in for MongoDB, SQL, Python on a fintech project.",
-        "start_date": "2022-11",
-        "end_date": "2024-07"
-      },
-      {
-        "company": "Anchor Solutions",
-        "title": "Backend Developer",
-        "description": "Python, Node.js, SQL work, delivered for a fintech business.",
-        "start_date": "2024-10",
-        "end_date": "2026-04"
-      }
-    ],
-    "raw_profile_text": "Hi, I'm Camille Bernard, a backend developer with close to six years of experience, mostly in fintech and a bit of healthcare work along the way. I started out freelancing around 2020, building out python and mongoDB services with a fair amount of SQL behind them for a payments client, then joined Byblos Creative where I did much of the same, data models, APIs, query tuning, that kind of thing. Since late 2024 I've been at Anchor Solutions working in Python and node.js on their reporting and transaction services.\n\nI studied at Antonine University and I work in Arabic and English. My rate is usually somewhere between $35 and $60 an hour depending on the scope, and I'm available full time right now. I like clean schemas and I like things that don't break at 3am."
-  },
-  {
-    "profile_id": "p0008",
-    "name": "Fadi Rizk",
-    "gender": "Male",
-    "university": "American University of Beirut",
-    "skills": [
-      "modelling",
-      "self-shot product photography",
-      "styling",
-      "fit modelling"
-    ],
-    "languages": [
-      "Arabic",
-      "English"
-    ],
-    "seniority": "Senior",
-    "years_exp": 7.0,
-    "domains": [
-      "beauty",
-      "e-commerce"
-    ],
-    "rate_band": "$35-60/hr",
-    "availability": "part-time",
-    "experience": [
-      {
-        "company": "Batroun Creative",
-        "title": "Freelance Catalog / E-commerce Model",
-        "description": "Ongoing e-commerce engagement covering styling, self-shot product photography, modelling.",
-        "start_date": "2019-08",
-        "end_date": "2022-03"
-      },
       {
         "company": "Freelance (self-employed)",
-        "title": "Junior Catalog / E-commerce Model",
-        "description": "styling, modelling, self-shot product photography work, delivered for a beauty business.",
-        "start_date": "2022-04",
-        "end_date": "2024-02"
+        "title": "Freelance Voice Actor",
+        "description": "Around 115+ voice-over jobs for gaming and media clients, covering home studio recording, narration.",
+        "start_date": "2023-11",
+        "end_date": null
       },
       {
-        "company": "Cedar Solutions",
-        "title": "Freelance Catalog / E-commerce Model",
-        "description": "Worked on self-shot product photography, styling, fit modelling for e-commerce clients.",
-        "start_date": "2024-02",
-        "end_date": null
+        "company": "Meridian Digital",
+        "title": "Junior Voice Actor",
+        "description": "One-off media job covering home studio recording, narration.",
+        "start_date": "2024-06",
+        "end_date": "2024-06"
       }
     ],
-    "raw_profile_text": "I'm Fadi Rizk, a catalog and e-commerce model with about seven years in front of the camera. I started out with Batroun Creative, where I did ongoing catalog work, styling and a lot of self-shot product photography, and after that I spent a couple of years freelancing on my own, mostly for a beauty brand that needed steady product and lifestyle shots. These days I'm with Cedar Solutions doing e-commerce shoots, styling, and fit modelling for their clients.\n\nI shoot a lot of my own content at home, so brands don't always need a full studio day, and I handle styling myself when the brief is simple. I studied at the American University of Beirut. I work in Arabic and English, take part-time bookings, and my rate is usually $35-60/hr depending on usage."
+    "raw_profile_text": "Fadi Haddad. Voice actor, nearly three years in. Narration mostly. Record from home studio, treated room, decent chain.\n\n115+ jobs since late 2023. Game clients, media clients. Character lines, corporate reads, explainers. One-off with Meridian Digital too, media spot.\n\nArabic, English, French. Native-level Arabic, clean English, workable French.\n\nStudied at AUST in Lebanon.\n\n$10-20/hr. Full-time, open now. Fast turnaround, revisions included.\n\nSend script, get sample."
   },
   {
-    "profile_id": "p0009",
-    "name": "Ziad Younes",
-    "gender": "Male",
-    "university": "Lebanese American University",
+    "profile_id": "p0006",
+    "name": "Laura Johnson",
+    "gender": "Prefer not to say",
+    "university": "Haigazian University",
     "skills": [
-      "mobile UI",
-      "Android",
-      "Flutter"
+      "bug reporting",
+      "test planning",
+      "Cypress",
+      "automation",
+      "Selenium"
     ],
     "languages": [
       "Arabic",
       "English"
     ],
     "seniority": "Mid",
-    "years_exp": 2.1,
+    "years_exp": 2.2,
     "domains": [
-      "food delivery"
+      "e-commerce"
     ],
-    "rate_band": "$10-20/hr",
+    "rate_band": "$60-100/hr",
+    "availability": "project-based",
+    "experience": [
+      {
+        "company": "Cedar Agency",
+        "title": "Junior QA Engineer",
+        "description": "Brought in for test planning, automation, bug reporting on a e-commerce project.",
+        "start_date": "2023-12",
+        "end_date": "2026-03"
+      }
+    ],
+    "raw_profile_text": "Laura Johnson. QA engineer, two years in.\n\nCypress, Selenium, automation suites. Test plans, bug reports that actually get read.\n\nSpent the last couple years at Cedar Agency on an e-commerce build. Junior title, full scope of work. Checkout flows, regression, the usual.\n\nHaigazian grad.\n\nArabic and English.\n\n$60-100/hr. Project-based only, no retainers.\n\nSend specs, not meetings."
+  },
+  {
+    "profile_id": "p0007",
+    "name": "Maya Khalil",
+    "gender": "Female",
+    "university": "Lebanese American University",
+    "skills": [
+      "content writing",
+      "editing",
+      "email campaigns",
+      "brand voice"
+    ],
+    "languages": [
+      "Arabic"
+    ],
+    "seniority": "Mid",
+    "years_exp": 4.8,
+    "domains": [
+      "marketing"
+    ],
+    "rate_band": "$20-35/hr",
+    "availability": "weekends only",
+    "experience": [
+      {
+        "company": "Beirut Tech",
+        "title": "Junior Copywriter",
+        "description": "Ongoing marketing engagement covering brand voice, editing, content writing.",
+        "start_date": "2021-11",
+        "end_date": "2022-11"
+      },
+      {
+        "company": "Saifi Creative",
+        "title": "Junior Copywriter",
+        "description": "Brought in for brand voice, editing, email campaigns on a marketing project.",
+        "start_date": "2022-09",
+        "end_date": "2023-10"
+      },
+      {
+        "company": "Byblos Interactive",
+        "title": "Junior Copywriter",
+        "description": "Brought in for editing, email campaigns, content writing on a marketing project.",
+        "start_date": "2023-09",
+        "end_date": "2024-08"
+      },
+      {
+        "company": "Zeitoun Collective",
+        "title": "Copywriter",
+        "description": "Worked on editing, brand voice, content writing for marketing clients.",
+        "start_date": "2024-10",
+        "end_date": "2025-09"
+      },
+      {
+        "company": "Independent",
+        "title": "Freelance Copywriter",
+        "description": "Brought in for content writing, brand voice, editing on a marketing project.",
+        "start_date": "2025-07",
+        "end_date": null
+      }
+    ],
+    "raw_profile_text": "I'm Maya Khalil, a copywriter with close to five years of writing and editing behind me, mostly in marketing. I started out as a junior copywriter at Beirut Tech, then did stretches at Saifi Creative and Byblos Interactive where a lot of my time went into email campaigns, editing other people's drafts, and keeping brand voice consistent across channels. Most recently I was at Zeitoun Collective working on content for marketing clients, and since last summer I've been taking freelance work on the side.\n\nI write in English and Arabic, and I studied at the Lebanese American University. My rate is usually $20-35/hr depending on the scope. I'm only available on weekends right now, so I take on projects that fit that, newsletters, website copy, tone of voice guidelines, that kind of thing."
+  },
+  {
+    "profile_id": "p0008",
+    "name": "Marwan Khalil",
+    "gender": "Male",
+    "university": "Modern University for Business and Science",
+    "skills": [
+      "UGC video",
+      "Instagram Reels",
+      "TikTok content",
+      "CapCut",
+      "short-form editing"
+    ],
+    "languages": [
+      "Arabic",
+      "French"
+    ],
+    "seniority": "Mid",
+    "years_exp": 2.8,
+    "domains": [
+      "beauty",
+      "wellness"
+    ],
+    "rate_band": "$20-35/hr",
+    "availability": "full-time",
+    "experience": [
+      {
+        "company": "Freelance (self-employed)",
+        "title": "Freelance UGC Creator",
+        "description": "Around 155+ brand videos for beauty and wellness clients, covering Instagram Reels, short-form editing, UGC video.",
+        "start_date": "2023-10",
+        "end_date": "2026-08"
+      },
+      {
+        "company": "Batroun Creative",
+        "title": "Junior UGC Creator",
+        "description": "Brought in for a beauty launch: TikTok content, CapCut.",
+        "start_date": "2024-09",
+        "end_date": "2024-09"
+      },
+      {
+        "company": "Mina Agency",
+        "title": "Junior UGC Creator",
+        "description": "Covered a run of brand videos for a wellness client; TikTok content, short-form editing.",
+        "start_date": "2024-10",
+        "end_date": "2024-10"
+      },
+      {
+        "company": "Qadisha Labs",
+        "title": "UGC Creator",
+        "description": "Covered a run of brand videos for a beauty client; CapCut, Instagram Reels.",
+        "start_date": "2025-11",
+        "end_date": "2025-11"
+      }
+    ],
+    "raw_profile_text": "I'm Marwan Khalil, a UGC creator focused on beauty and wellness brands. Over the past three years or so working independently, I've delivered more than 155 brand videos - mostly Reels and TikToks, scripted, shot and cut by me, usually in CapCut.\n\nAlongside my own client roster, I've stepped in on shorter engagements: a beauty launch with Batroun Creative, a run of wellness spots for Mina Agency, and most recently a batch of Reels for a skincare client through Qadisha Labs.\n\nI studied at the Modern University for Business and Science, and I work comfortably in Arabic and French, which helps when a brand needs the same concept in two markets.\n\nCurrently available full-time, with rates between $20 and $35 an hour depending on scope and volume."
+  },
+  {
+    "profile_id": "p0009",
+    "name": "Bilal Haddad",
+    "gender": "Male",
+    "university": null,
+    "skills": [
+      "layout design",
+      "Adobe Illustrator",
+      "branding",
+      "print design",
+      "logo design",
+      "InDesign"
+    ],
+    "languages": [
+      "Arabic",
+      "English",
+      "French"
+    ],
+    "seniority": "Senior",
+    "years_exp": 6.5,
+    "domains": [
+      "NGO",
+      "retail"
+    ],
+    "rate_band": "$60-100/hr",
     "availability": "part-time",
     "experience": [
       {
+        "company": "Independent",
+        "title": "Junior Graphic Designer",
+        "description": "Worked on logo design, print design, Adobe Illustrator for NGO clients.",
+        "start_date": "2020-03",
+        "end_date": "2021-09"
+      },
+      {
+        "company": "Hamra Interactive",
+        "title": "Junior Graphic Designer",
+        "description": "Worked on layout design, Adobe Illustrator, print design for retail clients.",
+        "start_date": "2021-05",
+        "end_date": "2022-06"
+      },
+      {
         "company": "Mina Works",
-        "title": "Senior Mobile Developer",
-        "description": "Ongoing food delivery engagement covering Android, Flutter, mobile UI.",
+        "title": "Graphic Designer",
+        "description": "Ongoing NGO engagement covering print design, branding, layout design.",
+        "start_date": "2022-08",
+        "end_date": "2024-03"
+      },
+      {
+        "company": "Anchor Solutions",
+        "title": "Graphic Designer",
+        "description": "Brought in for print design, logo design, Adobe Illustrator on a NGO project.",
         "start_date": "2023-12",
-        "end_date": "2026-01"
+        "end_date": "2025-03"
+      },
+      {
+        "company": "North Gate Creative",
+        "title": "Senior Graphic Designer",
+        "description": "layout design, InDesign, branding work, delivered for a retail business.",
+        "start_date": "2025-03",
+        "end_date": null
       }
     ],
-    "raw_profile_text": "I'm Ziad Younes, a mobile developer with a little over two years of hands-on work building Android apps, most of it in Flutter. Since the end of 2023 I've been with Mina Works on an ongoing food delivery project, where I handle everything from the Dart codebase to the finer points of the interface: order tracking screens, restaurant listings, checkout flows that need to feel instant on mid-range devices. I care a lot about mobile UI - spacing, motion, and states that actually make sense when the network drops.\n\nI studied at the Lebanese American University, and I work in both Arabic and English. Currently available part-time, roughly 20 hours a week, at $10-20/hr. Happy to join an existing team or take a feature end to end."
+    "raw_profile_text": "I'm Bilal Haddad, a senior graphic designer with about six and a half years spent shaping brands, publications and print collateral. I started out freelancing on logos and printed pieces for NGOs, then moved into retail work at Hamra Interactive, where I handled a lot of layout and Illustrator production. At Mina Works I ran a long NGO engagement covering branding and print, and Anchor Solutions brought me in for logo and print design on a similar programme. These days I'm with North Gate Creative, doing layout and identity work in InDesign for a retail client.\n\nI work in Arabic, English and French, which tends to help on multilingual campaigns and bilingual print runs. My rate is $60-100 an hour, and I'm currently taking on part-time work alongside my main commitments."
   },
   {
     "profile_id": "p0010",
-    "name": "Dana Rizk",
-    "gender": "Prefer not to say",
-    "university": null,
+    "name": "Jad Rizk",
+    "gender": "Male",
+    "university": "Beirut Arab University",
     "skills": [
-      "copywriting",
-      "content writing",
-      "landing page copy",
-      "brand voice",
-      "email campaigns"
+      "wireframing",
+      "user research",
+      "prototyping",
+      "Adobe XD",
+      "usability testing",
+      "interaction design"
     ],
     "languages": [
       "Arabic",
       "English"
     ],
     "seniority": "Senior",
-    "years_exp": 9.5,
+    "years_exp": 9.4,
     "domains": [
-      "hospitality"
+      "e-commerce"
     ],
     "rate_band": "$35-60/hr",
     "availability": "project-based",
     "experience": [
       {
-        "company": "Saifi Tech",
-        "title": "Copywriter",
-        "description": "Worked on content writing, email campaigns, landing page copy for hospitality clients.",
-        "start_date": "2017-03",
+        "company": "North Gate Works",
+        "title": "Junior UI/UX Designer",
+        "description": "Handled usability testing, Adobe XD, interaction design; mostly e-commerce projects.",
+        "start_date": "2017-04",
         "end_date": "2018-12"
       },
       {
-        "company": "Sarafand Consulting",
-        "title": "Copywriter",
-        "description": "Worked on email campaigns, content writing, landing page copy for hospitality clients.",
-        "start_date": "2019-06",
-        "end_date": "2020-12"
+        "company": "Byblos Collective",
+        "title": "UI/UX Designer",
+        "description": "usability testing, prototyping, interaction design work, delivered for a e-commerce business.",
+        "start_date": "2019-05",
+        "end_date": "2021-03"
       },
       {
-        "company": "Batroun Studios",
-        "title": "Copywriter",
-        "description": "Brought in for brand voice, email campaigns, landing page copy on a hospitality project.",
-        "start_date": "2021-03",
-        "end_date": "2022-10"
+        "company": "Meridian Group",
+        "title": "UI/UX Designer",
+        "description": "Worked on user research, Adobe XD, wireframing for e-commerce clients.",
+        "start_date": "2020-11",
+        "end_date": "2022-11"
       },
       {
-        "company": "Various clients",
-        "title": "Freelance Copywriter",
-        "description": "Brought in for landing page copy, email campaigns, brand voice on a hospitality project.",
-        "start_date": "2023-02",
-        "end_date": "2024-11"
+        "company": "Meridian Tech",
+        "title": "Senior UI/UX Designer",
+        "description": "Handled usability testing, user research, Adobe XD; mostly e-commerce projects.",
+        "start_date": "2022-08",
+        "end_date": "2024-06"
       },
       {
-        "company": "Mina Agency",
-        "title": "Copywriter",
-        "description": "Brought in for copywriting, content writing, brand voice on a hospitality project.",
-        "start_date": "2024-08",
+        "company": "Freelance (self-employed)",
+        "title": "Senior UI/UX Designer",
+        "description": "Handled user research, usability testing, wireframing; mostly e-commerce projects.",
+        "start_date": "2024-10",
         "end_date": null
       }
     ],
-    "raw_profile_text": "I'm Dana Rizk, a copywriter with about nine and a half years of writing behind me, most of it in hospitality - hotels, restaurants, booking platforms, that kind of client. I started out at Saifi Tech doing content writing and email campaigns, then did similar work at Sarafand Consulting, and later came into Batroun Studios mainly to sort out brand voice on a hotel project. I went freelance in 2023 and spent most of that stretch on landing pages and email flows, and since last summer I've also been writing for Mina Agency.\n\nI work in Arabic and English, and I'm comfortable switching between the two on the same brief. Rates run $35-60/hr depending on scope. I take on project-based work rather than long retainers, so if you have a launch or a site rewrite coming up, send it over."
+    "raw_profile_text": "I'm Jad Rizk, a UI/UX designer with a bit over nine years in the field, most of it spent on e-commerce products. I started out at North Gate Works doing usability testing and interaction design in adobe XD, then moved on to Byblos Collective where I handled prototyping and testing for an online retail business. After that I spent a few years at Meridian Group and later Meridian Tech, doing user research, wireframes and a lot of XD work for shops selling everything from furniture to fashion, and I moved into a senior role there.\n\nThese days I work for myself, mostly research, usability testing and wireframing on project-based engagements. I studied at Beirut Arab University. I work in Arabic and English, and my rate is usually somewhere between $35 and $60 an hour depending on scope."
   }
 ]

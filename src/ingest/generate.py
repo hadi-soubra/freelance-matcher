@@ -182,8 +182,14 @@ def _build_gig_experience(
     lo, hi = role.get("gigs_per_year", [10, 30])
     noun = role.get("gig_noun", "projects")
     volume = int(target_years * rng.randint(lo, hi))
-    # Round to a figure a person would actually write on a profile.
-    volume = max(3, round(volume / 5) * 5)
+    # Round to a figure a person would actually write on a profile -- coarser
+    # as the count grows. Nobody says "655 jobs"; they say "over 650".
+    if volume < 50:
+        volume = max(3, round(volume / 5) * 5)
+    elif volume < 200:
+        volume = round(volume / 10) * 10
+    else:
+        volume = round(volume / 50) * 50
 
     entries = [
         ExperienceEntry(
@@ -203,7 +209,9 @@ def _build_gig_experience(
 
     # A few notable named bookings scattered through the span: days to months.
     for _ in range(rng.randint(1, 3)):
-        offset = rng.uniform(0.05, 0.92) * total_days
+        # Biased toward recent work: a profile lists the clients you worked
+        # with lately, not three from a decade ago.
+        offset = (0.05 + 0.87 * rng.random() ** 0.55) * total_days
         start = career_start + timedelta(days=int(offset))
         end = start + timedelta(days=rng.choice([0, 1, 2, 5, 14, 30, 60, 90]))
         years_in = (start - career_start).days / 365.25
