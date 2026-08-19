@@ -7,7 +7,13 @@ responses from an older prompt would corrupt the results table.
 
 from __future__ import annotations
 
-PROMPT_VERSION = "v1"
+# v2: generation prompts return plain text rather than JSON. Wrapping free
+# prose in a JSON string adds an escaping layer that corrupted ~30% of bios in
+# v1 -- literal "—" surviving into the text, and in one case dropped
+# characters ("boutique" -> "tique"). Prose fields take no benefit from JSON,
+# so the layer is gone. Structured JSON is still used where the output really
+# is structured (scoring, parsing).
+PROMPT_VERSION = "v2"
 
 
 # ---------------------------------------------------------------------------
@@ -46,8 +52,13 @@ matching pipeline through the text.
 person would in passing.
 7. No markdown, no headings, no bullet points unless the writing style calls \
 for a sloppy inline list. Plain text only.
+8. Write dashes, quotes and apostrophes as ordinary literal characters. Never \
+write a backslash escape sequence.
 
-Length: 60-160 words depending on the writing style requested."""
+Length: 60-160 words depending on the writing style requested.
+
+Output ONLY the bio text itself. No preamble, no sign-off, no surrounding \
+quotation marks, no explanation of what you wrote."""
 
 PROFILE_BIO_STYLES = {
     "polished": (
@@ -94,7 +105,7 @@ Structured facts:
 Work history:
 {experience}
 
-Return JSON with a single key "bio" containing the bio text."""
+Write the bio now, and output nothing else."""
 
 
 # ---------------------------------------------------------------------------
@@ -134,9 +145,14 @@ slightly more organised.
 clearly stressed and writing quickly.
 6. Do not mention gender or language requirements in the text -- those are \
 captured as separate structured fields, not inferred from the post.
+7. Write dashes, quotes and apostrophes as ordinary literal characters. Never \
+write a backslash escape sequence.
 
-Return JSON with keys "title" (a short post title a client would write, 3-10 \
-words) and "body" (the post text)."""
+Output in exactly this format, with no preamble and nothing after the body:
+
+TITLE: <a short post title a client would write, 3-10 words>
+BODY:
+<the post text>"""
 
 JOB_POST_TEMPLATE = """\
 Write a job post for this underlying need. Remember: express it as a business \
@@ -148,4 +164,4 @@ problem in the client's own words, never as a technical specification.
 - The work involves, underneath: {skills}
 - Client's tone: {tone}
 
-Return JSON with keys "title" and "body"."""
+Write the post now, in the TITLE/BODY format, and output nothing else."""

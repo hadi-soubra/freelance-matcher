@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -58,19 +59,25 @@ from config import (  # noqa: E402
 )
 from schemas import ExperienceEntry, GeneratedProfile  # noqa: E402
 
-BIO_SCHEMA = {
-    "type": "object",
-    "properties": {"bio": {"type": "string"}},
-    "required": ["bio"],
-    "additionalProperties": False,
-}
+# Prose comes back as plain text, not JSON. Wrapping free text in a JSON
+# string adds an escaping layer that corrupted ~30% of v1 bios (see
+# PROMPT_VERSION notes). Structured JSON is still the right tool where the
+# output is genuinely structured -- scoring and job parsing.
 
-JOB_SCHEMA = {
-    "type": "object",
-    "properties": {"title": {"type": "string"}, "body": {"type": "string"}},
-    "required": ["title", "body"],
-    "additionalProperties": False,
-}
+_ESCAPE_ARTIFACT = re.compile(r"\\u([0-9a-fA-F]{4})")
+_CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _sanitize(text: str) -> str:
+    """Defence in depth against escape-sequence artifacts in model prose.
+
+    Plain-text output should make these impossible; this catches the residual
+    case rather than letting a literal "\\u2014" reach the embeddings, where it
+    would become a junk token in both BM25 and the vector.
+    """
+    text = _ESCAPE_ARTIFACT.sub(lambda m: chr(int(m.group(1), 16)), text)
+    text = _CONTROL_CHARS.sub("", text)
+    return text.replace("\t", " ").strip()
 
 _COMPANY_PREFIXES = [
     "Cedar", "Byblos", "Levant", "Phoenix", "Beirut", "Saifi", "Hamra",
@@ -340,9 +347,9 @@ def render_bio(cache: LLMCache, client, facts: dict) -> str:
         max_tokens=2000,
         system=PROFILE_BIO_SYSTEM,
         messages=[{"role": "user", "content": prompt}],
-        output_config={"effort": "low", "format": {"type": "json_schema", "schema": BIO_SCHEMA}},
+        output_config={"effort": "low"},
     )
-    return json.loads(result.text)["bio"].strip()
+    return _sanitize(result.text)
 
 
 def generate_profiles(n: int, cache: LLMCache, client) -> list[GeneratedProfile]:
@@ -431,9 +438,28 @@ def render_job_post(cache: LLMCache, client, seed: dict) -> dict:
         max_tokens=2000,
         system=JOB_POST_SYSTEM,
         messages=[{"role": "user", "content": prompt}],
-        output_config={"effort": "low", "format": {"type": "json_schema", "schema": JOB_SCHEMA}},
+        output_config={"effort": "low"},
     )
-    return json.loads(result.text)
+    return _parse_job_post(_sanitize(result.text), seed["job_id"])
+
+
+def _parse_job_post(text: str, job_id: str) -> dict:
+    """Split the TITLE:/BODY: response.
+
+    Falls back to using the first line as the title rather than raising -- a
+    malformed post is recoverable, and losing the whole corpus to one bad
+    response is not.
+    """
+    match = re.search(r"TITLE:\s*(.+?)\s*\n\s*BODY:\s*\n?(.*)", text, re.DOTALL)
+    if match:
+        return {"title": match.group(1).strip(), "body": match.group(2).strip()}
+
+    print(f"  WARNING: {job_id} did not use TITLE/BODY format; using first line")
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    return {
+        "title": lines[0].strip() if lines else job_id,
+        "body": "\n".join(lines[1:]).strip() if len(lines) > 1 else text.strip(),
+    }
 
 
 def generate_jobs(n: int, cache: LLMCache, client) -> list[dict]:
@@ -477,18 +503,35 @@ def generate_jobs(n: int, cache: LLMCache, client) -> list[dict]:
 _GENDER_WORDS = (" male ", " female ", " man ", " woman ", " he ", " she ", " his ", " her ")
 
 
-def audit_bios(profiles: list[GeneratedProfile]) -> list[str]:
-    """Gender must never reach the pipeline through the bio text.
+_PREAMBLE_HINTS = ("here is", "here's", "sure,", "certainly", "i've written")
 
-    Pronouns are the realistic leak: the prompt forbids them, so anything that
-    slips through is worth seeing rather than silently shipping.
+
+def audit_bios(profiles: list[GeneratedProfile]) -> dict[str, list[str]]:
+    """Catch the failure modes that silently poison the corpus.
+
+    Worth running every time rather than eyeballing output: at 300 profiles a
+    30% corruption rate is ~90 bad bios feeding straight into the embeddings
+    and BM25 tokens, and it is invisible unless something checks.
     """
-    flagged = []
+    flags: dict[str, list[str]] = {
+        "gender_leak": [],
+        "escape_artifact": [],
+        "preamble": [],
+        "suspicious_length": [],
+    }
     for p in profiles:
-        text = f" {p.raw_profile_text.lower()} "
-        if any(w in text for w in _GENDER_WORDS):
-            flagged.append(p.profile_id)
-    return flagged
+        text = p.raw_profile_text
+        lower = f" {text.lower()} "
+        if any(w in lower for w in _GENDER_WORDS):
+            flags["gender_leak"].append(p.profile_id)
+        if "\\u" in text or "\t" in text:
+            flags["escape_artifact"].append(p.profile_id)
+        if any(lower.lstrip().startswith(h) for h in _PREAMBLE_HINTS):
+            flags["preamble"].append(p.profile_id)
+        words = len(text.split())
+        if words < 30 or words > 260:
+            flags["suspicious_length"].append(f"{p.profile_id}({words}w)")
+    return flags
 
 
 def main() -> None:
@@ -510,9 +553,14 @@ def main() -> None:
     )
     print(f"  -> {args.profiles_out}")
 
-    flagged = audit_bios(profiles)
-    if flagged:
-        print(f"  WARNING: {len(flagged)} bios may leak gender: {flagged[:10]}")
+    flags = audit_bios(profiles)
+    if any(flags.values()):
+        print("  audit:")
+        for name, ids in flags.items():
+            if ids:
+                print(f"    {name}: {len(ids)} -> {ids[:8]}")
+    else:
+        print("  audit: clean")
 
     print(f"\nGenerating {args.jobs} job posts (separate pass, no profile access)...")
     jobs = generate_jobs(args.jobs, cache, client)

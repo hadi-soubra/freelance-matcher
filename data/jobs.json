@@ -1,0 +1,92 @@
+[
+  {
+    "job_id": "j001",
+    "title": "Help us rethink how students use our learning platform",
+    "raw_text": "Hi there! We run an online learning platform used by a few thousand students and teachers, and honestly it's grown a bit messy over the years. People tell us they can't find their courses, teachers avoid half the features, and drop-off after week one is worse than we'd like. We'd love someone to actually talk to our users, figure out what's going wrong, and map out a better experience we can build toward. This is the core of our business, so we need someone who's done this kind of overhaul before and can guide us (and push back on us) rather than wait for a brief. Open to how you'd approach it.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "education",
+      "seniority": "Lead",
+      "skills": [
+        "wireframing",
+        "prototyping",
+        "user research"
+      ]
+    }
+  },
+  {
+    "job_id": "j002",
+    "title": "Looking for someone to model our new collection",
+    "raw_text": "Hi! We're a small fashion label about to drop our biggest season yet, and honestly the product pages are what make or break us. Need someone who can wear the pieces and shoot themselves at home \ngood light, clean background, nothing fancy but it has to look sharp and consistent across maybe 40 styles. You'd basically be running the look on your own, so we're after someone who's done a lot of this and knows how to make clothes sit right without an art director standing there. Sizes are around a standard sample fit. Tell us a bit about what you've shot before?",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Female",
+    "_generation_seed": {
+      "role": "Catalog / E-commerce Model",
+      "domain": "fashion",
+      "seniority": "Lead",
+      "skills": [
+        "modelling",
+        "posing",
+        "self-shot product photography"
+      ]
+    }
+  },
+  {
+    "job_id": "j003",
+    "title": "Our developer docs are costing us deals",
+    "raw_text": "Bit of a fire here. We're a payments company and every prospect that tries to integrate with us ends up in a support thread because our docs are a mess - half written by engineers two years ago, half out of date, nothing explains the actual flow of getting set up. Sales are blaming docs for stalled onboarding and honestly they're right.\n\nNeed someone who's owned this kind of thing before at a similar company and can come in, figure out what's missing, restructure the whole thing and set up a way for us to keep it current. You'd be working directly with our engineering leads. Start soon please.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "_generation_seed": {
+      "role": "Technical Writer",
+      "domain": "fintech",
+      "seniority": "Lead",
+      "skills": [
+        "API documentation",
+        "technical writing",
+        "documentation"
+      ]
+    }
+  },
+  {
+    "job_id": "j004",
+    "title": "Help us pull off our small team day",
+    "raw_text": "Hi! We're a smallish company and we've got a team day coming up in a couple of months — about 40 people, nothing fancy. Need someone to help us get it organised: find a venue, sort out food, keep track of what we're spending so we don't blow the budget, and make sure everything actually shows up on the day. We have a rough idea of what we want but honestly haven't had time to think it through. Happy to guide you, just need someone reliable who'll chase people and keep the plan moving. Let us know if this sounds like your thing.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "_generation_seed": {
+      "role": "Event Planner / Coordinator",
+      "domain": "corporate",
+      "seniority": "Junior",
+      "skills": [
+        "scheduling",
+        "vendor coordination",
+        "budgeting"
+      ]
+    }
+  },
+  {
+    "job_id": "j005",
+    "title": "Nobody finds our hotel on Google anymore",
+    "raw_text": "Bookings through our own site have dropped off a cliff since summer and we're basically living off the booking sites now, which is killing our margins. I don't understand why we've slipped — we used to show up when people searched for places to stay in our area. Need someone who's turned this around for hotels or similar before and can tell me what's actually going on, not just sell me a report. We have all the visitor stats set up but honestly nobody here looks at them. Three properties. Would like a plan and someone to run it. Moving fast on this.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "_generation_seed": {
+      "role": "SEO / Digital Marketing Specialist",
+      "domain": "hospitality",
+      "seniority": "Lead",
+      "skills": [
+        "SEO",
+        "Google Analytics",
+        "keyword research"
+      ]
+    }
+  }
+]
