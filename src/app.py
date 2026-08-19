@@ -8,6 +8,7 @@ never stubbed ahead of time.
 
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -23,7 +24,80 @@ from config import DB_PATH  # noqa: E402
 from eval.pool import POOL_PATH  # noqa: E402
 from ingest.index import GroundTruth, Job, Profile  # noqa: E402
 
-st.set_page_config(page_title="Freelance Matcher", layout="wide")
+st.set_page_config(page_title="Freelance Matcher", layout="wide", page_icon="🔎")
+
+# Colours are set as translucent overlays and a small set of accents that read
+# correctly on both Streamlit themes, rather than fixed light-mode values.
+CSS = """
+<style>
+  .block-container { padding-top: 2.2rem; max-width: 1250px; }
+
+  .fm-eyebrow {
+    font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; opacity: .55; margin-bottom: .35rem;
+  }
+  .fm-jobtitle { font-size: 1.35rem; font-weight: 650; line-height: 1.3; margin: 0 0 .6rem; }
+  .fm-jobtext { font-size: .94rem; line-height: 1.65; opacity: .88; white-space: pre-wrap; }
+
+  .fm-role { font-size: 1.5rem; font-weight: 680; line-height: 1.25; margin: 0; }
+  .fm-pid  { font-size: .78rem; opacity: .5; font-family: ui-monospace, monospace; }
+  .fm-summary { font-size: 1.02rem; line-height: 1.72; margin: .9rem 0 0; }
+
+  .fm-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .1rem; }
+  .fm-chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .2rem .6rem; border-radius: 999px; font-size: .78rem;
+    background: rgba(128,128,128,.14); border: 1px solid rgba(128,128,128,.22);
+    white-space: nowrap;
+  }
+  .fm-chip b { font-weight: 620; }
+  .fm-chip.req  { background: rgba(217,119,6,.16);  border-color: rgba(217,119,6,.45); }
+  .fm-chip.ok   { background: rgba(22,163,74,.16);  border-color: rgba(22,163,74,.45); }
+  .fm-chip.bad  { background: rgba(220,38,38,.14);  border-color: rgba(220,38,38,.42); }
+
+  .fm-meta { font-size: .82rem; opacity: .62; }
+
+  /* Action buttons: colour carries the meaning, so the grade is readable at a
+     glance during a long labelling session. */
+  .st-key-fm_actions div[data-testid="column"] .stButton button {
+    height: 3.1rem; font-weight: 620; font-size: .95rem; border-radius: .55rem;
+    border-width: 1.5px;
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(1) .stButton button {
+    background: rgba(22,163,74,.16); border-color: rgba(22,163,74,.55);
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(1) .stButton button:hover {
+    background: rgba(22,163,74,.30); border-color: rgba(22,163,74,.85);
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(2) .stButton button {
+    background: rgba(217,119,6,.16); border-color: rgba(217,119,6,.55);
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(2) .stButton button:hover {
+    background: rgba(217,119,6,.30); border-color: rgba(217,119,6,.85);
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(3) .stButton button {
+    background: rgba(128,128,128,.12); border-color: rgba(128,128,128,.45);
+  }
+  .st-key-fm_actions div[data-testid="column"]:nth-of-type(3) .stButton button:hover {
+    background: rgba(220,38,38,.22); border-color: rgba(220,38,38,.7);
+  }
+
+  div[data-testid="stMetricValue"] { font-size: 1.5rem; }
+  hr { margin: 1.1rem 0; opacity: .18; }
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
+
+
+def chip(label: str, value: str, kind: str = "") -> str:
+    return (
+        f'<span class="fm-chip {kind}">{html.escape(label)}'
+        f'<b>{html.escape(str(value))}</b></span>'
+    )
+
+
+def chips(items: list[str]) -> str:
+    return f'<div class="fm-chips">{"".join(items)}</div>'
 
 
 @st.cache_resource
@@ -35,9 +109,7 @@ def get_engine():
 def load_profiles() -> dict[str, dict]:
     with Session(get_engine()) as s:
         return {
-            p.profile_id: {
-                c.name: getattr(p, c.name) for c in Profile.__table__.columns
-            }
+            p.profile_id: {c.name: getattr(p, c.name) for c in Profile.__table__.columns}
             for p in s.query(Profile).all()
         }
 
@@ -53,9 +125,7 @@ def load_jobs() -> dict[str, dict]:
 
 @st.cache_data
 def load_pool() -> dict:
-    if not POOL_PATH.exists():
-        return {}
-    return json.loads(POOL_PATH.read_text())
+    return json.loads(POOL_PATH.read_text()) if POOL_PATH.exists() else {}
 
 
 def get_labels() -> dict[tuple[str, str], tuple[int, str | None]]:
@@ -70,19 +140,12 @@ def get_labels() -> dict[tuple[str, str], tuple[int, str | None]]:
 def save_label(job_id: str, profile_id: str, relevance: int, notes: str | None) -> None:
     """Upsert, so revisiting a pair corrects it rather than double-counting."""
     with Session(get_engine()) as s:
-        existing = (
-            s.query(GroundTruth)
-            .filter_by(job_id=job_id, profile_id=profile_id)
-            .one_or_none()
-        )
-        if existing:
-            existing.relevance = relevance
-            existing.labeller_notes = notes or None
+        row = s.query(GroundTruth).filter_by(job_id=job_id, profile_id=profile_id).one_or_none()
+        if row:
+            row.relevance, row.labeller_notes = relevance, notes or None
         else:
-            s.add(GroundTruth(
-                job_id=job_id, profile_id=profile_id,
-                relevance=relevance, labeller_notes=notes or None,
-            ))
+            s.add(GroundTruth(job_id=job_id, profile_id=profile_id,
+                              relevance=relevance, labeller_notes=notes or None))
         s.commit()
 
 
@@ -92,13 +155,9 @@ def save_label(job_id: str, profile_id: str, relevance: int, notes: str | None) 
 
 
 def page_label() -> None:
-    st.title("Label ground truth")
     pool_data = load_pool()
     if not pool_data:
-        st.warning(
-            "No pool yet. Build it first:\n\n"
-            "`.venv/bin/python src/eval/pool.py`"
-        )
+        st.warning("No pool yet — run `.venv/bin/python src/eval/pool.py`.")
         return
 
     pool = pool_data["pool"]
@@ -106,94 +165,149 @@ def page_label() -> None:
 
     total = sum(len(v) for v in pool.values())
     done = sum(1 for jid, pids in pool.items() for p in pids if (jid, p) in labels)
-    st.progress(done / total if total else 0.0, f"{done} / {total} pairs labelled")
 
-    st.caption(
-        f"Pooled from: {', '.join(pool_data['retrievers'])} "
-        f"(top {pool_data['depth']} each). Profiles no retriever surfaced count as 0."
-    )
+    top = st.columns([3, 1, 1])
+    top[0].markdown('<div class="fm-eyebrow">Ground truth labelling</div>', unsafe_allow_html=True)
+    top[1].metric("Labelled", f"{done}/{total}")
+    top[2].metric("Jobs done", sum(
+        1 for jid, pids in pool.items() if all((jid, p) in labels for p in pids)
+    ))
+    st.progress(done / total if total else 0.0)
 
     job_ids = sorted(pool)
     remaining = [j for j in job_ids if any((j, p) not in labels for p in pool[j])]
-    default_job = remaining[0] if remaining else job_ids[0]
-
     if "job_idx" not in st.session_state:
-        st.session_state.job_idx = job_ids.index(default_job)
+        st.session_state.job_idx = job_ids.index(remaining[0]) if remaining else 0
 
-    col_a, col_b = st.columns([3, 1])
-    with col_a:
-        chosen = st.selectbox(
-            "Job", job_ids, index=st.session_state.job_idx,
-            format_func=lambda j: (
-                f"{j} [{jobs[j]['category']}] "
-                f"{sum(1 for p in pool[j] if (j, p) in labels)}/{len(pool[j])} "
-                f"- {jobs[j]['title'][:55]}"
-            ),
-        )
-        st.session_state.job_idx = job_ids.index(chosen)
-    with col_b:
-        skip_done = st.checkbox("Hide labelled", value=True)
+    sel = st.columns([5, 1])
+    chosen = sel[0].selectbox(
+        "Job", job_ids, index=st.session_state.job_idx, label_visibility="collapsed",
+        format_func=lambda j: (
+            f"{'✓ ' if all((j, p) in labels for p in pool[j]) else ''}"
+            f"{j} · {jobs[j]['category']} · "
+            f"{sum(1 for p in pool[j] if (j, p) in labels)}/{len(pool[j])} · "
+            f"{jobs[j]['title'][:60]}"
+        ),
+    )
+    st.session_state.job_idx = job_ids.index(chosen)
+    if sel[1].button("Next unlabelled →", use_container_width=True) and remaining:
+        nxt = next((j for j in remaining if j > chosen), remaining[0])
+        st.session_state.job_idx = job_ids.index(nxt)
+        st.rerun()
 
     job = jobs[chosen]
-    st.subheader(job["title"])
-    st.write(job["raw_text"])
+    candidates = [p for p in pool[chosen] if (chosen, p) not in labels]
 
-    hard = []
-    if job["required_language"]:
-        hard.append(f"language: **{job['required_language']}**")
-    if job["required_gender"]:
-        hard.append(f"gender: **{job['required_gender']}**")
-    if job["delivery_mode"]:
-        hard.append(f"delivery: **{job['delivery_mode']}** (soft)")
-    if hard:
-        st.caption("Client requirements - " + " | ".join(hard))
+    with st.container(border=True):
+        st.markdown(
+            f'<div class="fm-eyebrow">The job</div>'
+            f'<div class="fm-jobtitle">{html.escape(job["title"])}</div>'
+            f'<div class="fm-jobtext">{html.escape(job["raw_text"])}</div>',
+            unsafe_allow_html=True,
+        )
+        req = [chip("category ", job["category"])]
+        if job["required_language"]:
+            req.append(chip("must speak ", job["required_language"], "req"))
+        if job["required_gender"]:
+            req.append(chip("must be ", job["required_gender"], "req"))
+        if job["delivery_mode"]:
+            req.append(chip("delivery ", f'{job["delivery_mode"]} (soft)'))
+        st.markdown(chips(req), unsafe_allow_html=True)
 
-    st.divider()
-
-    candidates = [p for p in pool[chosen] if not (skip_done and (chosen, p) in labels)]
     if not candidates:
-        st.success("This job is fully labelled.")
+        st.success(f"**{chosen}** fully labelled — pick another job above.")
         return
 
     pid = candidates[0]
     prof = profiles.get(pid)
     if prof is None:
-        st.error(f"{pid} missing from the profile store - re-run ingest/index.py")
+        st.error(f"{pid} is missing from the profile store — re-run `ingest/index.py`.")
         return
 
-    left, right = st.columns([2, 1])
-    with left:
-        st.markdown(f"### {prof['role']}  ·  `{pid}`")
-        st.write(prof["summary"])
-        with st.expander("Original bio"):
-            st.write(prof["raw_text"])
-    with right:
-        st.metric("Experience", f"{prof['years_exp']:.1f} y", prof["seniority"])
-        st.write(f"**Rate** {prof['rate_band']}")
-        st.write(f"**Availability** {prof['availability']}")
-        st.write(f"**Works** {prof['delivery_mode']}")
-        st.write(f"**Languages** {', '.join(prof['languages'])}")
-        st.write(f"**Domains** {', '.join(prof['domains'])}")
-        st.write(f"**Skills** {', '.join(prof['skills'])}")
-
-    prev = labels.get((chosen, pid))
-    notes = st.text_input(
-        "Notes (edge cases here become the report's discussion section)",
-        value=(prev[1] if prev else "") or "",
-        key=f"notes_{chosen}_{pid}",
+    st.markdown(
+        f'<div class="fm-meta">Candidate {len(pool[chosen]) - len(candidates) + 1} '
+        f'of {len(pool[chosen])} &nbsp;·&nbsp; {len(candidates) - 1} left after this one</div>',
+        unsafe_allow_html=True,
     )
 
-    st.caption(f"{len(candidates)} left in this job")
-    b2, b1, b0 = st.columns(3)
-    if b2.button("2 - strong match", use_container_width=True, type="primary"):
-        save_label(chosen, pid, 2, notes)
-        st.rerun()
-    if b1.button("1 - partial", use_container_width=True):
-        save_label(chosen, pid, 1, notes)
-        st.rerun()
-    if b0.button("0 - no match", use_container_width=True):
-        save_label(chosen, pid, 0, notes)
-        st.rerun()
+    with st.container(border=True):
+        head = st.columns([3, 1])
+        head[0].markdown(
+            f'<div class="fm-role">{html.escape(prof["role"])}</div>'
+            f'<span class="fm-pid">{pid}</span>',
+            unsafe_allow_html=True,
+        )
+        head[1].markdown(
+            f'<div style="text-align:right"><div class="fm-eyebrow">Experience</div>'
+            f'<div style="font-size:1.35rem;font-weight:650">{prof["years_exp"]:.1f} y</div>'
+            f'<div class="fm-meta">{html.escape(prof["seniority"])}</div></div>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown(
+            f'<div class="fm-summary">{html.escape(prof["summary"])}</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown("<hr>", unsafe_allow_html=True)
+
+        # Requirement chips are coloured against the job so a hard mismatch is
+        # obvious without re-reading the post.
+        lang_ok = (not job["required_language"]) or any(
+            l.lower() == job["required_language"].lower() for l in prof["languages"]
+        )
+        gender_ok = (not job["required_gender"]) or prof["gender"] == job["required_gender"]
+        deliv_ok = (not job["delivery_mode"]) or prof["delivery_mode"] in (
+            job["delivery_mode"], "hybrid"
+        )
+        meta = [
+            chip("", ", ".join(prof["languages"]), "" if lang_ok else "bad"),
+            chip("", prof["delivery_mode"], "" if deliv_ok else "bad"),
+            chip("", prof["rate_band"]),
+            chip("", prof["availability"]),
+        ]
+        if job["required_gender"]:
+            meta.append(chip("", prof["gender"], "ok" if gender_ok else "bad"))
+        st.markdown(chips(meta), unsafe_allow_html=True)
+        st.markdown(
+            chips([chip("", s) for s in prof["skills"]]
+                  + [chip("domain ", d) for d in prof["domains"]]),
+            unsafe_allow_html=True,
+        )
+
+        with st.expander("Original bio (what normalization actually read)"):
+            st.write(prof["raw_text"])
+
+    notes = st.text_input(
+        "Notes — anything you hesitated over becomes the report's discussion section",
+        key=f"notes_{chosen}_{pid}", placeholder="e.g. right skills, too junior for the stakes",
+    )
+
+    with st.container(key="fm_actions"):
+        cols = st.columns(3)
+        if cols[0].button("2 · Strong — would shortlist", use_container_width=True):
+            save_label(chosen, pid, 2, notes)
+            st.rerun()
+        if cols[1].button("1 · Partial — real gap", use_container_width=True):
+            save_label(chosen, pid, 1, notes)
+            st.rerun()
+        if cols[2].button("0 · No match", use_container_width=True):
+            save_label(chosen, pid, 0, notes)
+            st.rerun()
+
+    prev_labelled = [p for p in pool[chosen] if (chosen, p) in labels]
+    if prev_labelled:
+        with st.expander(f"Revise an earlier call in {chosen} ({len(prev_labelled)})"):
+            for p in prev_labelled[-12:]:
+                grade, note = labels[(chosen, p)]
+                row = st.columns([1, 3, 5, 2])
+                row[0].markdown(f"**{grade}**")
+                row[1].markdown(f'<span class="fm-pid">{p}</span>', unsafe_allow_html=True)
+                row[2].caption(f"{profiles[p]['role']} — {note or ''}")
+                if row[3].button("re-judge", key=f"undo_{chosen}_{p}", use_container_width=True):
+                    with Session(get_engine()) as s:
+                        s.query(GroundTruth).filter_by(job_id=chosen, profile_id=p).delete()
+                        s.commit()
+                    st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -202,17 +316,18 @@ def page_label() -> None:
 
 
 def page_profiles() -> None:
-    st.title("Profiles")
+    st.markdown('<div class="fm-eyebrow">Profile pool</div>', unsafe_allow_html=True)
     profiles = load_profiles()
     if not profiles:
-        st.warning("Nothing indexed yet. Run `.venv/bin/python src/ingest/index.py`.")
+        st.warning("Nothing indexed — run `.venv/bin/python src/ingest/index.py`.")
         return
 
     rows = list(profiles.values())
-    c1, c2, c3 = st.columns(3)
-    roles = c1.multiselect("Role", sorted({r["role"] for r in rows}))
-    seniority = c2.multiselect("Seniority", ["Junior", "Mid", "Senior", "Lead"])
-    delivery = c3.multiselect("Delivery", ["remote", "on-site", "hybrid"])
+    f = st.columns(4)
+    roles = f[0].multiselect("Role", sorted({r["role"] for r in rows}))
+    seniority = f[1].multiselect("Seniority", ["Junior", "Mid", "Senior", "Lead"])
+    delivery = f[2].multiselect("Delivery", ["remote", "on-site", "hybrid"])
+    query = f[3].text_input("Search skills / summary")
 
     if roles:
         rows = [r for r in rows if r["role"] in roles]
@@ -220,20 +335,23 @@ def page_profiles() -> None:
         rows = [r for r in rows if r["seniority"] in seniority]
     if delivery:
         rows = [r for r in rows if r["delivery_mode"] in delivery]
+    if query:
+        q = query.lower()
+        rows = [r for r in rows
+                if q in r["summary"].lower() or any(q in s.lower() for s in r["skills"])]
 
     st.caption(f"{len(rows)} of {len(profiles)} profiles")
     st.dataframe(
         [
             {
-                "id": r["profile_id"], "name": r["name"], "role": r["role"],
-                "seniority": r["seniority"], "years": r["years_exp"],
-                "rate": r["rate_band"], "delivery": r["delivery_mode"],
-                "languages": ", ".join(r["languages"]),
-                "skills": ", ".join(r["skills"][:5]),
+                "id": r["profile_id"], "role": r["role"], "seniority": r["seniority"],
+                "years": round(r["years_exp"], 1), "rate": r["rate_band"],
+                "delivery": r["delivery_mode"], "languages": ", ".join(r["languages"]),
+                "skills": ", ".join(r["skills"][:6]),
             }
             for r in rows
         ],
-        use_container_width=True, hide_index=True,
+        use_container_width=True, hide_index=True, height=560,
     )
 
 
@@ -241,12 +359,16 @@ PAGES = {"Label ground truth": page_label, "Profiles": page_profiles}
 
 
 def main() -> None:
-    st.sidebar.title("Freelance Matcher")
-    choice = st.sidebar.radio("Page", list(PAGES))
+    st.sidebar.markdown("### 🔎 Freelance Matcher")
+    choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
+    st.sidebar.divider()
     st.sidebar.caption(
-        "Post a Job and Evaluation appear once the retrieval tiers and "
-        "ground-truth labels exist."
+        "**2** — you would send this person to the client\n\n"
+        "**1** — right area, but a real gap\n\n"
+        "**0** — wrong fit\n\n"
+        "Keep the rule fixed; drifting mid-way is the main threat to label quality."
     )
+    st.sidebar.caption("Post a Job and Evaluation appear once the tiers and labels exist.")
     PAGES[choice]()
 
 
