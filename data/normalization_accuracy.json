@@ -1,0 +1,92 @@
+[
+  {
+    "profile_id": "p0001",
+    "role_exact": true,
+    "seniority_exact": true,
+    "years_abs_err": 0.09999999999999964,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.6666666666666666,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0002",
+    "role_exact": true,
+    "seniority_exact": true,
+    "years_abs_err": 0.10000000000000009,
+    "delivery_mode_exact": true,
+    "skill_recall": 1.0,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0003",
+    "role_exact": false,
+    "seniority_exact": false,
+    "years_abs_err": 0.0,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.5,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0004",
+    "role_exact": true,
+    "seniority_exact": true,
+    "years_abs_err": 0.10000000000000142,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.6,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0005",
+    "role_exact": true,
+    "seniority_exact": true,
+    "years_abs_err": 0.5,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.8,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0006",
+    "role_exact": false,
+    "seniority_exact": true,
+    "years_abs_err": 0.0,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.25,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0007",
+    "role_exact": true,
+    "seniority_exact": false,
+    "years_abs_err": 0.19999999999999996,
+    "delivery_mode_exact": true,
+    "skill_recall": 1.0,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0008",
+    "role_exact": false,
+    "seniority_exact": true,
+    "years_abs_err": 0.0,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.8333333333333334,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0009",
+    "role_exact": true,
+    "seniority_exact": true,
+    "years_abs_err": 0.3000000000000007,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.4,
+    "languages_exact": true
+  },
+  {
+    "profile_id": "p0010",
+    "role_exact": false,
+    "seniority_exact": true,
+    "years_abs_err": 0.10000000000000009,
+    "delivery_mode_exact": true,
+    "skill_recall": 0.3333333333333333,
+    "languages_exact": false
+  }
+]

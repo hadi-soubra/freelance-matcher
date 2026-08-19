@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -190,27 +191,67 @@ def _assert_summary_fits(card: ProfileCard) -> None:
         )
 
 
+_SENIORITY_ORDER = ["Junior", "Mid", "Senior", "Lead"]
+
+
+def _tokens(s: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", s.lower()) if len(t) > 1}
+
+
+def _token_match(a: str, b: str) -> bool:
+    """True if every meaningful token of `a` has a counterpart in `b`.
+
+    Compared on 4-character prefixes so morphology does not cause a false
+    miss: "test planning" vs "test plan authoring", "statistics" vs "applied
+    statistics", "excel" vs "microsoft excel".
+    """
+    ta, tb = _tokens(a), _tokens(b)
+    if not ta:
+        return False
+    return all(any(x[:4] == y[:4] for y in tb) for x in ta)
+
+
 def compare_to_truth(card: ProfileCard, truth: dict) -> dict:
     """How well extraction recovered the known facts.
 
     A free bonus result: the ground truth exists only because the corpus is
     synthetic, so this measures the normalization step itself rather than
-    just trusting it.
+    trusting it.
+
+    Both a strict and a loose figure are reported. Strict is exact string
+    equality; loose tolerates the phrasing differences that are inevitable
+    once skills and roles are extracted free-form rather than snapped to the
+    taxonomy -- which is a deliberate design choice, so penalising it as error
+    would misrepresent the system. Genuine synonyms ("QA Engineer" vs "QA
+    Tester") still count as misses under both, and are worth reporting as the
+    real cost of the unconstrained-vocabulary decision.
     """
     def norm(s: str) -> str:
         return s.lower().strip()
 
-    truth_skills = {norm(s) for s in truth["skills"]}
-    got_skills = {norm(s) for s in card.skills}
-    overlap = truth_skills & got_skills
+    truth_skills = [norm(s) for s in truth["skills"]]
+    got_skills = [norm(s) for s in card.skills]
+
+    exact_hits = sum(1 for s in truth_skills if s in got_skills)
+    loose_hits = sum(1 for s in truth_skills if any(_token_match(s, g) for g in got_skills))
+
+    got_idx = _SENIORITY_ORDER.index(card.seniority)
+    truth_idx = _SENIORITY_ORDER.index(truth["seniority"])
 
     return {
         "profile_id": card.profile_id,
         "role_exact": norm(card.role) == norm(truth["role"]),
+        # Either direction: "Mobile Developer" vs "Mobile App Developer".
+        "role_loose": _token_match(truth["role"], card.role)
+        or _token_match(card.role, truth["role"]),
         "seniority_exact": card.seniority == truth["seniority"],
+        # Bands have hard edges, so a 0.2-year estimate error at a boundary
+        # reads as a full miss. Adjacent-band agreement is the fairer figure.
+        "seniority_adjacent": abs(got_idx - truth_idx) <= 1,
         "years_abs_err": abs(card.years_exp - truth["years_exp"]),
         "delivery_mode_exact": card.delivery_mode == truth["delivery_mode"],
-        "skill_recall": len(overlap) / len(truth_skills) if truth_skills else 0.0,
+        "skill_recall_exact": exact_hits / len(truth_skills) if truth_skills else 0.0,
+        "skill_recall_loose": loose_hits / len(truth_skills) if truth_skills else 0.0,
         "languages_exact": {norm(x) for x in card.languages} == {norm(x) for x in truth["languages"]},
     }
 
@@ -251,14 +292,16 @@ def main() -> None:
     print(f"  -> {args.out}")
 
     n = len(checks)
+    def pct(key): return sum(c[key] for c in checks) / n
     print("\nExtraction accuracy vs known ground truth:")
-    print(f"  role exact           {sum(c['role_exact'] for c in checks)/n:.0%}")
-    print(f"  seniority exact      {sum(c['seniority_exact'] for c in checks)/n:.0%}")
-    print(f"  delivery mode exact  {sum(c['delivery_mode_exact'] for c in checks)/n:.0%}")
-    print(f"  languages exact      {sum(c['languages_exact'] for c in checks)/n:.0%}")
-    print(f"  skill recall (mean)  {sum(c['skill_recall'] for c in checks)/n:.0%}")
-    print(f"  years abs err (mean) {sum(c['years_abs_err'] for c in checks)/n:.2f}y")
-    print(f"  malformed responses  {repairs}/{n}")
+    print(f"                        strict   loose")
+    print(f"  role                  {pct('role_exact'):>5.0%}   {pct('role_loose'):>5.0%}")
+    print(f"  seniority             {pct('seniority_exact'):>5.0%}   {pct('seniority_adjacent'):>5.0%}  (loose = adjacent band)")
+    print(f"  skill recall          {pct('skill_recall_exact'):>5.0%}   {pct('skill_recall_loose'):>5.0%}")
+    print(f"  delivery mode         {pct('delivery_mode_exact'):>5.0%}")
+    print(f"  languages             {pct('languages_exact'):>5.0%}")
+    print(f"  years abs err (mean)  {pct('years_abs_err'):.2f}y")
+    print(f"  malformed responses   {repairs}/{n}")
 
     (DATA_DIR / "normalization_accuracy.json").write_text(json.dumps(checks, indent=2))
 

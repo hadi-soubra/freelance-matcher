@@ -1,0 +1,328 @@
+[
+  {
+    "profile_id": "p0001",
+    "name": "Bilal Abou Khalil",
+    "role": "UGC Creator",
+    "gender": "Male",
+    "university": "Haigazian University",
+    "skills": [
+      "User-generated content creation",
+      "Short-form video production",
+      "On-camera presenting",
+      "Video editing",
+      "Instagram Reels",
+      "Trend research and adaptation",
+      "Product demonstration",
+      "Concept development"
+    ],
+    "seniority": "Mid",
+    "years_exp": 4.7,
+    "domains": [
+      "Beauty",
+      "Social Media Marketing",
+      "Advertising"
+    ],
+    "languages": [
+      "Arabic",
+      "French"
+    ],
+    "rate_band": "$35-60/hr",
+    "availability": "weekends only",
+    "delivery_mode": "remote",
+    "summary": "Specialises in creating user-generated content for beauty brands, with a track record of over 150 short-form brand videos delivered. Comfortable appearing on camera to present products and handling the full production process independently, from shooting through editing, while translating current social trends into concepts that suit a brand's positioning. A strong fit for beauty and lifestyle clients needing a steady stream of authentic Reels-style video assets, including product launch campaigns.",
+    "raw_text": "I'm Bilal Abou Khalil, a UGC creator working mostly with beauty brands. I've been doing this for close to five years now, and in that time I've delivered somewhere north of 150 brand videos, most of them short-form stuff for instagram Reels where I'm on camera myself presenting the product. A big part of what I do is watching what's trending and adapting it so it actually fits the brand instead of feeling forced. I also came in for a beauty launch with Anchor Labs early on, doing on-camera work and trend-based concepts. I studied at Haigazian, and I work in Arabic and French. Everything I do is remote, I shoot and edit on my own setup, and I'm available on weekends only. Rate is usually $35-60/hr depending on the volume of videos."
+  },
+  {
+    "profile_id": "p0002",
+    "name": "megan williams",
+    "role": "Graphic Designer",
+    "gender": "Female",
+    "university": null,
+    "skills": [
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "Layout Design",
+      "Brochure Design",
+      "Annual Report Design",
+      "Catalogue Layout",
+      "Branding",
+      "Campaign Collateral"
+    ],
+    "seniority": "Mid",
+    "years_exp": 3.8,
+    "domains": [
+      "Nonprofit/NGO",
+      "Fashion",
+      "Branding",
+      "Print & Publishing"
+    ],
+    "languages": [
+      "Arabic",
+      "French"
+    ],
+    "rate_band": "$20-35/hr",
+    "availability": "part-time",
+    "delivery_mode": "remote",
+    "summary": "A graphic designer focused on print and editorial layout work such as brochures, annual reports, lookbooks and catalogues, built primarily around Illustrator and Photoshop. Roughly four years of agency experience spans NGO communications and fashion branding, including campaign kits and full brand collateral systems. Well suited to clients who supply a clear brief and brand guidelines and need remote, part-time support on a small number of concurrent design projects, with Arabic and French capability.",
+    "raw_text": "megan williams here - graphic designer, coming up on 4 years of it now.  mostly illustrator and photoshop (ps, whatever) plus a lot of layout work, brochures, reports, lookbooks, that kinda thing.\n\nstarted out junior at Saifi Partners doing NGO material, then Halcyon Agency where it was all fashion, then Levant Collective back on the ngo side - annual reports, campaign kits. last while ive been at Anchor Agency and then Hamra Agency doing fashion branding + catalogue layouts.\n\ni work in arabic and french. rate is somewhere between 20 and 35 an hour dependinng on the scope, and im part time at the moment so i take on a couple projects at once, no more. everything remote, i dont do on site.\n\nsend me the brief and any brand guidlines you have"
+  },
+  {
+    "profile_id": "p0003",
+    "name": "Rana Sleiman",
+    "role": "QA Tester",
+    "gender": "Female",
+    "university": "AUL",
+    "skills": [
+      "Manual testing",
+      "Test plan authoring",
+      "Test case design",
+      "Regression testing",
+      "Bug reporting",
+      "Payments product testing"
+    ],
+    "seniority": "Mid",
+    "years_exp": 5.0,
+    "domains": [
+      "Fintech",
+      "Payments"
+    ],
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "rate_band": "$20-35/hr",
+    "availability": "project-based",
+    "delivery_mode": "remote",
+    "summary": "Focuses on manual software quality assurance for financial products, including writing test plans and covering builds end to end. Five years of continuous fintech exposure spans payments platforms in both agency and independent settings, with current in-house testing work in finance. Well suited to project-based QA engagements where a remote tester is needed to validate releases and document defects clearly.",
+    "raw_text": "Rana Sleiman. QA, 5 years. Manual testing mostly, plus test plans. Fintech throughout.\n\nStarted at Anchor Studios, junior QA on a payments product. Then freelanced couple years, same space, various fintech clients. Now at Levant Labs, still testing, still finance.\n\nAUL grad. Arabic and English, both fine.\n\n$20-35/hr depending on scope. Project-based only, no full-time. Remote, always.\n\nPing me with the build and what needs covering."
+  },
+  {
+    "profile_id": "p0004",
+    "name": "Laura Johnson",
+    "role": "Data Analyst",
+    "gender": "Prefer not to say",
+    "university": "Haigazian University",
+    "skills": [
+      "Microsoft Excel",
+      "Python",
+      "Tableau",
+      "Applied statistics",
+      "Dashboard design",
+      "Data pipelines",
+      "Financial modelling",
+      "Reporting"
+    ],
+    "seniority": "Senior",
+    "years_exp": 9.2,
+    "domains": [
+      "Logistics",
+      "Shipping",
+      "Operations analytics"
+    ],
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "rate_band": "$100+/hr",
+    "availability": "project-based",
+    "delivery_mode": "remote",
+    "summary": "Focused on converting disorganised operational data into clear, decision-ready analysis and reporting. Depth spans roughly nine years of pipeline building in Python, visual analytics in Tableau, heavy spreadsheet modelling and applied statistics, largely applied to route, fleet, delivery exception and cost-per-shipment problems. Well suited to project-based engagements where a client needs self-explanatory dashboards, recurring performance reporting or analytical support for supply chain and transport operations.",
+    "raw_text": "I'm Laura Johnson, a senior data analyst with just over nine years turning messy operational data into decisions people actually act on. Almost all of that time has been spent in logistics: route and fleet performance, delivery exceptions, cost-per-shipment reporting. I started out at Sarafand Studios building Python pipelines and early dashboards, then spent a stretch freelancing on Tableau work for shipping clients, followed by analytics roles at Phoenix Studios and Qadisha Studios. These days I'm with Cedar Agency on a logistics engagement combining Python, Tableau and some fairly heavy Excel modelling.\n\nMy toolkit is Excel, Python, Tableau, applied statistics and dashboard design that people don't need a manual to read. I studied at Haigazian University, work in Arabic and English, and take on project-based engagements at $100+/hr. I work remotely only."
+  },
+  {
+    "profile_id": "p0005",
+    "name": "Bilal Khalil",
+    "role": "Backend Developer",
+    "gender": "Male",
+    "university": "Lebanese American University",
+    "skills": [
+      "REST API development",
+      "SQL",
+      "Python",
+      "PostgreSQL",
+      "FastAPI",
+      "Database design",
+      "API architecture",
+      "Technical leadership"
+    ],
+    "seniority": "Lead",
+    "years_exp": 14.0,
+    "domains": [
+      "E-commerce",
+      "Logistics"
+    ],
+    "languages": [
+      "Arabic"
+    ],
+    "rate_band": "$60-100/hr",
+    "availability": "weekends only",
+    "delivery_mode": "remote",
+    "summary": "Specialises in backend engineering, with deep experience designing REST APIs and relational database layers for commerce and logistics platforms. Around fourteen years of practice spanning Python, FastAPI and PostgreSQL services, including leading backend delivery for client teams since 2023. Well suited to projects needing an experienced owner of API architecture and data modelling, delivered remotely on a weekend schedule.",
+    "raw_text": "I'm Bilal Khalil, a backend developer with around fourteen years behind me, most of it spent building APIs and database layers for e-commerce and, more recently, logistics. I started out freelancing on shop backends, then spent a few years at Saifi Creative and later Byblos Interactive doing REST API and SQL work, and after that I was at Olive Solutions on Python and Postgres services. Since 2023 I've been leading backend work for various clients, mostly logistics platforms built on FastApi with PostgreSQL underneath. I studied at the Lebanese American University. I work in Arabic, everything is done remotely, and I'm only available on weekends since I have a full week elsewhere. My rate is 60 to 100 an hour depending on the scope and how much ownership is involved."
+  },
+  {
+    "profile_id": "p0006",
+    "name": "Farah Karam",
+    "role": "Event Photographer & Videographer",
+    "gender": "Female",
+    "university": "Haigazian University",
+    "skills": [
+      "Event Photography",
+      "Videography",
+      "Video Editing",
+      "Adobe Premiere Pro",
+      "Adobe Lightroom",
+      "Wedding Photography",
+      "Corporate Event Coverage",
+      "Photo Retouching"
+    ],
+    "seniority": "Senior",
+    "years_exp": 7.5,
+    "domains": [
+      "Hospitality",
+      "Hotels",
+      "Weddings",
+      "Corporate Events"
+    ],
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "rate_band": "$35-60/hr",
+    "availability": "weekends only",
+    "delivery_mode": "on-site",
+    "summary": "An experienced event photographer and videographer covering conferences, corporate functions and full wedding days, shooting both stills and motion. Depth comes from more than 160 events, largely for hotel and hospitality clients, with all post-production handled in-house using Premiere Pro and Lightroom. Best suited to on-site weekend bookings where a client needs one person to capture and deliver finished photo and video coverage in Arabic or English.",
+    "raw_text": "I'm Farah Karam, an event photographer and videographer with about seven and a half years behind the camera. Most of my work has been freelance since 2019, and I've covered somewhere north of 160 events, mostly for hotels and hospitality clients, everything from conferences and corporate evenings to full wedding days. I shoot both stills and video, and I handle the editing myself in Premiere Pro and lightroom. I also did a short stint with Meridian Tech covering a conference and a wedding for them a while back. I studied at Haigazian University. I work in Arabic and English, and since this is all on site work I'm there in person for the whole event. My rate is usually $35-60/hr, and I take bookings on weekends only."
+  },
+  {
+    "profile_id": "p0007",
+    "name": "Nicolas Moreau",
+    "role": "UGC Creator",
+    "gender": "Male",
+    "university": "Notre Dame University - Louaize",
+    "skills": [
+      "Short-form video production",
+      "Video editing",
+      "Vertical video",
+      "Scriptwriting",
+      "Concept development",
+      "Content localisation",
+      "Instagram Reels",
+      "TikTok content"
+    ],
+    "seniority": "Mid",
+    "years_exp": 2.0,
+    "domains": [
+      "Beauty",
+      "Skincare",
+      "Cosmetics",
+      "Social Media Marketing"
+    ],
+    "languages": [
+      "Arabic",
+      "English",
+      "French"
+    ],
+    "rate_band": "$35-60/hr",
+    "availability": "full-time",
+    "delivery_mode": "remote",
+    "summary": "Specialises in creating user-generated-style short-form videos for beauty, skincare and cosmetics brands, handling filming, editing and packaging without external support. Has produced over 80 branded vertical videos for agency and product-launch clients, taking briefs from concept through to final cut. Trilingual scripting in Arabic, English and French makes this a strong fit for remote social campaigns aimed at multiple regional audiences.",
+    "raw_text": "I'm Nicolas Moreau, a UGC creator focused on short-form content for beauty brands. Over the past couple of years I've delivered more than 80 branded videos for skincare and cosmetics clients, mostly Reels and TikToks shot, edited and packaged end to end. Along the way I've done one-off projects with Qadisha Agency and came in for a product launch with Hamra Digital, handling their vertical video from concept to final cut.\n\nI studied at Notre Dame University - Louaize, and I work in Arabic, English and French, which makes it easy to adapt a script for different audiences. Everything I do is remote, so briefs, filming and delivery all happen online. I'm available full-time and charge between $35 and $60 an hour depending on volume and turnaround."
+  },
+  {
+    "profile_id": "p0008",
+    "name": "Zeina Nassar",
+    "role": "Photo Retoucher",
+    "gender": "Female",
+    "university": "Lebanese American University",
+    "skills": [
+      "Photo retouching",
+      "Compositing",
+      "Background removal",
+      "Colour correction",
+      "Adobe Lightroom",
+      "E-commerce product retouching",
+      "Catalogue image consistency"
+    ],
+    "seniority": "Junior",
+    "years_exp": 1.8,
+    "domains": [
+      "Fashion",
+      "E-commerce"
+    ],
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "rate_band": "$20-35/hr",
+    "availability": "project-based",
+    "delivery_mode": "remote",
+    "summary": "Specialises in post-production for fashion imagery, covering retouching, compositing, background removal and colour correction. Depth is concentrated in Lightroom-based workflows built through agency work on fashion campaigns and client catalogues, plus e-commerce product clean-up for visual consistency. A good fit for brands and studios needing project-based image polishing across lookbooks, campaigns and online product listings.",
+    "raw_text": "Zeina Nassar here, I'm a photo editor working mostly with fashion brands. I've been doing this for close to two years now, starting with a short stint at Anchor Solutions where I did compositing, background removal and colour correction for a fashion campaign, and then a longer run at Anchor Digital doing retouching and colour work for their fashion clients. These days I take on projects directly from various clients, mostly retouching and compositing, and lightroom is where I spend most of my day.\n\nI also do e-commerce retouching, cleaning up product shots so they look consistent across a catalogue. I studied at the Lebanese American University and I work in Arabic and English. Everything I do is remote, I take work project by project, and my rate is usually $20-35/hr depending on the volume."
+  },
+  {
+    "profile_id": "p0009",
+    "name": "Jad Khalil",
+    "role": "Mobile Developer",
+    "gender": "Prefer not to say",
+    "university": "Lebanese University",
+    "skills": [
+      "iOS development",
+      "Kotlin",
+      "React Native",
+      "Mobile UI design",
+      "App Store submissions",
+      "Android development",
+      "Team leadership"
+    ],
+    "seniority": "Lead",
+    "years_exp": 11.0,
+    "domains": [
+      "Food delivery",
+      "Fintech"
+    ],
+    "languages": [
+      "Arabic",
+      "English",
+      "French"
+    ],
+    "rate_band": "$60-100/hr",
+    "availability": "full-time",
+    "delivery_mode": "remote",
+    "summary": "Builds cross-platform and native mobile applications, with deep hands-on experience in iOS, Kotlin, and React Native. Over a decade of work across fintech and food delivery products, including shepherding releases through app store review and shaping mobile interfaces. Well suited to leading a mobile team or owning a consumer-facing app end to end for clients in regulated or high-volume transactional domains.",
+    "raw_text": "I'm Jad Khalil, a mobile developer with about eleven years of building apps, mostly for food delivery and fintech companies. I started out at Byblos Solutions doing mobile UI and iOS work on a fintech product, then moved to Halcyon Interactive where I handled Kotlin and got a food delivery app through the App Store. After a couple of years freelancing for delivery clients I joined Meridian Collective as a senior dev, and more recently I've been at Beirut Works on iOS and interface work for a fintech client. React native, native iOS, Kotlin, and store submissions are all things I do regularly, and I lead teams now. I studied at the Lebanese University. Arabic, English and French, full time availability, $60-100/hr, and I work remotely only."
+  },
+  {
+    "profile_id": "p0010",
+    "name": "Nathalie Fontaine",
+    "role": "Mobile App Developer",
+    "gender": "Female",
+    "university": "Lebanese American University",
+    "skills": [
+      "Android development",
+      "iOS development",
+      "Cross-platform mobile app development",
+      "UI screen implementation",
+      "Bug fixing",
+      "App Store deployment",
+      "TestFlight",
+      "Google Play Console"
+    ],
+    "seniority": "Junior",
+    "years_exp": 0.7,
+    "domains": [
+      "Food delivery",
+      "Mobile applications"
+    ],
+    "languages": [
+      "Arabic",
+      "French",
+      "English"
+    ],
+    "rate_band": "$10-20/hr",
+    "availability": "part-time",
+    "delivery_mode": "remote",
+    "summary": "An early-career mobile developer able to build and maintain Android and iOS applications, implementing screens and resolving defects in consumer-facing apps. Practical experience includes managing the full release pipeline through TestFlight and the Play Console, including store review requirements. Best suited to small app builds, incremental feature work, and routine update submissions on a part-time remote basis.",
+    "raw_text": "hi im Nathalie Fontaine, mobile dev (junior, still learning alot honestly). been doing this about 8 months now, currently at Zeitoun Partners where i work on andriod + ios apps for food delivery clients - building screens, fixing bugs, and handling the whole app store deployement process (testflight, play console, the annoying review stuff.\n\ni studied at the Lebanese American University. i speak arabic and french, english is ok for writing.\n\nrate is around $10-20/hr depending on the project, and im part time only for now  since im juggling other things. i work remotely only, no on site.\n\nif you need someone to help ship a small app or push updates to the stores, message me and ill get back fast"
+  }
+]
