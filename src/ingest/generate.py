@@ -44,7 +44,7 @@ from agent.prompts import (  # noqa: E402
     PROFILE_BIO_STYLES,
     PROFILE_BIO_SYSTEM,
     PROFILE_BIO_TEMPLATE,
-    PROMPT_VERSION,
+    version_for,
 )
 from cache import LLMCache  # noqa: E402
 from config import (  # noqa: E402
@@ -501,7 +501,7 @@ def render_bio(cache: LLMCache, client, facts: dict) -> str:
     result = cache.call(
         client,
         node_name="generate_bio",
-        prompt_version=PROMPT_VERSION,
+        prompt_version=version_for("generate_bio"),
         model=MODEL,
         max_tokens=2000,
         system=PROFILE_BIO_SYSTEM,
@@ -607,7 +607,7 @@ def render_job_post(cache: LLMCache, client, seed: dict) -> dict:
     result = cache.call(
         client,
         node_name="generate_job",
-        prompt_version=PROMPT_VERSION,
+        prompt_version=version_for("generate_job"),
         model=MODEL,
         max_tokens=2000,
         system=JOB_POST_SYSTEM,

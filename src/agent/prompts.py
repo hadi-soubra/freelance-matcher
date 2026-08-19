@@ -1,22 +1,46 @@
 """All prompts, versioned.
 
-PROMPT_VERSION is part of the cache key. Bump it on any prompt change --
+The prompt version is part of the cache key. Bump it on any prompt change --
 a changed prompt is a different experiment, and silently reusing cached
 responses from an older prompt would corrupt the results table.
+
+Versions are tracked **per node**, not globally. A single shared constant
+meant that editing the reranker prompt would invalidate the cached corpus
+generation too and re-bill it, which punishes exactly the iteration this
+project depends on. Each node only invalidates itself.
+
+History:
+  generate_bio / generate_job
+    v1  JSON-wrapped prose -- corrupted ~30% of bios (literal "\\u2014"
+        surviving into the text, and dropped characters: "boutique" ->
+        "tique"). Prose gains nothing from a JSON wrapper.
+    v2  plain-text responses; TITLE:/BODY: format for job posts.
+    v3  delivery mode expressed in prose in both, since it is not one of the
+        two explicit client questions and must be recoverable from the text.
+  normalize
+    v1  initial.
 """
 
 from __future__ import annotations
 
-# v2: generation prompts return plain text rather than JSON. Wrapping free
-# prose in a JSON string adds an escaping layer that corrupted ~30% of bios in
-# v1 -- literal "—" surviving into the text, and in one case dropped
-# characters ("boutique" -> "tique"). Prose fields take no benefit from JSON,
-# so the layer is gone. Structured JSON is still used where the output really
-# is structured (scoring, parsing).
-# v3: delivery mode (remote / on-site / hybrid) is now expressed in both the
-# bio and the job post. It is not one of the two explicit client questions, so
-# it has to be recoverable from the text by normalize and parse_job.
-PROMPT_VERSION = "v3"
+PROMPT_VERSIONS = {
+    "generate_bio": "v3",
+    "generate_job": "v3",
+    "normalize": "v1",
+}
+
+
+def version_for(node_name: str) -> str:
+    """Prompt version for one node. Unknown nodes are a bug, not a default --
+    silently falling back would produce cache keys that collide across
+    genuinely different prompts."""
+    try:
+        return PROMPT_VERSIONS[node_name]
+    except KeyError:
+        raise KeyError(
+            f"No prompt version registered for node {node_name!r}. "
+            f"Add it to PROMPT_VERSIONS in agent/prompts.py."
+        ) from None
 
 
 # ---------------------------------------------------------------------------
@@ -179,3 +203,55 @@ problem in the client's own words, never as a technical specification.
 - Client's tone: {tone}
 
 Write the post now, in the TITLE/BODY format, and output nothing else."""
+
+
+# ---------------------------------------------------------------------------
+# Normalization: messy bio text -> canonical ProfileCard.
+#
+# Sees ONLY the rendered bio, never the structured facts that generated it --
+# that separation is what makes the extraction a real task rather than a copy,
+# and it is the same code path real Kaggle resumes will take later.
+#
+# Deliberately NOT given the taxonomy as a controlled vocabulary. Snapping
+# extracted skills onto the same closed list the profiles were generated from
+# would quietly re-introduce the circularity the whole dataset design works to
+# avoid, and would flatter retrieval in a way a real system could not.
+# ---------------------------------------------------------------------------
+
+NORMALIZE_SYSTEM = """\
+You read a freelancer's self-written profile and extract a structured record \
+from it. The writing may be terse, informal, inconsistently capitalised, or \
+contain typos -- that is expected. Extract what is actually supported by the \
+text.
+
+Rules:
+
+1. Extract only what the text supports. Where something is genuinely absent, \
+use null (for university) or your best-supported estimate (for years). Do not \
+invent employers, skills, or qualifications.
+2. `role` is the job title this person would put on a freelancing profile -- \
+"Frontend Developer", "Event Photographer", "Voice Actor". Infer it from what \
+they actually describe doing, not from a single tool they mention in passing.
+3. `skills` are the capabilities the text evidences. Normalise obvious \
+shorthand to its common written form ("JS" -> "JavaScript", "ps" -> "Adobe \
+Photoshop", "k8s" -> "Kubernetes"), but do not invent skills that merely tend \
+to accompany the ones mentioned. 4-10 entries.
+4. `years_exp` is the span from their earliest work to their most recent, in \
+years, as a decimal. Vague phrasing is normal -- "a couple of years" is about \
+2, "close to five years" is about 4.7. If they give a start year and are still \
+working, count to 2026.
+5. `summary` is exactly three sentences describing what this person can do \
+for a client: their focus, their depth, and the kind of work they suit. This \
+is the text that gets matched against job posts, so it must be about \
+capability. Do NOT include their name, and never mention or imply gender.
+6. Do not copy phrasing verbatim from the bio into the summary; write it as \
+an assessment, not an excerpt."""
+
+NORMALIZE_TEMPLATE = """\
+Extract a structured record from this freelancer profile.
+
+--- PROFILE TEXT ---
+{raw_text}
+--- END PROFILE TEXT ---
+
+Return JSON matching the required schema."""
