@@ -24,13 +24,34 @@ from config import DB_PATH  # noqa: E402
 from eval.pool import POOL_PATH  # noqa: E402
 from ingest.index import GroundTruth, Job, Profile  # noqa: E402
 
-st.set_page_config(page_title="Freelance Matcher", layout="wide", page_icon="🔎")
+st.set_page_config(
+    page_title="Freelance Matcher",
+    layout="wide",
+    page_icon="🔎",
+    initial_sidebar_state="expanded",
+)
 
 # Colours are set as translucent overlays and a small set of accents that read
 # correctly on both Streamlit themes, rather than fixed light-mode values.
 CSS = """
 <style>
-  .block-container { padding-top: 2.2rem; max-width: 1250px; }
+  /* No toolbar and no way to collapse the sidebar -- the app is being screen
+     recorded, and a stray hamburger menu or a half-collapsed sidebar mid-take
+     is a re-record. */
+  header[data-testid="stHeader"],
+  div[data-testid="stToolbar"],
+  div[data-testid="stDecoration"],
+  div[data-testid="stStatusWidget"],
+  button[data-testid="stSidebarCollapseButton"],
+  div[data-testid="stSidebarCollapsedControl"],
+  section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
+
+  section[data-testid="stSidebar"] { min-width: 260px !important; }
+  section[data-testid="stSidebar"][aria-expanded="false"] {
+    margin-left: 0 !important; transform: none !important; visibility: visible !important;
+  }
+
+  .block-container { padding-top: 1.6rem; max-width: 1250px; }
 
   .fm-eyebrow {
     font-size: .72rem; font-weight: 700; letter-spacing: .09em;
