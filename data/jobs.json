@@ -93,5 +93,860 @@
         "test planning"
       ]
     }
+  },
+  {
+    "job_id": "j006",
+    "title": "Need someone to turn our property footage into proper listing videos",
+    "raw_text": "So we have a growing portfolio of listings, mostly higher end apartments and a few villas, and right now our marketing videos look amateur compared to the agencies we compete with. That's costing us enquiries, we're sure of it.\n\nHere's the thing, our agents already shoot a lot on site but the raw material is inconsistent. What we need is someone to take that footage and build listing videos that actually feel premium, music, pacing, titles, the lot. Also want guidance on how our people should be filming in the first place so we stop getting unusable clips.\n\nWork is remote, we'll send files over. Volume will be steady if it goes well.",
+    "category": "creative",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Videographer",
+      "domain": "real estate",
+      "seniority": "Senior",
+      "skills": [
+        "camera operation",
+        "videography",
+        "video editing"
+      ]
+    }
+  },
+  {
+    "job_id": "j007",
+    "title": "Our news site looks messy on phones - need a hand",
+    "raw_text": "Hey! We run a small online magazine and honestly the site has gotten a bit out of hand. Articles look fine on a laptop but on my phone the images spill over, headlines squish weirdly, and the little share buttons at the bottom overlap the text. Nothing catastrophic, we just want it to feel tidy again.\n\nThere's also a newsletter signup box we'd love to slide in halfway down articles, if that's doable.\n\nWork is remote, whatever hours suit you. Not a huge budget but it's a nice ongoing thing if it goes well - we publish daily so there's always small tweaks.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Frontend Developer",
+      "domain": "media",
+      "seniority": "Junior",
+      "skills": [
+        "CSS",
+        "JavaScript",
+        "HTML"
+      ]
+    }
+  },
+  {
+    "job_id": "j008",
+    "title": "Someone to Cover Our Hotel's Rooftop Launch Night",
+    "raw_text": "So we're opening the rooftop bar again after renovations and doing a small launch evening, maybe 80 people, live music, canapes, the usual. We need someone there on the night at the hotel to get photos and some short video we can put out afterwards, mostly for our social pages. Nothing fancy, no big production, we just want it to look warm and busy and not empty. Guests arriving, the bar, the band, some food shots if there's time. Event runs about 6 to 10pm. It's low pressure, honestly a first proper gig is fine, just be reliable and turn up early. Send whatever you've shot before.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Event Photographer / Videographer",
+      "domain": "hospitality",
+      "seniority": "Junior",
+      "skills": [
+        "event coverage",
+        "videography",
+        "photography"
+      ]
+    }
+  },
+  {
+    "job_id": "j009",
+    "title": "Voice and Copy Lead for Fashion Label Relaunch",
+    "raw_text": "We are relaunching our womenswear label in the spring and our current writing does not hold together. Product descriptions read like inventory notes, the campaign text sounds like a different brand entirely, and our newsletters are not converting.\n\nWe are looking for someone to define how we sound, then apply it across the site, seasonal campaign, and email programme. You would set the standard and review work from two internal writers who will maintain it afterwards.\n\nThis is the foundation for the whole season, so we need judgement rather than volume. Work is remote; we will meet by video weekly. Please share examples from fashion or adjacent categories.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Copywriter",
+      "domain": "fashion",
+      "seniority": "Lead",
+      "skills": [
+        "content writing",
+        "editing",
+        "copywriting"
+      ]
+    }
+  },
+  {
+    "job_id": "j010",
+    "title": "Need help tidying up our guesthouse look, fast",
+    "raw_text": "Opening a small guesthouse and honestly the visuals are a mess. We have a logo a friend made, some room photos, and a half finished welcome flyer. I need someone to pull it all together so it looks like one thing and not three - flyer, a simple rate card, and a couple of signs for reception. Nothing huge, no big campaign, just clean and consistent. Photos need light touching up too, some are a bit dark. Work remotely is fine, I'll send everything over. Would love a first look this week if possible. Please send whatever you've done before.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Graphic Designer",
+      "domain": "hospitality",
+      "seniority": "Junior",
+      "skills": [
+        "branding",
+        "layout design",
+        "Adobe Photoshop"
+      ]
+    }
+  },
+  {
+    "job_id": "j011",
+    "title": "Rebuild of our property listings portal",
+    "raw_text": "So we run about 4,000 active listings across three offices and the current site is honestly held together with tape. Agents update a listing and it shows up wrong, or doesn't show up at all. Search is slow, filters break when you combine them (price + neighbourhood + bedrooms just spins). We also want agents to have their own dashboard for their own inventory, plus something for management to see what's moving.\n\nThis is where basically all our leads come from, so whoever takes it needs to own the whole thing end to end and tell us what's worth doing first. Some of the old data is a mess and will need cleaning up.\n\nRemote is fine, we're spread out anyway.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Full-stack Developer",
+      "domain": "real estate",
+      "seniority": "Lead",
+      "skills": [
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    }
+  },
+  {
+    "job_id": "j012",
+    "title": "Design Support for Small Fashion Label",
+    "raw_text": "We are a small womenswear label preparing our spring range and require ongoing design assistance. The work is straightforward but steady: tidying up product images so they look consistent across our site, putting together simple lookbook pages, and preparing a few flyers and social graphics from our existing brand colours and fonts.\n\nNothing here is high pressure, and we are happy to give direction and feedback as you go. We would prefer someone building their portfolio who can work neatly and meet agreed dates. The role is fully remote.\n\nPlease share examples of previous layout or image work.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Graphic Designer",
+      "domain": "fashion",
+      "seniority": "Junior",
+      "skills": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "layout design"
+      ]
+    }
+  },
+  {
+    "job_id": "j013",
+    "title": "Direct Bookings Have Stalled - Seeking Search Growth Lead",
+    "raw_text": "We operate a small group of boutique hotels and have become far too dependent on the booking platforms and their commissions. When guests search for places to stay in our regions, we simply do not appear, and the traffic we do receive rarely converts into reservations.\n\nWe are looking for someone to own this properly: assess where we currently stand, decide what content we should be producing and why, and set the direction for the next twelve months. We would also expect clear reporting on what is actually working, as our previous arrangement left us guessing.\n\nWork is remote. Please outline comparable results you have delivered.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "SEO / Digital Marketing Specialist",
+      "domain": "hospitality",
+      "seniority": "Lead",
+      "skills": [
+        "content strategy",
+        "SEO",
+        "Google Analytics"
+      ]
+    }
+  },
+  {
+    "job_id": "j014",
+    "title": "Face of our label for launch season",
+    "raw_text": "We're launching a new collection and need someone to be the face of it. You'd be at our store and at a few events, wearing the pieces, talking to customers, and posting about it. Content needs to look good, not amateur. We want someone who already has a following that actually trusts them and knows how to carry a brand without us babysitting the process. This is the main push behind the collection so we can't afford to get it wrong. Send us your socials and what you've done for other labels.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Male",
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Brand Ambassador",
+      "domain": "fashion",
+      "seniority": "Senior",
+      "skills": [
+        "social media promotion",
+        "brand representation",
+        "content creation"
+      ]
+    }
+  },
+  {
+    "job_id": "j015",
+    "title": "Need help keeping our servers from falling over",
+    "raw_text": "Small startup, two devs, no one who actually knows infrastructure. Our app runs on Amazon and every time we push something someone has to SSH in and restart things manually. Last week it went down for three hours and nobody noticed until a customer emailed. Not asking for perfection, just want deploys that don't require guesswork and some kind of alert when things break. We can pay for a few hours a week ongoing. Remote, we're all remote anyway. Please tell me roughly how you'd start - I don't need a long proposal, just something that gets us out of this.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "DevOps Engineer",
+      "domain": "startups",
+      "seniority": "Junior",
+      "skills": [
+        "Linux",
+        "AWS",
+        "Docker"
+      ]
+    }
+  },
+  {
+    "job_id": "j016",
+    "title": "Need someone to shoot our new drinks menu",
+    "raw_text": "Hey! We run a small cafe and we just added a bunch of new drinks and a couple of pastries. Problem is the photos we took on our phones look kind of sad, everything looks grey and flat and nothing like it does in real life.\n\nLooking for someone to come by the cafe (we're happy to do it in the morning before we open, light is nicer then) and get maybe 12-15 shots we can use on Instagram and the menu boards. Nothing fancy, just needs to look tasty and bright. We'd want them tidied up after, not straight off the camera.\n\nLet me know what you'd charge.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Photographer",
+      "domain": "F&B",
+      "seniority": "Junior",
+      "skills": [
+        "composition",
+        "lighting",
+        "Adobe Lightroom"
+      ]
+    }
+  },
+  {
+    "job_id": "j017",
+    "title": "Our boutique hotel is invisible on Google",
+    "raw_text": "Hey! So we run a small boutique hotel and honestly most of our bookings come through the big booking sites, which eats our margins alive. When people search for places to stay in our area we barely show up, and I have no idea what's actually happening on our website - we have all these visitor stats but nobody's ever explained them to me in a way that made sense.\n\nLooking for someone who's done this properly before and can own it, not just hand me a list of suggestions. Tell me what you'd fix first and roughly what results you've gotten for similar places. Happy to work fully remote.",
+    "category": "tech",
+    "required_language": "French",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "SEO / Digital Marketing Specialist",
+      "domain": "hospitality",
+      "seniority": "Lead",
+      "skills": [
+        "Google Analytics",
+        "SEO",
+        "keyword research"
+      ]
+    }
+  },
+  {
+    "job_id": "j018",
+    "title": "Need someone fun on camera for our snack brand",
+    "raw_text": "Hey! We make a line of hot sauces and we're finally getting serious about Instagram and TikTok. Problem is nobody on our team wants to be on camera and the stuff we've posted so far is honestly pretty boring.\n\nLooking for someone who can film themselves cooking with our sauces, taste tests, that kind of thing. Talking to the camera, keeping it light. We'll ship product to you, you shoot from home and send us the videos - no need to come in.\n\nWould love to see stuff you've made before, especially if it actually got views. Thinking a few videos a month to start, more if it works.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Male",
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UGC Creator",
+      "domain": "F&B",
+      "seniority": "Mid",
+      "skills": [
+        "Instagram Reels",
+        "TikTok content",
+        "on-camera presenting"
+      ]
+    }
+  },
+  {
+    "job_id": "j019",
+    "title": "Fix and finish our student course dashboard",
+    "raw_text": "We run online courses. The student dashboard was built by someone who left halfway through. Half the pages are slow, progress bars show wrong numbers, and the quiz screens break on phones.\n\nNeed someone who can pick up an existing codebase without hand-holding, clean it up, and finish the last few screens. Enrolment opens in about six weeks so this matters.\n\nRemote is fine, we're used to it. Tell me roughly how long you'd need and what you'd look at first.",
+    "category": "tech",
+    "required_language": "Arabic",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Frontend Developer",
+      "domain": "education",
+      "seniority": "Mid",
+      "skills": [
+        "JavaScript",
+        "React",
+        "TypeScript"
+      ]
+    }
+  },
+  {
+    "job_id": "j020",
+    "title": "Need someone to shoot our new collection lookbook",
+    "raw_text": "So we have about 30 pieces coming in for the spring drop and honestly the images we used last season let us down badly, flat, washed out, the fabric texture just disappeared. This collection is the one we're pushing hard with retailers so it has to look expensive. We're thinking clean studio setups plus a few styled full looks, we have a model booked (maybe two). Shooting at our studio here in town, we've got space and some lights but no idea if they're the right ones, you'd bring what you need. Need someone who's done real fashion work, not just product shots. Turnaround matters, sales team wants the deck in three weeks.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Photographer",
+      "domain": "fashion",
+      "seniority": "Senior",
+      "skills": [
+        "lighting",
+        "photography",
+        "composition"
+      ]
+    }
+  },
+  {
+    "job_id": "j021",
+    "title": "Our delivery app feels clunky on iPhone - need someone to own it",
+    "raw_text": "Hey! So we run a food delivery service and the app is basically the whole business at this point. Orders come through fine but customers keep telling us it feels slow and awkward on iPhone, especially the ordering flow and tracking screen. Scrolling stutters, things jump around, people bail before checkout.\n\nWe've got a small dev team but nobody who can really take charge of the app side and set the direction. Looking for someone who's done this before and can tell us what to fix first, then actually fix it (and keep an eye on our two devs).\n\nRemote is totally fine, we're all over the place anyway. Long term if it goes well.",
+    "category": "tech",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Mobile Developer",
+      "domain": "food delivery",
+      "seniority": "Lead",
+      "skills": [
+        "mobile UI",
+        "React Native",
+        "iOS"
+      ]
+    }
+  },
+  {
+    "job_id": "j022",
+    "title": "Need a host for our internal town hall videos - fast",
+    "raw_text": "Hi - short notice, sorry. We have a series of company-wide videos going out to about 4,000 staff and our exec sponsor pulled out of presenting. Need someone who can carry a script confidently, sound natural, and handle a fairly dry topic (compliance changes) without putting people to sleep. This lands in front of our board, so it has to feel polished first take, not something we fix in edit.\n\nYou'd record from your own setup and send us the files - we're not flying anyone anywhere. Scripts are mostly written. Two or three segments, maybe more later if it goes well. Can you start this week?",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "On-camera Presenter",
+      "domain": "corporate",
+      "seniority": "Lead",
+      "skills": [
+        "scripted delivery",
+        "on-camera presenting",
+        "hosting"
+      ]
+    }
+  },
+  {
+    "job_id": "j023",
+    "title": "Our online store confuses people. Fix it.",
+    "raw_text": "Sales are flat and support keeps getting the same questions about sizing, shipping and returns. People add things to the cart and vanish. I don't think it's traffic, I think the site is a mess to use.\n\nWant someone to actually talk to a few of our customers, figure out where they get stuck, then map out a better flow and show me something clickable before we hand anything to developers. You'd be driving this, not waiting for direction from me.\n\nRemote is fine. Tell me how you'd approach it and what you've turned around before.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "e-commerce",
+      "seniority": "Lead",
+      "skills": [
+        "wireframing",
+        "user research",
+        "prototyping"
+      ]
+    }
+  },
+  {
+    "job_id": "j024",
+    "title": "Our product photos look nothing like the actual products",
+    "raw_text": "Hey! So we sell homeware online and honestly our photos are all over the place. Same mug shot on three different days, three different colours. Customers order the \"grey\" one and it turns up beige, then we eat the return costs. It's getting expensive.\n\nWe need someone to take over the whole look of our catalogue - clean up what we've got, get the colours actually matching reality, and set the standard so everything going forward is consistent. There's a lot of images and more coming weekly, so you'd be shaping how we do this, not just fixing files.\n\nWork from wherever, we're not fussy about that. Tell me how you'd approach it.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Photo Editor",
+      "domain": "e-commerce",
+      "seniority": "Lead",
+      "skills": [
+        "Adobe Photoshop",
+        "colour correction",
+        "Adobe Lightroom"
+      ]
+    }
+  },
+  {
+    "job_id": "j025",
+    "title": "Rethinking the Student Experience on Our Learning Platform",
+    "raw_text": "We operate an online learning platform used by several thousand students and their instructors. Course completion rates are well below where they should be, and feedback consistently suggests learners struggle to find where they left off or understand what to do next.\n\nWe are looking for someone to review the current experience, propose a clearer structure, and produce clickable screens we can test with students before committing engineering time. This platform is central to our business, so we need a designer who has handled complex products and can defend their decisions to our leadership team.\n\nFully remote engagement.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "education",
+      "seniority": "Senior",
+      "skills": [
+        "wireframing",
+        "prototyping",
+        "Figma"
+      ]
+    }
+  },
+  {
+    "job_id": "j026",
+    "title": "Need a warm narrating voice for short web videos",
+    "raw_text": "Hi - so we make short explainer videos for clients (mostly 2 to 4 minutes each) and right now I'm reading the scripts myself which honestly isn't great. Looking for someone with a decent setup at home who can record from wherever you are, no need to come anywhere. Tone should be friendly, clear, not too announcery. First batch is 3 videos, scripts are written already, more later if it goes well. Quiet room matters, we've had files come back with hum and traffic noise before and it kills us. Happy to hear samples even if you're just building up your reel.",
+    "category": "creative",
+    "required_language": "French",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Voice Actor",
+      "domain": "media",
+      "seniority": "Junior",
+      "skills": [
+        "home studio recording",
+        "voice-over",
+        "narration"
+      ]
+    }
+  },
+  {
+    "job_id": "j027",
+    "title": "Need help tidying up our online store pages",
+    "raw_text": "Bit of a scramble here. We've got a small online shop and a few of the product pages look off - buttons in the wrong place, text overlapping on phones, one page where the size dropdown just doesn't open. Nothing huge, but it's been sitting for weeks and I don't have time to poke at it myself.\n\nLooking for someone to work through a list of these smaller fixes with me, probably a few hours a week to start. Happy for you to work remotely, just need you responsive over chat.\n\nSend me a couple of examples of shop pages you've worked on.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Frontend Developer",
+      "domain": "e-commerce",
+      "seniority": "Junior",
+      "skills": [
+        "React",
+        "HTML",
+        "TypeScript"
+      ]
+    }
+  },
+  {
+    "job_id": "j028",
+    "title": "Need someone to film short videos for our snack brand",
+    "raw_text": "We sell snacks online and our social is dead. Need someone comfortable on camera who can shoot and post short videos for Instagram and TikTok. Talking to the camera, taste tests, quick recipe ideas, whatever works.\n\nWe'll ship you product. You film at home, we don't need to meet in person.\n\nLooking for someone who has done this before and knows what actually gets views, not just pretty footage. Send examples of videos you've made yourself with numbers if you have them.\n\nStarting with 6 videos, more if it goes well.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UGC Creator",
+      "domain": "F&B",
+      "seniority": "Mid",
+      "skills": [
+        "Instagram Reels",
+        "on-camera presenting",
+        "TikTok content"
+      ]
+    }
+  },
+  {
+    "job_id": "j029",
+    "title": "Need help sketching out screens for our tutoring app",
+    "raw_text": "Hey! We run a small tutoring service and we're finally building a proper app for students to book sessions and see their homework. Right now it all lives in messy spreadsheets and WhatsApp threads, so nobody knows what the app should even look like yet.\n\nLooking for someone to help us map out the screens, do some rough layouts we can click through and show to a few students for feedback, then tidy it up so our developer knows what to build.\n\nNot a huge budget, and it's a first version so nothing is set in stone. Work from wherever, we're all remote anyway.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "education",
+      "seniority": "Junior",
+      "skills": [
+        "wireframing",
+        "Figma",
+        "prototyping"
+      ]
+    }
+  },
+  {
+    "job_id": "j030",
+    "title": "Content Creator Needed for Our Womenswear Label",
+    "raw_text": "We are a small fashion label preparing our autumn collection launch and our social channels are not converting as we would like. Our current posts look like catalogue shots and are not holding attention.\n\nWe are seeking someone who can film and appear in short-form videos wearing our pieces - try-ons, styling ideas, unboxings - the kind of content that feels genuine rather than like an advertisement. Ideally you have done this for clothing brands before and understand what performs on TikTok and Reels.\n\nWe will ship garments to you and you can film from your own space. Please share examples of previous work with view counts if available.",
+    "category": "creative",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UGC Creator",
+      "domain": "fashion",
+      "seniority": "Mid",
+      "skills": [
+        "TikTok content",
+        "UGC video",
+        "Instagram Reels"
+      ]
+    }
+  },
+  {
+    "job_id": "j031",
+    "title": "Need someone to take charge of our online store's front end",
+    "raw_text": "Hi there! We run a growing shop online and honestly the storefront has become a bit of a mess. Different people have touched it over the years, things look inconsistent between pages, and it feels slow and clunky on phones. Sales are our whole business so this matters a lot to us.\n\nWe're looking for someone who can look at the whole thing, tell us what needs fixing and in what order, then actually do the work and set some standards so we stop making the same mistakes. You'd also be guiding a couple of our other devs.\n\nRemote is totally fine, we're spread out anyway. Happy to chat about scope.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Frontend Developer",
+      "domain": "e-commerce",
+      "seniority": "Lead",
+      "skills": [
+        "TypeScript",
+        "CSS",
+        "JavaScript"
+      ]
+    }
+  },
+  {
+    "job_id": "j032",
+    "title": "Wedding in 11 weeks and I'm drowning",
+    "raw_text": "Ok so we have a date, a venue, and about half the vendors booked and I've completely lost track of who owes us what. Catering hasn't confirmed the final headcount, the florist keeps emailing me questions I don't know how to answer, and nobody has told me when things actually need to happen on the day.\n\nI need someone who has run a lot of these before to take the whole thing over from me. Chase the vendors, build the timeline, tell me what I've forgotten. About 180 guests, outdoor ceremony, so weather backup too.\n\nHappy for this to be handled remotely, calls in the evenings work best for me. Please just tell me you can start this week.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Event Planner / Coordinator",
+      "domain": "weddings",
+      "seniority": "Senior",
+      "skills": [
+        "vendor coordination",
+        "scheduling",
+        "event planning"
+      ]
+    }
+  },
+  {
+    "job_id": "j033",
+    "title": "Need someone to own testing before our next release",
+    "raw_text": "We're shipping updates weekly and things keep breaking in ways customers find before we do. Two support fires last week that should never have made it out. Right now nobody actually owns quality here, devs just check their own work and hope.\n\nI need someone to come in, figure out what needs testing and in what order, actually go through the product properly, and write up issues clearly enough that the team can fix them without a dozen follow up questions. Also help us decide what \"ready to release\" even means.\n\nThis is our main product, so it matters. Can you start soon?",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": null,
+    "_generation_seed": {
+      "role": "QA Engineer",
+      "domain": "SaaS",
+      "seniority": "Lead",
+      "skills": [
+        "manual testing",
+        "bug reporting",
+        "test planning"
+      ]
+    }
+  },
+  {
+    "job_id": "j034",
+    "title": "Coverage Needed for Hotel Anniversary Gala",
+    "raw_text": "We are hosting a formal evening celebration for our hotel's twentieth anniversary and require someone to document it properly. Approximately 200 guests, including press and several partners we would like photographed with our management team.\n\nThe venue is our ballroom, and the lighting will be dim and candlelit throughout, which we understand is demanding. Images will be used in our brand materials and sent to publications, so the standard needs to be high and there is no second chance at this.\n\nYou would be with us on-site for the full evening. Please share examples of similar evening events you have covered.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Event Photographer / Videographer",
+      "domain": "hospitality",
+      "seniority": "Lead",
+      "skills": [
+        "event coverage",
+        "low-light shooting",
+        "photography"
+      ]
+    }
+  },
+  {
+    "job_id": "j035",
+    "title": "Our online store is slow and orders are getting lost",
+    "raw_text": "Ok so a few things going on. Our store has grown a lot this year (this is basically all our revenue now) and the site has started buckling. Product pages take forever when we have a sale on, and worse, sometimes an order goes through on the customer side but never shows up in our admin, so we find out when someone emails us angry. Also our warehouse system talks to the site and that connection breaks maybe once a week, nobody knows why.\n\nWe need someone who can dig into the whole thing, front and back, figure out what's actually wrong and fix it properly rather than patching. Reporting is a mess too, we can't get a straight answer on stock numbers.\n\nRemote is fine, we're used to working that way.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Full-stack Developer",
+      "domain": "e-commerce",
+      "seniority": "Senior",
+      "skills": [
+        "SQL",
+        "React",
+        "REST APIs"
+      ]
+    }
+  },
+  {
+    "job_id": "j036",
+    "title": "Need Nice Photos of Our Products for the Website",
+    "raw_text": "Hi there! We run a small retail shop and our website photos are honestly pretty rough - some were taken on a phone years ago and they all look different from each other. We'd love someone to take fresh photos of maybe 30-40 items so they look clean and bright and consistent, ideally on a plain background. Nothing fancy, just something that makes the stuff look as good as it does in person. You'd need to handle the setup and touch them up afterwards so they're ready to upload. Budget is modest but we have more items coming in each season if it goes well.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": null,
+    "_generation_seed": {
+      "role": "Photographer",
+      "domain": "retail",
+      "seniority": "Junior",
+      "skills": [
+        "lighting",
+        "Adobe Lightroom",
+        "photography"
+      ]
+    }
+  },
+  {
+    "job_id": "j037",
+    "title": "Our product pages don't sell - need someone to fix the words",
+    "raw_text": "So we have about 400 products live and honestly the descriptions are a mess. Some were written by us years ago, some came from suppliers, a few were done by a freelancer who clearly didn't use our products. Tone is all over the place. Traffic is fine, conversion isn't.\n\nWhat I need is someone who can look at the whole catalogue, decide how we should actually sound, rewrite the important pages, and clean up the rest. Also our email flows and the About page while we're at it.\n\nThis is our only sales channel so it matters. Work remotely, whatever hours suit you. Tell me how you'd approach it.",
+    "category": "tech",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Copywriter",
+      "domain": "e-commerce",
+      "seniority": "Lead",
+      "skills": [
+        "editing",
+        "content writing",
+        "copywriting"
+      ]
+    }
+  },
+  {
+    "job_id": "j038",
+    "title": "Need someone to film themselves trying our hot sauce",
+    "raw_text": "So we launched three hot sauces in November and sales are okay but our Instagram is dead. Basically we need real-feeling videos - someone on camera, talking, reacting, using the sauce on actual food at home. Not polished ads. The stuff that does well on Reels.\n\nWe'd ship you product, you film and send us the clips. Thinking 4 to 6 videos a month to start, maybe more if it works. Work from wherever you are, we're not fussy about that.\n\nPlease send examples of things you've filmed yourself in - we care more about whether you're watchable than gear. Some ideas of your own would help, we're honestly out of ideas.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Female",
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UGC Creator",
+      "domain": "F&B",
+      "seniority": "Mid",
+      "skills": [
+        "UGC video",
+        "on-camera presenting",
+        "Instagram Reels"
+      ]
+    }
+  },
+  {
+    "job_id": "j039",
+    "title": "Need someone to break our game before players do",
+    "raw_text": "So we're about six weeks out from our next update and honestly the last one went badly - players found stuff in the first hour that we should have caught. Mostly progression stuff, save files getting weird, one thing where a quest just never completed. Embarrassing.\n\nWhat I want is someone who can actually sit with the build, work through it properly (not just click around), and write up what's broken in a way our devs can act on without asking five follow up questions. Also would like some kind of plan for what gets checked each build so we stop rediscovering the same problems.\n\nTwo platforms, PC and console. Work is remote, we're spread out anyway. Ongoing if it goes well.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "QA Engineer",
+      "domain": "gaming",
+      "seniority": "Mid",
+      "skills": [
+        "bug reporting",
+        "manual testing",
+        "test planning"
+      ]
+    }
+  },
+  {
+    "job_id": "j040",
+    "title": "Narrator needed for online course modules",
+    "raw_text": "We are producing a series of professional development courses and require a clear, warm narrating voice to bring the scripts to life. There are roughly eight modules to begin with, around 20 minutes of finished audio each, with more to follow if the collaboration works well.\n\nYou would record from your own space, so a quiet setup and clean audio delivered ready for our editors is essential. Our learners are working adults, so the tone should be confident and approachable rather than dramatic.\n\nWork is entirely remote. Please send samples of similar instructional or corporate narration along with your rate per finished minute.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Male",
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Voice Actor",
+      "domain": "e-learning",
+      "seniority": "Mid",
+      "skills": [
+        "narration",
+        "home studio recording",
+        "voice-over"
+      ]
+    }
+  },
+  {
+    "job_id": "j041",
+    "title": "Help me make sense of two years of sales data",
+    "raw_text": "Hey! We run a small chain of shops (plus online) and honestly our sales numbers are a mess. Everything lives in spreadsheets that different people update differently, and every month I spend a whole weekend copy-pasting things together to figure out what actually sold.\n\nI'd love someone to take the raw exports, clean them up, and build me something I can actually look at - which products are moving, which stores are lagging, seasonal patterns, that kind of thing. Ideally set up so it doesn't fall apart when I add next month's data.\n\nWork from wherever, we'll just do calls. Tell me how you'd approach it?",
+    "category": "tech",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Data Analyst",
+      "domain": "retail",
+      "seniority": "Mid",
+      "skills": [
+        "Python",
+        "Excel",
+        "data visualisation"
+      ]
+    }
+  },
+  {
+    "job_id": "j042",
+    "title": "Need someone to talk about our skincare line online",
+    "raw_text": "Small skincare brand. We send you product, you post about it and tell people why you like it. Photos, short videos, stories, whatever works on your account. Nothing complicated, just real posts that don't look like an ad.\n\nLooking for someone who already posts regularly and has an audience that cares about skin and makeup. Doesn't need to be huge.\n\nAll remote, we ship you the products. Ongoing if it goes well. Send us your handles and what you'd charge per month.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": "Male",
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Brand Ambassador",
+      "domain": "beauty",
+      "seniority": "Junior",
+      "skills": [
+        "social media promotion",
+        "brand representation",
+        "content creation"
+      ]
+    }
+  },
+  {
+    "job_id": "j043",
+    "title": "Need help writing product descriptions for our online shop",
+    "raw_text": "Hey! So we sell home stuff (candles, mugs, little decor bits) and honestly our product pages are pretty boring right now. Half of them just say the size and colour, which isn't exactly making anyone want to buy.\n\nLooking for someone to rewrite them so they sound warm and a bit fun, matching how we talk on our Instagram. Probably 40ish products to start, and we add new ones most months so this could keep going.\n\nAlso would love a second pair of eyes on our About page, it's a bit of a mess.\n\nNot a huge budget but it's easy, chill work. Send me anything you've written before!",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": null,
+    "_generation_seed": {
+      "role": "Copywriter",
+      "domain": "e-commerce",
+      "seniority": "Junior",
+      "skills": [
+        "content writing",
+        "copywriting",
+        "editing"
+      ]
+    }
+  },
+  {
+    "job_id": "j044",
+    "title": "Model Needed for Autumn Clothing Range Shoot",
+    "raw_text": "We are a retail brand preparing to launch our autumn collection online and require a model for our upcoming catalogue images. The shoot will take place at our studio, with a photographer and stylist present on the day.\n\nWe expect roughly 40 to 60 garments across two days, so comfort in front of the camera and the ability to move quickly between looks and hold clean, consistent poses is essential. Prior catalogue or e-commerce experience would be preferred, as the images must be uniform across the range.\n\nPlease share your portfolio and measurements when applying. Occasional at-home shots for accessories may also be requested.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Catalog / E-commerce Model",
+      "domain": "retail",
+      "seniority": "Mid",
+      "skills": [
+        "posing",
+        "modelling",
+        "self-shot product photography"
+      ]
+    }
+  },
+  {
+    "job_id": "j045",
+    "title": "Need help mapping out screens for our new reporting feature",
+    "raw_text": "So we're adding a reporting section to our product (we sell scheduling software to small clinics) and right now it only exists as notes in a doc and some sketches I did on paper which honestly nobody else can read. What I need is someone to turn that into proper screens we can click through, so our developers and a couple of friendly customers can look at it and tell us if the flow makes sense before we build anything.\n\nNot a huge project, no branding work needed, we already have colours and fonts. Feedback rounds expected, I change my mind a lot. Work remotely, whatever hours suit you.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "SaaS",
+      "seniority": "Junior",
+      "skills": [
+        "wireframing",
+        "prototyping",
+        "Figma"
+      ]
+    }
+  },
+  {
+    "job_id": "j046",
+    "title": "Host needed for our two-day industry event",
+    "raw_text": "Two-day trade event. Need someone to hold it together on camera and on stage - open each day, intro speakers, handle the awards segment at the end, keep things moving when sessions run late.\n\nScripts will be provided but expect last-minute changes. You need to sound natural reading them, not stiff.\n\nThis is our biggest event of the year and there will be a livestream, so I'm looking for someone who has done this kind of thing before and won't freeze.\n\nSend a reel or clips of past hosting work. Rates negotiable.",
+    "category": "creative",
+    "required_language": "English",
+    "required_gender": "Female",
+    "delivery_mode": null,
+    "_generation_seed": {
+      "role": "On-camera Presenter",
+      "domain": "events",
+      "seniority": "Mid",
+      "skills": [
+        "scripted delivery",
+        "hosting",
+        "on-camera presenting"
+      ]
+    }
+  },
+  {
+    "job_id": "j047",
+    "title": "Our online store is confusing people and sales are slipping",
+    "raw_text": "Bit of a fire drill here. We've grown fast and our store has turned into a mess - customers email us asking where things are, and our checkout drop-off is embarrassing. Board wants a plan, not guesses.\n\nNeed someone who can actually talk to a handful of our customers, figure out where they're getting stuck, then show us what a better version looks like - something clickable we can react to before we hand anything to developers. This is our main revenue channel so I need someone who's fixed this kind of thing before and can push back on us when we're wrong.\n\nRemote is fine, we're spread out anyway. Ideally starting this week.",
+    "category": "tech",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "UI/UX Designer",
+      "domain": "e-commerce",
+      "seniority": "Senior",
+      "skills": [
+        "prototyping",
+        "wireframing",
+        "user research"
+      ]
+    }
+  },
+  {
+    "job_id": "j048",
+    "title": "Someone to capture our evening event",
+    "raw_text": "Hi! We're putting on an evening get-together next month and would love a few nice photos and maybe a short clip or two to share afterwards. It's indoors and the lighting is pretty moody, so you'd need to be comfortable shooting when things are dim - that's the main thing.\n\nNothing huge, around three hours on site with us at the venue. Guests mingling, a couple of short speeches, the general vibe of the room.\n\nHappy to look at whatever you've shot before, even if it's just a handful of things. Let us know your rate.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": "on-site",
+    "_generation_seed": {
+      "role": "Event Photographer / Videographer",
+      "domain": "events",
+      "seniority": "Junior",
+      "skills": [
+        "low-light shooting",
+        "photography",
+        "event coverage"
+      ]
+    }
+  },
+  {
+    "job_id": "j049",
+    "title": "Our payments docs are costing us developer signups",
+    "raw_text": "So the situation is this. We let other companies plug into our payment and payouts system, and their engineers are the ones who read our docs first before they ever talk to us. Right now those docs are half written by our own engineers, half copied from old internal notes, and honestly it shows. Support keeps getting the same five questions.\n\nNeed someone who has done this before for a financial product - can sit with our team, figure out what's actually true, and rewrite the whole reference and the getting started guides properly. Compliance stuff matters here so accuracy isn't optional.\n\nRemote, we're spread out anyway. Tell me how you'd approach it.",
+    "category": "tech",
+    "required_language": "English",
+    "required_gender": null,
+    "delivery_mode": "remote",
+    "_generation_seed": {
+      "role": "Technical Writer",
+      "domain": "fintech",
+      "seniority": "Senior",
+      "skills": [
+        "documentation",
+        "technical writing",
+        "API documentation"
+      ]
+    }
+  },
+  {
+    "job_id": "j050",
+    "title": "Need a voice for a short ad spot",
+    "raw_text": "Short script, about 40 seconds. Friendly, natural read - not the overly polished announcer thing. It's for a small campaign we're testing, so nothing high stakes, but the audio has to be clean. No echo, no background hum. If you record at home that's fine as long as it sounds decent.\n\nSend a sample of something you've read before. Quick turnaround preferred, we want it this week. Tell me your rate for the spot.",
+    "category": "creative",
+    "required_language": null,
+    "required_gender": null,
+    "delivery_mode": null,
+    "_generation_seed": {
+      "role": "Voice Actor",
+      "domain": "advertising",
+      "seniority": "Junior",
+      "skills": [
+        "narration",
+        "home studio recording",
+        "voice-over"
+      ]
+    }
   }
 ]
