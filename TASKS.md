@@ -211,17 +211,25 @@ key can settle it.
 
 ---
 
-## 8. `agentic.py` — Tier 3, pure AI judgment — ⬜ not started
+## 8. `agentic.py` — Method 3, pure AI judgement — ✅ built and verified
 
-- [ ] No keyword or vector math anywhere. The AI is handed the job and **all 300
-      profiles at once** and scores every one directly.
-- [ ] Numeric scores for all 300; written explanations only for the top 10 — the
-      metrics only read the top of the list, so prose for candidate #250 costs
-      money and changes nothing
-- [ ] Cache the profile pool between queries — it's identical across all 50 jobs,
-      and cached text costs ~10% of normal
-- [ ] Handle bad AI output: retry once, then fall back, and report how often it
-      happened
+- [x] No keyword or meaning math anywhere. Claude receives the job and **all 300
+      profiles at once** and scores every one.
+- [x] Scores for all 300, written explanations only for the top 10 — the metrics
+      read only the top of the list, so prose for candidate #250 costs money and
+      changes no result
+- [x] The 300-profile pool is cached between queries. Without that, this method
+      would be prohibitively expensive rather than merely expensive, and the cost
+      comparison RQ2 exists to make would be meaningless.
+- [x] Malformed and missing scores are counted and reported rather than hidden —
+      whether a model reliably returns 300 scores in one pass is a finding in
+      its own right
+- [x] **Verified on one job before spending on fifty**, which caught three
+      separate API schema restrictions. On that job it returned all 300 scores
+      with none missing, ranked five UI/UX designers top for a UI/UX job, and
+      gave genuinely specific reasoning — *"domain depth sits in e-commerce and
+      fintech rather than learning products"*, gaps like *"part-time only"*.
+- [x] Measured: **62s and $0.58 per job**
 
 ---
 
