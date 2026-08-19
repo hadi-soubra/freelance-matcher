@@ -51,12 +51,18 @@ CSS = """
     border-left: 2px solid rgba(128,128,128,.35);
   }
 
-  .fm-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .1rem; }
+  .fm-chips {
+    display: flex; flex-wrap: wrap; gap: .35rem; margin: .2rem 0 .1rem;
+    max-width: 100%;
+  }
   .fm-chip {
-    display: inline-flex; align-items: center; gap: .3rem;
-    padding: .2rem .6rem; border-radius: 999px; font-size: .78rem;
+    display: inline-flex; align-items: baseline; gap: .3rem;
+    padding: .18rem .55rem; border-radius: .5rem; font-size: .74rem;
+    line-height: 1.45;
     background: rgba(128,128,128,.14); border: 1px solid rgba(128,128,128,.22);
-    white-space: nowrap;
+    /* Wrap inside the card. nowrap made long gap phrases overflow the column
+       and run across neighbouring results. */
+    white-space: normal; overflow-wrap: anywhere; max-width: 100%;
   }
   .fm-chip b { font-weight: 620; }
   .fm-chip.req  { background: rgba(217,119,6,.16);  border-color: rgba(217,119,6,.45); }
@@ -92,6 +98,41 @@ CSS = """
 
   div[data-testid="stMetricValue"] { font-size: 1.5rem; }
   hr { margin: 1.1rem 0; opacity: .18; }
+
+  /* ---- results ---- */
+  .fm-tier {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: .5rem; padding-bottom: .4rem; margin-bottom: .6rem;
+    border-bottom: 2px solid rgba(128,128,128,.28);
+  }
+  .fm-tier h4 { margin: 0; font-size: 1.05rem; font-weight: 680; letter-spacing: -.01em; }
+  .fm-tier .cost { font-size: .74rem; opacity: .6; font-family: ui-monospace, monospace; }
+
+  .fm-cand { display: flex; align-items: baseline; gap: .5rem; }
+  .fm-rank {
+    flex: 0 0 auto; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .72rem; font-weight: 700;
+    background: rgba(128,128,128,.18); opacity: .8;
+  }
+  .fm-cand-role {
+    font-weight: 640; font-size: .96rem; line-height: 1.3; flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+  .fm-score { font-size: .78rem; font-family: ui-monospace, monospace; opacity: .55; }
+
+  /* Scores are not comparable across methods (BM25 is unbounded, cosine is
+     0-1, the LLM uses 0-100), so the bar shows strength *within* a column
+     rather than inviting a cross-column read of the raw number. */
+  .fm-bar { height: 3px; border-radius: 2px; background: rgba(128,128,128,.18); margin: .3rem 0 .45rem; }
+  .fm-bar > div { height: 100%; border-radius: 2px; background: rgba(22,163,74,.65); }
+
+  .fm-agree {
+    font-size: .68rem; padding: .05rem .4rem; border-radius: .4rem;
+    background: rgba(22,163,74,.18); border: 1px solid rgba(22,163,74,.4);
+    white-space: nowrap;
+  }
+  .fm-why { font-size: .84rem; line-height: 1.6; margin: .1rem 0 .45rem; opacity: .9; }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -445,7 +486,7 @@ def page_post_job() -> None:
             "$0.09 per job. Repeat runs of the same job are free (cached)."
         )
 
-    k = st.slider("Shortlist size", 3, 20, 10)
+    k = st.slider("Shortlist size", 3, 20, 5)
 
     if not st.button("Find freelancers", type="primary", disabled=not (text and tiers)):
         return
@@ -464,48 +505,76 @@ def page_post_job() -> None:
 
     retrievers = get_retrievers(paid)
     profiles = load_profiles()
-    cols = st.columns(len(tiers))
 
-    for col, name in zip(cols, tiers):
+    # Run every method first, so the shared-pick markers can be worked out
+    # before anything is drawn.
+    results: dict[str, dict] = {}
+    progress = st.progress(0.0, "starting…")
+    for i, name in enumerate(tiers, 1):
         r = retrievers.get(name)
+        progress.progress((i - 1) / len(tiers), f"running {name}…")
+        if r is None:
+            results[name] = {"error": "not available"}
+            continue
+        start = time.perf_counter()
+        if hasattr(r, "ranked"):
+            rows = [(rc.profile_id, rc.composite_score, rc.rerank_score)
+                    for rc in r.ranked(job, k)]
+        else:
+            rows = [(s.profile_id, s.retrieval_score, None) for s in r.search(job, k)]
+        results[name] = {
+            "rows": rows,
+            "elapsed": time.perf_counter() - start,
+            "diag": getattr(r, "diagnostics", {}).get(job.job_id, {}),
+        }
+    progress.empty()
+
+    # How many methods put each profile in their shortlist. Agreement across
+    # very different techniques is the most interesting thing on the screen.
+    votes: dict[str, int] = {}
+    for res in results.values():
+        for pid, _, _ in res.get("rows", []):
+            votes[pid] = votes.get(pid, 0) + 1
+    n_methods = sum(1 for r in results.values() if r.get("rows"))
+
+    st.divider()
+    for col, name in zip(st.columns(len(tiers)), tiers):
+        res = results[name]
         with col:
-            st.markdown(f"#### {name}")
-            if r is None:
-                st.error("not available")
+            if res.get("error"):
+                st.error(res["error"])
                 continue
 
-            start = time.perf_counter()
-            with st.spinner(f"running {name}…"):
-                if hasattr(r, "ranked"):
-                    ranked = r.ranked(job, k)
-                    rows = [(rc.profile_id, rc.composite_score, rc.rerank_score)
-                            for rc in ranked]
-                else:
-                    rows = [(s.profile_id, s.retrieval_score, None) for s in r.search(job, k)]
-            elapsed = time.perf_counter() - start
-
-            diag = getattr(r, "diagnostics", {}).get(job.job_id, {})
-            usage = diag.get("usage")
-            bits = [f"{elapsed:.1f}s"]
-            if usage:
-                bits.append(f"${usage.cost_usd:.3f}")
+            diag, usage = res["diag"], res["diag"].get("usage")
+            cost = f" · ${usage.cost_usd:.3f}" if usage else " · free"
+            st.markdown(
+                f'<div class="fm-tier"><h4>{html.escape(name)}</h4>'
+                f'<span class="cost">{res["elapsed"]:.1f}s{cost}</span></div>',
+                unsafe_allow_html=True,
+            )
             if diag.get("missing"):
-                bits.append(f"{diag['missing']} unscored")
-            st.caption(" · ".join(bits))
+                st.caption(f"⚠ {diag['missing']} of {diag['expected']} unscored")
 
+            rows = res["rows"]
             if not rows:
                 st.warning("Nothing survived the hard filters.")
                 continue
 
+            top_score = max((s for _, s, _ in rows), default=1.0) or 1.0
             for rank, (pid, score, detail) in enumerate(rows, 1):
                 p = profiles.get(pid)
                 if not p:
                     continue
+                agree = votes.get(pid, 0)
+                badge = (f'<span class="fm-agree">all {n_methods}</span>'
+                         if agree == n_methods and n_methods > 1 else "")
                 with st.container(border=True):
                     st.markdown(
-                        f'<div style="display:flex;justify-content:space-between;'
-                        f'align-items:baseline"><b>{rank}. {html.escape(p["role"])}</b>'
-                        f'<span class="fm-pid">{score:.1f}</span></div>'
+                        f'<div class="fm-cand">'
+                        f'<span class="fm-rank">{rank}</span>'
+                        f'<span class="fm-cand-role">{html.escape(p["role"])}</span>'
+                        f'{badge}<span class="fm-score">{score:.1f}</span></div>'
+                        f'<div class="fm-bar"><div style="width:{max(4, 100*score/top_score):.0f}%"></div></div>'
                         f'<div class="fm-meta">{html.escape(p["name"])} · '
                         f'{p["seniority"]} {p["years_exp"]:.1f}y · {p["rate_band"]} · '
                         f'{p["delivery_mode"]}</div>',
@@ -513,12 +582,12 @@ def page_post_job() -> None:
                     )
                     if detail is not None and detail.rationale:
                         st.markdown(
-                            f'<div class="fm-summary">{html.escape(detail.rationale)}</div>',
+                            f'<div class="fm-why">{html.escape(detail.rationale)}</div>',
                             unsafe_allow_html=True,
                         )
                         if detail.gaps:
                             st.markdown(
-                                chips([chip("gap ", g, "req") for g in detail.gaps]),
+                                chips([chip("", g, "req") for g in detail.gaps]),
                                 unsafe_allow_html=True,
                             )
                     with st.expander("profile"):
