@@ -202,7 +202,14 @@ def build_chroma(cards: list[dict]) -> None:
             client.delete_collection(name)
         except Exception:
             pass  # first run
-        col = client.create_collection(name, metadata={"hnsw:space": "cosine"})
+        # embedding_function=None is deliberate. Chroma otherwise attaches its
+        # default (all-MiniLM-L6-v2), and any later query passing `query_texts`
+        # would be embedded by MiniLM while the stored vectors are e5 -- two
+        # incompatible spaces, returning meaningless rankings with no error
+        # raised. With no function attached, such a call fails loudly instead.
+        col = client.create_collection(
+            name, metadata={"hnsw:space": "cosine"}, embedding_function=None
+        )
         texts = [c[field] for c in cards]
         print(f"  embedding {len(texts)} {field} texts -> {name}")
         vectors = encode_passages(texts)
