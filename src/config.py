@@ -99,6 +99,23 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-base"
 EMBEDDING_MAX_TOKENS = 512  # asserted against, never silently truncated
 
 # ---------------------------------------------------------------- evaluation
+# Relevance is graded 0-10 rather than 0-2. With ~14 near-identical profiles
+# per role, a 3-point scale put 8-21 candidates at "relevant" for every job,
+# so P@5 saturated and the two agentic methods tied at the ceiling -- the exact
+# comparison RQ2 exists to make. A fine scale lets NDCG reward ranking the best
+# candidates first, not merely returning capable ones.
+MAX_RELEVANCE = 10
+
+# Cutoff for the binary metrics (P@k, MRR, recall). NDCG uses the full scale.
+# Kept in config so sensitivity at 6 and 8 can be reported without relabelling.
+RELEVANCE_THRESHOLD = 7
+
+# Linear gain, not the usual 2^rel - 1. On a 0-10 scale the exponential form
+# gives the top item a gain of 1023 against 127 for a 7, so DCG becomes almost
+# entirely "was the single best one first" and the rest of the ranking stops
+# mattering.
+NDCG_GAIN = "linear"
+
 NDCG_K = 10
 PRECISION_K = 5
 BOOTSTRAP_ITERATIONS = 1000

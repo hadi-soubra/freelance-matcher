@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sqlalchemy import create_engine  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
-from config import DB_PATH  # noqa: E402
+from config import DB_PATH, RELEVANCE_THRESHOLD  # noqa: E402
 from eval.pool import POOL_PATH  # noqa: E402
 from ingest.index import GroundTruth, Job, Profile  # noqa: E402
 
@@ -86,8 +86,19 @@ CSS = """
 
   .fm-meta { font-size: .82rem; opacity: .62; }
 
-  /* Action buttons: colour carries the meaning, so the grade is readable at a
-     glance during a long labelling session. */
+  /* Eleven grade buttons in one row, wide enough to hit quickly across a long
+     session. Colour runs red through amber to green so the scale is readable
+     without reading the numbers. */
+  .st-key-fm_actions [data-testid="stSegmentedControl"] { width: 100%; }
+  .st-key-fm_actions [data-testid="stSegmentedControl"] > div { width: 100%; display: flex; }
+  .st-key-fm_actions [data-testid="stSegmentedControl"] label {
+    flex: 1 1 0; justify-content: center; height: 2.9rem;
+    font-weight: 660; font-size: 1rem;
+  }
+  .st-key-fm_actions label:nth-of-type(-n+4)  { background: rgba(220,38,38,.10); }
+  .st-key-fm_actions label:nth-of-type(n+5):nth-of-type(-n+7) { background: rgba(217,119,6,.12); }
+  .st-key-fm_actions label:nth-of-type(n+8)   { background: rgba(22,163,74,.14); }
+
   .st-key-fm_actions div[data-testid="column"] .stButton button {
     height: 3.1rem; font-weight: 620; font-size: .95rem; border-radius: .55rem;
     border-width: 1.5px;
@@ -524,17 +535,22 @@ def page_label() -> None:
         key=f"notes_{chosen}_{pid}", placeholder="e.g. right skills, too junior for the stakes",
     )
 
+    # 0-10 rather than 0/1/2. With ~14 near-identical profiles per role, a
+    # three-point scale marked 8-21 candidates relevant for every job, so P@5
+    # sat at the ceiling and the two agentic methods scored identically.
+    st.markdown(
+        f'<div class="fm-eyebrow" style="margin-top:.2rem">How good a match, 0-10 '
+        f'&nbsp;·&nbsp; {RELEVANCE_THRESHOLD}+ counts as "would send to the client"</div>',
+        unsafe_allow_html=True,
+    )
     with st.container(key="fm_actions"):
-        cols = st.columns(3)
-        if cols[0].button("2 · Strong — would shortlist", use_container_width=True):
-            save_label(chosen, pid, 2, notes)
-            st.rerun()
-        if cols[1].button("1 · Partial — real gap", use_container_width=True):
-            save_label(chosen, pid, 1, notes)
-            st.rerun()
-        if cols[2].button("0 · No match", use_container_width=True):
-            save_label(chosen, pid, 0, notes)
-            st.rerun()
+        grade = st.segmented_control(
+            "grade", options=list(range(11)), key=f"grade_{chosen}_{pid}",
+            label_visibility="collapsed", format_func=str,
+        )
+    if grade is not None:
+        save_label(chosen, pid, int(grade), notes)
+        st.rerun()
 
     prev_labelled = [p for p in pool[chosen] if (chosen, p) in labels]
     if prev_labelled:
@@ -542,7 +558,7 @@ def page_label() -> None:
             for p in prev_labelled[-12:]:
                 grade, note = labels[(chosen, p)]
                 row = st.columns([1, 3, 5, 2])
-                row[0].markdown(f"**{grade}**")
+                row[0].markdown(f"**{grade}**/10")
                 row[1].markdown(f'<span class="fm-pid">{p}</span>', unsafe_allow_html=True)
                 row[2].caption(f"{profiles[p]['role']} — {note or ''}")
                 if row[3].button("re-judge", key=f"undo_{chosen}_{p}", use_container_width=True):
@@ -785,9 +801,12 @@ def main() -> None:
     choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
     st.sidebar.divider()
     st.sidebar.caption(
-        "**2** — you would send this person to the client\n\n"
-        "**1** — right area, but a real gap\n\n"
-        "**0** — wrong fit\n\n"
+        f"**9-10** — among the very best available for this job\n\n"
+        f"**{RELEVANCE_THRESHOLD}-8** — you would send them to the client\n\n"
+        "**4-6** — right kind of person, real gap (wrong level, wrong industry, "
+        "missing something the post asked for)\n\n"
+        "**1-3** — adjacent but not really it\n\n"
+        "**0** — wrong fit entirely\n\n"
         "Keep the rule fixed; drifting mid-way is the main threat to label quality."
     )
     st.sidebar.caption("Evaluation appears once ground-truth labels exist.")

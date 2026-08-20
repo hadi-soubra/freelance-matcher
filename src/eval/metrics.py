@@ -1,8 +1,11 @@
 """Ranking metrics over graded relevance labels.
 
-Labels are graded: 2 = strong match, 1 = partial, 0 = none. Precision and MRR
-treat anything >= 1 as relevant; NDCG uses the grades directly, which is why
-labelling on a 3-point scale was worth the extra effort.
+Labels are graded 0-10. Precision, recall and MRR treat anything at or above
+RELEVANCE_THRESHOLD as relevant; NDCG uses the full scale, so a method that
+ranks the 9s above the 7s scores better than one that merely returns relevant
+people. That distinction is the point of the fine scale: with roughly 14
+near-identical profiles per role, a coarse scale made 8-21 candidates relevant
+per job and P@5 saturated at the ceiling for every method.
 
 Every function takes a ranked list of profile_ids and a {profile_id: grade}
 mapping. Anything absent from the mapping counts as 0 -- under pooled
@@ -20,9 +23,28 @@ from __future__ import annotations
 import math
 import random
 
+from config import NDCG_GAIN, RELEVANCE_THRESHOLD
+
+
+def _is_relevant(grade: int) -> bool:
+    return grade >= RELEVANCE_THRESHOLD
+
+
+def _gain(grade: int) -> float:
+    """Relevance gain for DCG.
+
+    Linear by default. The textbook 2^grade - 1 was written for 0-4 scales; on
+    0-10 it hands the top item a gain of 1023 against 127 for a 7, which makes
+    DCG almost entirely a question of whether the single best candidate came
+    first and drowns out the rest of the ranking.
+    """
+    if grade <= 0:
+        return 0.0
+    return float(grade) if NDCG_GAIN == "linear" else float(2**grade - 1)
+
 
 def precision_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
-    """Fraction of the top k that are relevant (grade >= 1).
+    """Fraction of the top k that are relevant (at or above the threshold).
 
     The primary metric: a client sees a shortlist, so what lands in the top
     few is what actually matters. Divided by k rather than by len(ranked) --
@@ -32,7 +54,7 @@ def precision_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
     if k <= 0:
         raise ValueError("k must be positive")
     top = ranked[:k]
-    return sum(1 for pid in top if labels.get(pid, 0) >= 1) / k
+    return sum(1 for pid in top if _is_relevant(labels.get(pid, 0))) / k
 
 
 def recall_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
@@ -41,10 +63,10 @@ def recall_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
     Reported alongside precision because they trade off: a tier can win on
     precision purely by being conservative.
     """
-    total_relevant = sum(1 for g in labels.values() if g >= 1)
+    total_relevant = sum(1 for g in labels.values() if _is_relevant(g))
     if total_relevant == 0:
         return 0.0
-    return sum(1 for pid in ranked[:k] if labels.get(pid, 0) >= 1) / total_relevant
+    return sum(1 for pid in ranked[:k] if _is_relevant(labels.get(pid, 0))) / total_relevant
 
 
 def reciprocal_rank(ranked: list[str], labels: dict[str, int]) -> float:
@@ -54,7 +76,7 @@ def reciprocal_rank(ranked: list[str], labels: dict[str, int]) -> float:
     worth contacting".
     """
     for i, pid in enumerate(ranked, start=1):
-        if labels.get(pid, 0) >= 1:
+        if _is_relevant(labels.get(pid, 0)):
             return 1.0 / i
     return 0.0
 
@@ -62,16 +84,13 @@ def reciprocal_rank(ranked: list[str], labels: dict[str, int]) -> float:
 def dcg_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
     """Discounted cumulative gain, exponential gain formulation.
 
-    gain = (2^grade - 1), discount = log2(rank + 1). The exponential form is
-    the standard choice with graded labels because it makes a "strong" match
-    worth meaningfully more than a "partial" one (3 vs 1), rather than merely
-    twice as much -- which is the whole reason for grading labels at all.
+    Discounted by log2(rank + 1); see _gain for the gain function.
     """
     total = 0.0
     for i, pid in enumerate(ranked[:k], start=1):
         grade = labels.get(pid, 0)
-        if grade:
-            total += (2**grade - 1) / math.log2(i + 1)
+        if grade > 0:
+            total += _gain(grade) / math.log2(i + 1)
     return total
 
 
@@ -83,7 +102,7 @@ def ndcg_at_k(ranked: list[str], labels: dict[str, int], k: int) -> float:
     nobody could score on says nothing about the retriever.
     """
     ideal_grades = sorted((g for g in labels.values() if g > 0), reverse=True)[:k]
-    idcg = sum((2**g - 1) / math.log2(i + 1) for i, g in enumerate(ideal_grades, start=1))
+    idcg = sum(_gain(g) / math.log2(i + 1) for i, g in enumerate(ideal_grades, start=1))
     if idcg == 0:
         return 0.0
     return dcg_at_k(ranked, labels, k) / idcg
@@ -96,7 +115,7 @@ def has_relevant(labels: dict[str, int]) -> bool:
     dropped from evaluation. Silently averaging them in as zeros would drag
     every tier down equally and hide real differences.
     """
-    return any(g >= 1 for g in labels.values())
+    return any(_is_relevant(g) for g in labels.values())
 
 
 def bootstrap_ci(
