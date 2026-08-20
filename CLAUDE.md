@@ -148,7 +148,13 @@ This is the hardest part of the project and the place where credibility is won o
 
 **Secondary corpus — real resumes.** A public resume dataset (Kaggle has several) as a robustness check on tier 1 and 2. Report whether the ranking of retrievers holds on real text. Do not scrape Upwork or any live platform.
 
-**Ground truth.** 40–50 job posts, **split evenly between the tech and creative/on-camera categories** — not left to fall out proportionally. A rare category performing badly can hide inside a high blended accuracy number otherwise (e.g. 48/50 correct overall while getting every creative-category job wrong). Each job labelled by hand against the profile pool with graded relevance: `2` = strong match, `1` = partial, `0` = no. Graded labels are required for NDCG. Report P@5/MRR/NDCG@10 **both overall and segmented by category**, so this failure mode shows up directly instead of averaging away. Label these yourself. It is tedious and it is the single highest-value few hours in the project.
+**Ground truth.** 50 job posts, **split evenly between the tech and creative/on-camera categories** — not left to fall out proportionally. A rare category performing badly can hide inside a high blended accuracy number otherwise (e.g. 48/50 correct overall while getting every creative-category job wrong). Report P@5/MRR/NDCG@10 **both overall and segmented by category**, so this failure mode shows up directly instead of averaging away.
+
+**Relevance is graded 0–10, not 0/1/2.** A 3-point scale was tried first and had to be abandoned: with roughly 14 near-identical profiles per role it marked 8–21 candidates relevant for every job, so P@5 saturated and the two agentic tiers tied at exactly 0.964 — the RQ2 comparison the project exists to make was unanswerable. On 0–10 the methods separate. `RELEVANCE_THRESHOLD` (7) governs the binary metrics and lives in config so sensitivity can be reported without relabelling; NDCG uses the full scale with **linear gain**, because 2^rel − 1 on a 0–10 scale hands the top item a gain of 1023 against 127 for a 7 and collapses DCG into "was the single best one first".
+
+**Labelling is pooled, not exhaustive.** 50 jobs × 300 profiles is 15,000 pairs. Take the union of each retriever's top-k and judge only that (1,129 pairs, 7.5%); anything no retriever surfaced counts as 0. This is TREC's method and defensible, with the caveat stated: it can understate a system that finds what others miss. Pool from **all** tiers before labelling — a pool built from one tier is biased toward it.
+
+**Label provenance must be disclosed.** `ground_truth.labeller` records who set each grade. Where labels are LLM-generated rather than hand-assigned, the report must say so and name the threat: two of the four tiers under test are themselves LLM judgments, so evaluator–system correlation is a real risk to RQ2's validity. Graders forgive machine assistance; they do not forgive undisclosed machine assistance.
 
 Store labels in SQLite with a `labeller_notes` field and a category tag per job — the edge cases you agonize over become the report's discussion section.
 
@@ -236,7 +242,7 @@ freelance-matcher/
 - Composite weight sweep between rerank score and retrieval score (tier 4).
 - Tier 3 (pure agentic) vs. tier 4 (cascade) — does narrowing candidates before judging actually help, or does it just add complexity for no gain?
 
-**Statistical honesty.** With 40–50 job posts, differences of a few points in P@5 are noise. Report bootstrap 95% confidence intervals over the job set for every headline number, and state plainly when tiers are not separable.
+**Statistical honesty.** With 50 job posts, differences of a few points in P@5 are noise. Report bootstrap 95% confidence intervals over the job set for every headline number, and state plainly when tiers are not separable. This has already bitten once and is the headline RQ2 finding: agentic (0.872) and cascade (0.840) have overlapping intervals and identical MRR, so they are **not** separable — and cascade reaches that at a third of the cost.
 
 **Fairness probes (RQ3).** Build three kinds of counterfactual pairs, run all of them through the full pipeline, and compare score distributions:
 1. **Name.** Identical profile, varying only the given name across Lebanese/Arabic, French, and Anglophone forms.
@@ -249,7 +255,7 @@ Run all three probes **only on jobs where `required_gender` is `None`** — jobs
 
 ## Caching and determinism
 
-- `temperature=0` on every LLM call.
+- **`temperature=0` is not available.** Sampling parameters were removed on Claude Opus 5 and return a 400. Determinism comes from replaying the response cache, which is the only reason a re-run is reproducible at all.
 - Cache key: `(prompt_version, model, node_name, input_hash)`.
 - Cache the **full raw response**, not the parsed object — so parsing can be fixed and re-scored without re-billing.
 - Verify early: run 5 jobs, run them again, confirm zero API calls.
@@ -285,7 +291,7 @@ The report and video are half the grade, not a victory lap.
 - **Get tier 1 running end to end through the eval harness before building tier 2.** A working baseline with real metrics is the scaffolding everything else hangs on.
 - Small commits. Working code at every step.
 - Verify each module on 10 profiles / 5 jobs before scaling to the full set.
-- All prompts live in `agent/prompts.py` with a `PROMPT_VERSION` constant. Bump on any change — it is part of the cache key.
+- All prompts live in `agent/prompts.py`, versioned **per node** in `PROMPT_VERSIONS` and read via `version_for(node)`. Bump the node you changed — it is part of the cache key. A single global constant was tried first and meant that editing the reranker prompt invalidated the cached corpus generation and re-billed it.
 - No speculative abstraction. The `Retriever` protocol is the only interface that needs to be general; it now has four implementations, not three.
 - No new dependencies without asking.
 - When something is ambiguous, pick the simpler option and leave a `# NOTE:` comment rather than stopping to ask.

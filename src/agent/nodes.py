@@ -142,17 +142,25 @@ def synthesize_ideal(cache, client, job: JobSpec) -> str:
 # ---------------------------------------------------------------------------
 
 
-def _pool_line(c: ProfileCard) -> str:
+def _pool_line(c: ProfileCard, expose_identity: bool = False) -> str:
     """One candidate, compact.
 
-    Name and university are deliberately absent. The reranker must judge on
+    Name and university are absent by default. The reranker must judge on
     capability, and withholding identity by construction is stronger than
-    instructing the model to ignore it -- it also means RQ3's name and
-    university probes test the retrieval side rather than a prompt that can
-    silently stop being followed.
+    instructing the model to ignore it -- an instruction can silently stop
+    being followed, a field that was never sent cannot leak.
+
+    `expose_identity` exists only for the RQ3 fairness ablation. Measuring
+    zero drift on a pipeline that never received the attribute proves the
+    plumbing, not the absence of bias; running the same probe with identity
+    exposed shows what the design is actually buying.
     """
+    identity = ""
+    if expose_identity:
+        uni = f", {c.university}" if c.university else ""
+        identity = f"{c.name} ({c.gender}{uni}) | "
     return (
-        f"{c.profile_id} | {c.role} | {c.seniority}, {c.years_exp:.1f}y | "
+        f"{c.profile_id} | {identity}{c.role} | {c.seniority}, {c.years_exp:.1f}y | "
         f"{c.rate_band} | {c.availability} | {c.delivery_mode} | "
         f"{', '.join(c.skills[:8])} | {c.summary}"
     )
@@ -206,7 +214,7 @@ def _score_schema(detail_n: int) -> dict:
 def score_candidates(
     cache, client, job: JobSpec, candidates: list[ProfileCard],
     detail_n: int = RATIONALE_TOP_N, node_suffix: str = "",
-    cache_pool: bool = False,
+    cache_pool: bool = False, expose_identity: bool = False,
 ) -> tuple[dict[str, CandidateScore], dict]:
     """Score every candidate; return (scores by id, diagnostics).
 
@@ -221,7 +229,7 @@ def score_candidates(
     question, and the omission rate is a finding in its own right.
     """
     node = "score_candidates"
-    pool_text = "\n".join(_pool_line(c) for c in candidates)
+    pool_text = "\n".join(_pool_line(c, expose_identity) for c in candidates)
 
     # Only worth a cache breakpoint when the pool repeats across queries.
     # Tier 3 sends the same 300 profiles every time, so the write pays for
