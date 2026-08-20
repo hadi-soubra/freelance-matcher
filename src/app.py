@@ -591,9 +591,23 @@ def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
     a missing one.
     """
     truth = load_truth()
+
+    head = st.columns([2, 1])
+    head[0].markdown(
+        f'<div class="fm-eyebrow">Sweep — {len(candidates)} still unjudged in {job_id}</div>',
+        unsafe_allow_html=True,
+    )
+    choice = head[1].selectbox(
+        "per batch", ["12", "25", f"all ({len(candidates)})"], index=0,
+        label_visibility="collapsed", key=f"sweepn_{job_id}",
+    )
+    per_page = len(candidates) if choice.startswith("all") else int(choice)
+
     batch = candidates[:per_page]
-    st.caption(f"{len(candidates)} unjudged in {job_id} — showing {len(batch)}. "
-               f"Leave a row blank to skip it.")
+    st.caption(
+        f"Showing {len(batch)} of {len(candidates)}. Saving reveals the next batch. "
+        f"Leave a row blank to skip it — blanks stay unlabelled, they do not become 0."
+    )
 
     with st.form(f"sweep_form_{job_id}", border=False):
         grades: dict[str, str] = {}
