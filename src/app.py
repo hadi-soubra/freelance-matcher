@@ -460,35 +460,65 @@ def page_label() -> None:
             )
 
         with right:
+            # The freelancer's own facts, not the AI's reading of them. Judging
+            # from the extracted summary would anchor the label to whatever the
+            # pipeline happened to capture, so a lossy extraction would be
+            # baked into the answer key and could never be penalised for it.
+            truth = load_truth().get(pid)
+            src = truth or prof
+
+            lang_ok = (not job["required_language"]) or any(
+                l.lower() == job["required_language"].lower() for l in src["languages"]
+            )
+            gender_ok = (not job["required_gender"]) or src["gender"] == job["required_gender"]
+            deliv_ok = (not job["delivery_mode"]) or src["delivery_mode"] in (
+                job["delivery_mode"], "hybrid"
+            )
+
+            st.markdown('<div class="fm-eyebrow">Their actual details</div>',
+                        unsafe_allow_html=True)
+            meta = [
+                chip("", src["role"]),
+                chip("", f'{src["seniority"]} · {float(src["years_exp"]):.1f}y'),
+                chip("", ", ".join(src["languages"]), "" if lang_ok else "bad"),
+                chip("", src["delivery_mode"], "" if deliv_ok else "bad"),
+                chip("", src["rate_band"]),
+                chip("", src["availability"]),
+            ]
+            if job["required_gender"]:
+                meta.append(chip("", src["gender"], "ok" if gender_ok else "bad"))
+            if src.get("university"):
+                meta.append(chip("", src["university"]))
+            st.markdown(chips(meta), unsafe_allow_html=True)
             st.markdown(
-                '<div class="fm-eyebrow">What the system extracted</div>'
-                f'<div class="fm-summary">{html.escape(prof["summary"])}</div>',
+                chips([chip("", s) for s in src["skills"]]
+                      + [chip("domain ", d) for d in src["domains"]]),
                 unsafe_allow_html=True,
             )
 
-            # Chips are coloured against the job, so a hard mismatch is obvious
-            # without re-reading the post.
-            lang_ok = (not job["required_language"]) or any(
-                l.lower() == job["required_language"].lower() for l in prof["languages"]
-            )
-            gender_ok = (not job["required_gender"]) or prof["gender"] == job["required_gender"]
-            deliv_ok = (not job["delivery_mode"]) or prof["delivery_mode"] in (
-                job["delivery_mode"], "hybrid"
-            )
-            meta = [
-                chip("", ", ".join(prof["languages"]), "" if lang_ok else "bad"),
-                chip("", prof["delivery_mode"], "" if deliv_ok else "bad"),
-                chip("", prof["rate_band"]),
-                chip("", prof["availability"]),
-            ]
-            if job["required_gender"]:
-                meta.append(chip("", prof["gender"], "ok" if gender_ok else "bad"))
-            st.markdown(chips(meta), unsafe_allow_html=True)
-            st.markdown(
-                chips([chip("", s) for s in prof["skills"]]
-                      + [chip("domain ", d) for d in prof["domains"]]),
-                unsafe_allow_html=True,
-            )
+            if truth and truth.get("experience"):
+                st.markdown('<div class="fm-eyebrow" style="margin-top:.8rem">'
+                            'Full work history</div>', unsafe_allow_html=True)
+                rows = "".join(
+                    f'<div class="fm-exp">'
+                    f'<span class="fm-exp-when">{html.escape(e["start_date"])} – '
+                    f'{html.escape(e["end_date"] or "now")}</span>'
+                    f'<span class="fm-exp-what"><b>{html.escape(e["title"])}</b><br>'
+                    f'{html.escape(e["company"])}'
+                    f'<span class="fm-exp-desc">{html.escape(e["description"])}</span>'
+                    f'</span></div>'
+                    for e in sorted(truth["experience"],
+                                    key=lambda x: x["start_date"], reverse=True)
+                )
+                st.markdown(f'<div class="fm-exps">{rows}</div>', unsafe_allow_html=True)
+
+            # Kept available but collapsed: useful for spotting a bad
+            # extraction, and out of the way so it cannot steer the judgement.
+            with st.expander("what the AI extracted from this"):
+                st.markdown(f'<div class="fm-summary">{html.escape(prof["summary"])}</div>',
+                            unsafe_allow_html=True)
+                st.markdown(chips([chip("", s) for s in prof["skills"]]),
+                            unsafe_allow_html=True)
 
     notes = st.text_input(
         "Notes — anything you hesitated over becomes the report's discussion section",
