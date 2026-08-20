@@ -399,6 +399,11 @@ def page_label() -> None:
     job = jobs[chosen]
     candidates = [p for p in pool[chosen] if (chosen, p) not in labels]
 
+    mode = st.radio(
+        "mode", ["Focus — one at a time", "Sweep — batch the obvious ones"],
+        horizontal=True, label_visibility="collapsed", key=f"mode_{chosen}",
+    )
+
     with st.container(border=True):
         st.markdown(
             f'<div class="fm-eyebrow">The job</div>'
@@ -417,6 +422,10 @@ def page_label() -> None:
 
     if not candidates:
         st.success(f"**{chosen}** fully labelled — pick another job above.")
+        return
+
+    if mode.startswith("Sweep"):
+        _sweep(chosen, job, candidates, profiles, notes_key=f"sweep_{chosen}")
         return
 
     pid = candidates[0]
@@ -566,6 +575,65 @@ def page_label() -> None:
                         s.query(GroundTruth).filter_by(job_id=chosen, profile_id=p).delete()
                         s.commit()
                     st.rerun()
+
+
+def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
+           notes_key: str, per_page: int = 12) -> None:
+    """Batch view for the tail of a job's pool.
+
+    Most of the labelling effort goes on candidates that are obviously wrong --
+    77% of the pool past position 10 is a different profession entirely. Reading
+    a full bio to rule those out is wasted time, so this shows the essentials
+    for a dozen at once and submits them in one go.
+
+    Nothing is graded by default. An unset row stays unlabelled rather than
+    silently becoming a 0, because a label nobody actually made is worse than
+    a missing one.
+    """
+    truth = load_truth()
+    batch = candidates[:per_page]
+    st.caption(f"{len(candidates)} unjudged in {job_id} — showing {len(batch)}. "
+               f"Leave a row blank to skip it.")
+
+    with st.form(f"sweep_form_{job_id}", border=False):
+        grades: dict[str, str] = {}
+        for pid in batch:
+            p = profiles.get(pid)
+            if not p:
+                continue
+            src = truth.get(pid, p)
+            c1, c2 = st.columns([2, 3])
+            with c1:
+                st.markdown(
+                    f'<b>{html.escape(src["role"])}</b>'
+                    f'<div class="fm-meta">{src["seniority"]} · '
+                    f'{float(src["years_exp"]):.1f}y · {src["rate_band"]} · '
+                    f'{src["delivery_mode"]}</div>'
+                    f'<div class="fm-meta">{html.escape(", ".join(src["skills"][:6]))}</div>',
+                    unsafe_allow_html=True,
+                )
+            with c2:
+                grades[pid] = st.select_slider(
+                    pid, options=["—"] + [str(i) for i in range(11)],
+                    value="—", key=f"sw_{job_id}_{pid}", label_visibility="collapsed",
+                )
+            st.markdown("<hr style='margin:.4rem 0'>", unsafe_allow_html=True)
+
+        left, right = st.columns([1, 1])
+        submitted = left.form_submit_button("Save these grades", type="primary",
+                                            use_container_width=True)
+        zero_all = right.form_submit_button("All shown are 0 — none of them fit",
+                                            use_container_width=True)
+
+    if submitted or zero_all:
+        n = 0
+        for pid, g in grades.items():
+            if zero_all:
+                save_label(job_id, pid, 0, None); n += 1
+            elif g != "—":
+                save_label(job_id, pid, int(g), None); n += 1
+        st.toast(f"saved {n} grades")
+        st.rerun()
 
 
 # ---------------------------------------------------------------------------
