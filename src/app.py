@@ -35,12 +35,19 @@ st.set_page_config(
 # correctly on both Streamlit themes, rather than fixed light-mode values.
 CSS = """
 <style>
-  /* The toolbar goes everywhere -- it is noise in a recording and offers
-     nothing the app needs. */
-  header[data-testid="stHeader"],
+  /* Strip the header's contents but keep the header itself: the control that
+     reopens a collapsed sidebar lives inside it, so display:none on the header
+     removed the only way back once you closed the sidebar. */
   div[data-testid="stToolbar"],
   div[data-testid="stDecoration"],
   div[data-testid="stStatusWidget"] { display: none !important; }
+
+  header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.5rem !important;
+    pointer-events: none;               /* let clicks through to the page */
+  }
+  header[data-testid="stHeader"] * { pointer-events: auto; }  /* except its own controls */
 
   /* The sidebar collapses and reopens at every width. Locking it open bought
      a tidier recording but cost the extra horizontal room that four
@@ -58,7 +65,7 @@ CSS = """
     }
   }
 
-  .block-container { padding-top: 1.6rem; max-width: 1250px; }
+  .block-container { padding-top: 1.1rem; max-width: 1250px; }
 
   .fm-eyebrow {
     font-size: .72rem; font-weight: 700; letter-spacing: .09em;
