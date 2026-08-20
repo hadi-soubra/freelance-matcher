@@ -3,12 +3,12 @@
 What each piece does, in plain English, and what's actually finished. Later
 steps depend on earlier ones working, so we don't skip ahead.
 
-**Status:** everything is built and working except the hand-labelling. Four
-matching methods run end to end; none of them has a *measured* score yet,
-because the answer key does not exist.
+**Status:** all four methods have now run across all 50 jobs and 300
+freelancers. Nothing has a *measured* score yet, because the answer key does
+not exist.
 
-**The one thing blocking real results:** labelling 851 job–freelancer pairs
-(~2 hours) in the web app.
+**The one thing blocking real results:** labelling 1,129 job–freelancer pairs
+in the web app. Everything downstream is built and waiting.
 
 ---
 
@@ -170,9 +170,10 @@ with a real gap, `0` = wrong. This is the answer key every result is measured
 against, and it is the one part that cannot be automated — an answer key written
 by a computer would only be checking whether the computer agrees with itself.
 
-- [x] Pooling built: **851 pairs instead of 15,000** (5.7%), 13–20 per job
+- [x] Pooling built and run across all four methods: **1,129 pairs instead of
+      15,000** (7.5%), 15–33 per job, mean 22.6
 - [x] Labelling app built (see step 11)
-- [ ] **Label the 851 pairs (~2 hours)**
+- [ ] **Label the 1,129 pairs** — 24 done
 - [ ] Use the notes field on anything you hesitate over — those cases are the
       report's discussion section and cannot be reconstructed later
 
@@ -291,25 +292,34 @@ Also available from the terminal for quick checks:
 |---|---|
 | Generating 300 profiles + 50 jobs | $5.47 |
 | Reading and structuring all 300 bios | $4.74 |
-| Verifying methods 3 and 4 on one job | ~$0.70 |
-| **Total** | **~$11** |
+| Running methods 3 and 4 across all 50 jobs | $19.73 |
+| **Total** | **$30.71** |
 
 Every API response is cached, so re-running any finished step is free. Only
 genuinely new work bills.
 
-Still to spend: **~$13** to run methods 3 and 4 across all 50 jobs. That run is
-not extra — it is the same work the final results table needs, just done
-earlier so its candidates are included in the answer key.
+That run cost more than the $13 estimated. The projection assumed the
+300-profile block would be identical across queries and so served from the
+prompt cache at a tenth of the price. It is not: hard filters shrink the pool
+for 17 of the 50 jobs, so those send a different block and pay a cache *write*
+at 1.25x instead of a read at 0.1x. Only half the calls got a cache read.
+
+Still to spend: a few dollars for the RQ3 bias probes. The results table
+itself is free — every call is cached.
+
+**Method 3 reliability, measured:** asked to return a score for every
+candidate in a single call, it returned a complete set in **47 of 50**
+queries. Two omitted one candidate; one invented a profile id that does not
+exist, which the parser discarded. Zero duplicates. That is 3 defects across
+roughly 13,000 individual scores.
 
 ---
 
 ## What to do next, in order
 
-1. **Try it in the web app** — `.venv/bin/streamlit run src/app.py` → *Post a
-   job*. Confirm the recommendations look sensible before spending on all 50.
-2. **Run all four methods across the 50 jobs** to build the candidate list:
-   `.venv/bin/python src/eval/pool.py --depth 10 --llm` (~$13, ~60–90 min)
-3. **Label the 851 pairs** in the app (~2 hours). ← *the real bottleneck*
+1. ~~Try it in the web app~~ — done
+2. ~~Run all four methods across the 50 jobs~~ — done, $19.73, 50/50 completed
+3. **Label the 1,129 pairs** in the app. ← *the only thing left blocking results*
 4. **Run the grading** — `.venv/bin/python src/eval/harness.py --llm` — and the
    results table becomes real
 5. Bias testing (step 10), the Evaluation page, then the report and video
