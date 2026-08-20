@@ -338,15 +338,22 @@ def get_labels() -> dict[tuple[str, str], tuple[int, str | None]]:
         }
 
 
-def save_label(job_id: str, profile_id: str, relevance: int, notes: str | None) -> None:
-    """Upsert, so revisiting a pair corrects it rather than double-counting."""
+def save_label(job_id: str, profile_id: str, relevance: int, notes: str | None,
+               labeller: str = "human") -> None:
+    """Upsert, so revisiting a pair corrects it rather than double-counting.
+
+    `labeller` records provenance. Grades pre-filled by the model are stored as
+    "claude"; anything a person confirms or changes becomes "human". The report
+    can then state exactly how many pairs a human actually reviewed rather than
+    implying all of them were.
+    """
     with Session(get_engine()) as s:
         row = s.query(GroundTruth).filter_by(job_id=job_id, profile_id=profile_id).one_or_none()
         if row:
-            row.relevance, row.labeller_notes = relevance, notes or None
+            row.relevance, row.labeller_notes, row.labeller = relevance, notes or None, labeller
         else:
-            s.add(GroundTruth(job_id=job_id, profile_id=profile_id,
-                              relevance=relevance, labeller_notes=notes or None))
+            s.add(GroundTruth(job_id=job_id, profile_id=profile_id, relevance=relevance,
+                              labeller_notes=notes or None, labeller=labeller))
         s.commit()
 
 
@@ -400,7 +407,9 @@ def page_label() -> None:
     candidates = [p for p in pool[chosen] if (chosen, p) not in labels]
 
     mode = st.radio(
-        "mode", ["Focus — one at a time", "Sweep — batch the obvious ones"],
+        "mode",
+        ["Focus — one at a time", "Sweep — batch the unjudged",
+         "Review — confirm the pre-filled grades"],
         horizontal=True, label_visibility="collapsed", key=f"mode_{chosen}",
     )
 
@@ -426,6 +435,10 @@ def page_label() -> None:
 
     if mode.startswith("Sweep"):
         _sweep(chosen, job, candidates, profiles, notes_key=f"sweep_{chosen}")
+        return
+    if mode.startswith("Review"):
+        _sweep(chosen, job, pool[chosen], profiles, notes_key=f"rev_{chosen}",
+               prefill=labels, review=True)
         return
 
     pid = candidates[0]
@@ -578,7 +591,8 @@ def page_label() -> None:
 
 
 def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
-           notes_key: str, per_page: int = 12) -> None:
+           notes_key: str, per_page: int = 12,
+           prefill: dict | None = None, review: bool = False) -> None:
     """Batch view for the tail of a job's pool.
 
     Most of the labelling effort goes on candidates that are obviously wrong --
@@ -594,7 +608,9 @@ def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
 
     head = st.columns([2, 1])
     head[0].markdown(
-        f'<div class="fm-eyebrow">Sweep — {len(candidates)} still unjudged in {job_id}</div>',
+        f'<div class="fm-eyebrow">'
+        f'{"Review" if review else "Sweep"} — {len(candidates)} '
+        f'{"in" if review else "still unjudged in"} {job_id}</div>',
         unsafe_allow_html=True,
     )
     choice = head[1].selectbox(
@@ -604,10 +620,17 @@ def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
     per_page = len(candidates) if choice.startswith("all") else int(choice)
 
     batch = candidates[:per_page]
-    st.caption(
-        f"Showing {len(batch)} of {len(candidates)}. Saving reveals the next batch. "
-        f"Leave a row blank to skip it — blanks stay unlabelled, they do not become 0."
-    )
+    if review:
+        st.caption(
+            f"Showing {len(batch)} of {len(candidates)}. Grades are pre-filled; "
+            f"change anything you disagree with, then confirm. Confirming records "
+            f"the grade as human-reviewed."
+        )
+    else:
+        st.caption(
+            f"Showing {len(batch)} of {len(candidates)}. Saving reveals the next batch. "
+            f"Leave a row blank to skip it — blanks stay unlabelled, they do not become 0."
+        )
 
     with st.form(f"sweep_form_{job_id}", border=False):
         grades: dict[str, str] = {}
@@ -627,15 +650,20 @@ def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
                     unsafe_allow_html=True,
                 )
             with c2:
+                # In review mode the existing grade is pre-selected, so
+                # confirming a batch is one click and only genuine changes
+                # need attention.
+                current = (prefill or {}).get((job_id, pid))
+                default = str(current[0]) if current else "—"
                 grades[pid] = st.select_slider(
                     pid, options=["—"] + [str(i) for i in range(11)],
-                    value="—", key=f"sw_{job_id}_{pid}", label_visibility="collapsed",
+                    value=default, key=f"{notes_key}_{pid}", label_visibility="collapsed",
                 )
             st.markdown("<hr style='margin:.4rem 0'>", unsafe_allow_html=True)
 
         left, right = st.columns([1, 1])
-        submitted = left.form_submit_button("Save these grades", type="primary",
-                                            use_container_width=True)
+        label = "Confirm these grades" if review else "Save these grades"
+        submitted = left.form_submit_button(label, type="primary", use_container_width=True)
         zero_all = right.form_submit_button("All shown are 0 — none of them fit",
                                             use_container_width=True)
 
@@ -646,7 +674,7 @@ def _sweep(job_id: str, job: dict, candidates: list[str], profiles: dict,
                 save_label(job_id, pid, 0, None); n += 1
             elif g != "—":
                 save_label(job_id, pid, int(g), None); n += 1
-        st.toast(f"saved {n} grades")
+        st.toast(f"{'confirmed' if review else 'saved'} {n} grades")
         st.rerun()
 
 
