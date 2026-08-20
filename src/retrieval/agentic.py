@@ -26,6 +26,7 @@ class AgenticRetriever:
 
     def __init__(self, cache, client, cards: list[ProfileCard]) -> None:
         self.cards = cards
+        self.cache = cache
         self.graph = build_agentic_graph(cache, client, cards)
         self.diagnostics: dict[str, dict] = {}
 

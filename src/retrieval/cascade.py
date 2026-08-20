@@ -23,6 +23,7 @@ class CascadeRetriever:
 
     def __init__(self, cache, client, cards: list[ProfileCard], lexical, dense) -> None:
         self.cards = cards
+        self.cache = cache
         self.graph = build_cascade_graph(cache, client, cards, lexical, dense)
         self.diagnostics: dict[str, dict] = {}
 

@@ -96,13 +96,33 @@ class CallResult:
 
 @dataclass
 class CacheStats:
+    """Two cost figures, deliberately kept apart.
+
+    `usage_by_node` accumulates every call including replays, because what a
+    query *costs to run* is a property of the method and is what RQ2 reports.
+    `billed_by_node` counts only cache misses -- the money this particular run
+    actually spent. Conflating them makes a fully cached re-run look like it
+    charged full price.
+    """
+
     hits: int = 0
     misses: int = 0
     usage_by_node: dict[str, Usage] = field(default_factory=dict)
+    billed_by_node: dict[str, Usage] = field(default_factory=dict)
 
     @property
     def total(self) -> int:
         return self.hits + self.misses
+
+    @property
+    def cost_usd(self) -> float:
+        """What these queries cost to run, replays included."""
+        return sum(u.cost_usd for u in self.usage_by_node.values())
+
+    @property
+    def billed_usd(self) -> float:
+        """What this run actually spent."""
+        return sum(u.cost_usd for u in self.billed_by_node.values())
 
 
 class LLMCache:
@@ -187,12 +207,16 @@ class LLMCache:
             self.stats.hits += 1
         else:
             self.stats.misses += 1
-        agg = self.stats.usage_by_node.setdefault(node_name, Usage())
-        agg.input_tokens += usage.input_tokens
-        agg.output_tokens += usage.output_tokens
-        agg.cache_read_tokens += usage.cache_read_tokens
-        agg.cache_write_tokens += usage.cache_write_tokens
-        agg.latency_ms += usage.latency_ms
+        targets = [self.stats.usage_by_node]
+        if not hit:
+            targets.append(self.stats.billed_by_node)
+        for store in targets:
+            agg = store.setdefault(node_name, Usage())
+            agg.input_tokens += usage.input_tokens
+            agg.output_tokens += usage.output_tokens
+            agg.cache_read_tokens += usage.cache_read_tokens
+            agg.cache_write_tokens += usage.cache_write_tokens
+            agg.latency_ms += usage.latency_ms
 
     def call(
         self,
@@ -233,6 +257,11 @@ class LLMCache:
         )
         self._record(node_name, usage, hit=False)
         return CallResult(raw_response=raw, usage=usage, from_cache=False)
+
+    @property
+    def billed_usd(self) -> float:
+        """What this run actually spent, excluding replays."""
+        return self.stats.billed_usd
 
     def close(self) -> None:
         self.conn.close()

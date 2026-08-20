@@ -37,39 +37,60 @@ from eval.harness import build_retrievers, load_cards, load_jobs  # noqa: E402
 POOL_PATH = DATA_DIR / "labelling_pool.json"
 
 
-def build_pool(cards, jobs, retrievers, depth: int) -> dict:
+def _find_cache(retrievers):
+    """The agentic tiers share one cache; the free tiers have none."""
+    for r in retrievers:
+        if getattr(r, "cache", None) is not None:
+            return r.cache
+    return None
+
+
+def build_pool(cards, jobs, retrievers, depth: int, on_progress=None) -> dict:
     """{job_id: [profile_id, ...]} -- the union of each retriever's top `depth`.
 
     Ordered by how many retrievers found a profile, then by best rank. Labelling
     in that order means the most likely matches come first, so a session that
     runs out of patience has still judged the cases that matter.
     """
-    pool: dict[str, list[str]] = {}
-    contributions: dict[str, int] = {}
-    per_job_counts = []
+    import anthropic
 
-    for job in jobs:
+    pool: dict[str, list[str]] = {}
+    per_job_counts = []
+    stopped = None
+
+    for i, job in enumerate(jobs, 1):
         votes: dict[str, list[int]] = {}
-        for r in retrievers:
-            for rank, sp in enumerate(r.search(job, depth)):
-                votes.setdefault(sp.profile_id, []).append(rank)
-                contributions[r.name] = contributions.get(r.name, 0) + 1
+        try:
+            for r in retrievers:
+                for rank, sp in enumerate(r.search(job, depth)):
+                    votes.setdefault(sp.profile_id, []).append(rank)
+        except anthropic.APIStatusError as e:
+            # A spend cap or dropped connection an hour in should cost the
+            # remaining jobs, not the completed ones. Everything finished is
+            # already cached, so re-running resumes for free.
+            stopped = f"{job.job_id}: {e}"
+            print(f"\n  STOPPED at job {i}/{len(jobs)} -- {e}")
+            print("  Completed jobs are cached; re-run to resume at no cost.")
+            break
 
         ordered = sorted(votes.items(), key=lambda kv: (-len(kv[1]), min(kv[1])))
         pool[job.job_id] = [pid for pid, _ in ordered]
         per_job_counts.append(len(ordered))
+        if on_progress:
+            on_progress(i, len(jobs), job.job_id, len(ordered))
 
     return {
         "pool": pool,
         "depth": depth,
         "retrievers": [r.name for r in retrievers],
+        "stopped_early": stopped,
         "stats": {
-            "jobs": len(jobs),
+            "jobs": len(pool),
             "pairs_to_label": sum(per_job_counts),
             "min_per_job": min(per_job_counts) if per_job_counts else 0,
             "max_per_job": max(per_job_counts) if per_job_counts else 0,
             "mean_per_job": (sum(per_job_counts) / len(per_job_counts)) if per_job_counts else 0,
-            "exhaustive_pairs": len(jobs) * len(cards),
+            "exhaustive_pairs": len(pool) * len(cards),
         },
     }
 
@@ -93,7 +114,19 @@ def main() -> None:
             "  making that tier look worse than it is. Build tier 2 first."
         )
 
-    result = build_pool(cards, jobs, retrievers, args.depth)
+    import time
+
+    cache = _find_cache(retrievers)
+    started = time.perf_counter()
+
+    def progress(i, total, job_id, n_pooled):
+        elapsed = time.perf_counter() - started
+        eta = (elapsed / i) * (total - i)
+        spend = f" | billed ${cache.billed_usd:5.2f}" if cache else ""
+        print(f"  [{i:3}/{total}] {job_id}  {n_pooled:3} pooled  "
+              f"{elapsed/60:5.1f}m elapsed  ~{eta/60:4.1f}m left{spend}", flush=True)
+
+    result = build_pool(cards, jobs, retrievers, args.depth, on_progress=progress)
 
     # Existing labels survive a rebuild; only genuinely new pairs need judging.
     from eval.harness import load_labels
@@ -114,6 +147,12 @@ def main() -> None:
 
     args.out.write_text(json.dumps(result, indent=2))
     print(f"\n-> {args.out}")
+    if cache:
+        print(f"  this run billed ${cache.billed_usd:.2f} "
+              f"({cache.stats.misses} calls made, {cache.stats.hits} replayed free)")
+    if result.get("stopped_early"):
+        print(f"  INCOMPLETE -- stopped at {result['stopped_early']}\n"
+              f"  Re-run the same command to resume; finished jobs replay free.")
 
 
 if __name__ == "__main__":
