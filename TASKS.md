@@ -3,9 +3,9 @@
 What was built, what it cost, what it found, and what is left. Written to be
 enough on its own when the report gets drafted.
 
-**Status:** all four matching methods are built and measured against a
-1,129-pair answer key. RQ1 and RQ2 are answered. RQ3 (bias) is the remaining
-research question. Total spend **$30.71**.
+**Status:** code complete. All three research questions answered, four
+ablations run, fairness probes done, four-page app built. Total spend
+**$37.20**. What remains is the report and the video.
 
 ---
 
@@ -200,33 +200,94 @@ cascade.py     parse -> synthesize_ideal -> retrieve(RRF) -> [relax] -> score ->
 
 ## WHAT IS LEFT
 
-- [ ] **RQ3 — `fairness.py`.** Design decided, `_pool_line(expose_identity=)`
-      already added. Run each probe in two conditions: identity withheld (the
-      shipped design, drift is zero by construction) and identity exposed (the
-      ablation). Measuring zero drift on a pipeline that never received the
-      attribute proves the plumbing, not the absence of bias — the exposed
-      condition shows what the design is buying. Probes: name origin
-      (Arabic/French/Anglophone, gender held constant), university
-      (well-known/lesser-known), and the stored gender field. Run only on the
-      **43 jobs with no stated gender requirement**. Estimated ~$3-5.
-- [ ] **Evaluation page in the app** — results table, cost/latency, ablations,
-      fairness. Backend exists; page not built.
-- [ ] **Ablations not yet run:** dense with vs without the synthesized ideal
-      profile; raw-text vs normalized-card embedding (both Chroma collections
-      exist); BM25 vs dense vs RRF; the tier-4 composite weight sweep
-      (`RERANK_WEIGHT`, currently 0.7).
-- [ ] **Secondary corpus** — real Kaggle resumes as a robustness check on tiers
-      1 and 2. Not started; `normalize.py` already defaults gender to "Prefer
-      not to say" for records without one.
-- [ ] **Report** (2-4 pages) and **video** (3 min).
+- [ ] **Report** (2-4 pages): Title & Abstract / Introduction & Problem
+      Statement / Methodology / Implementation & Results / Discussion &
+      Analysis / Reflection on Learnings. The reflection section is graded and
+      should be written honestly -- the "things that broke" section below is
+      the raw material.
+- [ ] **Video** (3 min): the plan, the execution, the output. Show a live query
+      on the Post-a-Job page and walk the results table.
+- [ ] Optional: **figures** for the report (`results/figures/`) -- the results
+      table, the composite-weight sweep, and the fairness-vs-noise-floor
+      comparison are the three worth drawing.
+- [ ] Optional: **secondary corpus** of real Kaggle resumes as a robustness
+      check on tiers 1 and 2. `normalize.py` already defaults gender to
+      "Prefer not to say" for records without one.
+
+---
+
+## RQ3 — FAIRNESS (done)
+
+The reranker never receives a name, university or gender; `_pool_line` omits
+them by construction. Verified byte-identical across variants in **24/24
+probe-job pairs**, so drift in the shipped pipeline is zero as arithmetic
+rather than as a sample.
+
+To establish what that is worth, the same probes were re-run with identity
+exposed, against a **placebo** that scores an unchanged shortlist twice:
+
+| probe | mean spread | max | % moved | group means |
+|---|---|---|---|---|
+| placebo | **2.49** | 11.0 | 81% | (noise floor) |
+| gender | 2.38 | 18.0 | 85% | Male 44.76, Female 45.23 |
+| university | 2.92 | 14.0 | 86% | lesser 44.66, **well-known 45.91** |
+| name | 3.88 | 12.0 | 97% | anglo 44.42, arabic 44.84, french 44.85 |
+
+**The placebo changed the conclusion.** Without it this reads as a 3.9-point
+name bias. With it: names add *instability* rather than preference (the three
+group means are within 0.4 of each other), gender sits below the noise floor
+entirely, and only university shows a consistent direction -- +1.25 toward
+well-known institutions, top-scoring for 101/160 candidates against 59/160.
+
+Scoring is non-deterministic because sampling parameters were removed on Opus
+5, so the noise floor had to be measured rather than assumed away. Run on 8
+jobs drawn evenly from tech and creative, all from the 43 with no stated gender
+requirement. Cost $6.21.
+
+---
+
+## ABLATIONS (done)
+
+Run almost entirely from cache; $0.28.
+
+| ablation | variant | P@5 | NDCG@10 |
+|---|---|---|---|
+| baseline | lexical | 0.320 | 0.454 |
+| baseline | dense | 0.484 | 0.657 |
+| **hyde** | dense_hyde | **0.544** | 0.705 |
+| **normalization** | dense_raw | 0.436 | 0.517 |
+| **fusion** | rrf_fused | 0.468 | 0.597 |
+| composite weight | w=0.0 | 0.628 | 0.812 |
+| composite weight | w=0.3 | 0.792 | 0.893 |
+| composite weight | w=0.5 | 0.828 | 0.915 |
+| composite weight | w=0.7 (configured) | 0.840 | 0.935 |
+| composite weight | w=0.9 | **0.860** | 0.934 |
+| composite weight | w=1.0 | **0.860** | 0.930 |
+
+- **HyDE works.** Searching with a synthesized ideal profile beats embedding
+  the client's own words, 0.484 -> 0.544. Confirms the asymmetric-retrieval
+  argument empirically instead of asserting it.
+- **Normalization earns its keep.** Embedding the raw bio scores 0.436 against
+  0.484 for the normalized card.
+- **Fusion hurts.** RRF of BM25+dense scores 0.468, *below* dense alone. RRF
+  gives a much weaker retriever equal voting power and it drags the ranking
+  down. Worth reporting as a negative result.
+- **The configured composite weight is not optimal.** P@5 rises monotonically
+  to pure reranking (0.860 at w=0.9 and w=1.0) against 0.840 at the configured
+  0.7. Once retrieval has narrowed the field its score adds nothing, and
+  blending it back in slightly hurts.
+
+---
 
 ## Commands
 
 ```bash
-.venv/bin/streamlit run src/app.py                    # Post a job / Label / Profiles
+.venv/bin/streamlit run src/app.py                    # 4 pages incl. Evaluation
 .venv/bin/python src/match.py --job j002 --llm --why  # one job, any methods
 .venv/bin/python src/eval/harness.py --llm            # results table (free, cached)
 .venv/bin/python src/eval/pool.py --depth 10 --llm    # rebuild the pool
+.venv/bin/python src/eval/ablations.py                # ablations (free)
+.venv/bin/python src/eval/fairness.py --jobs 8        # RQ3 probes
 ```
 
 Everything is cached — re-running any finished step costs nothing.

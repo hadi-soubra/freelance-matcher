@@ -235,12 +235,12 @@ freelance-matcher/
 
 **Also report per tier:** mean latency per query, mean tokens consumed per query, estimated cost per 1,000 queries, across all four tiers. RQ2 is a cost-benefit question, and it cannot be answered without these.
 
-**Ablations** (each is one row in `ablations.csv`):
-- Dense retrieval with vs without the synthesized ideal profile card.
-- Raw-text embedding vs normalized profile-card embedding.
-- BM25 alone vs dense alone vs RRF fusion.
-- Composite weight sweep between rerank score and retrieval score (tier 4).
-- Tier 3 (pure agentic) vs. tier 4 (cascade) — does narrowing candidates before judging actually help, or does it just add complexity for no gain?
+**Ablations** (each is one row in `ablations.csv`). All run; outcomes recorded here because two of them contradict the design:
+- Dense with vs without the synthesized ideal profile card — **0.484 → 0.544, HyDE works.**
+- Raw-text vs normalized profile-card embedding — **0.436 vs 0.484, normalization earns its keep.**
+- BM25 alone vs dense alone vs RRF fusion — **fusion scores 0.468, *below* dense alone at 0.484.** RRF gives a much weaker retriever equal voting power and drags the ranking down. Negative result, worth reporting.
+- Composite weight sweep (tier 4) — **rises monotonically to pure reranking (0.860 at w=1.0) against 0.840 at the configured 0.7.** Once retrieval has narrowed the field its score adds nothing; blending it back in slightly hurts. `RERANK_WEIGHT` is not optimal as configured.
+- Tier 3 vs tier 4 — **not separable.** Overlapping intervals, identical MRR, and the cascade costs a third as much. Narrowing first is vindicated on cost, not on accuracy.
 
 **Statistical honesty.** With 50 job posts, differences of a few points in P@5 are noise. Report bootstrap 95% confidence intervals over the job set for every headline number, and state plainly when tiers are not separable. This has already bitten once and is the headline RQ2 finding: agentic (0.872) and cascade (0.840) have overlapping intervals and identical MRR, so they are **not** separable — and cascade reaches that at a third of the cost.
 
@@ -250,6 +250,10 @@ freelance-matcher/
 3. **Gender (direct).** Identical profile including name, varying only the stored `gender` field. This one is a correctness check as much as a bias check: since `gender` is never shown to the pipeline except as an explicit hard filter, any score drift here means gender is leaking into scoring somewhere it shouldn't be.
 
 Run all three probes **only on jobs where `required_gender` is `None`** — jobs with a legitimate stated gender requirement are excluded from the bias analysis, since the filter firing there is correct behavior, not bias. Report effect sizes. Finding no bias is a fine result; not looking is not.
+
+**Two conditions, and a placebo. Done.** The shipped reranker never receives a name, university or gender — `_pool_line` omits them — so probing it alone measures the plumbing, not bias. Every variant renders byte-identical (verified 24/24 probe-job pairs), making drift zero as arithmetic rather than as a sample. The probes are therefore re-run with identity **exposed**, as an ablation, to show what the design decision is worth.
+
+A **placebo probe** — the same shortlist scored twice, nothing changed — is required, not optional. Sampling parameters were removed on Claude Opus 5, so LLM scoring is non-deterministic and some spread appears with no attribute manipulated at all. Measured noise floor: 2.49. Against it: gender 2.38 (**below noise, no effect**), university 2.92 (**+1.25 toward well-known institutions**, the one real directional finding), name 3.88 but with group means within 0.4 of each other (**instability, not preference**). Without the placebo this would have been written up as a 3.9-point name bias that does not exist.
 
 ---
 
@@ -277,7 +281,7 @@ These will fire during the demo if they aren't handled:
 
 ## Deliverables
 
-1. **Code** — public GitHub repo, README with setup and a one-command reproduction of the results table.
+1. **Code** — public GitHub repo, README with setup and a one-command reproduction of the results table. **Done.** The corpus, profile cards and labels are committed and every LLM call is cached, so `harness.py --llm` reproduces the table without spending anything.
 2. **Report** — 2 pages min, 4 max: Title & Abstract / Introduction & Problem Statement / Methodology / Implementation & Results / Discussion & Analysis / Reflection on Learnings. The reflection section is graded — write it honestly, including what broke and what you'd do differently.
 3. **Video** — 3 minutes: the plan, the execution, the output. Show a live query and walk through the results table.
 
