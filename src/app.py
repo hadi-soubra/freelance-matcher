@@ -42,19 +42,11 @@ CSS = """
   div[data-testid="stDecoration"],
   div[data-testid="stStatusWidget"] { display: none !important; }
 
-  /* The sidebar is pinned open on desktop, where a stray click collapsing it
-     mid-take costs a re-record. On a narrow screen it must stay collapsible:
-     a locked 260px sidebar eats most of a phone viewport with no way to
-     dismiss it. */
+  /* The sidebar collapses and reopens at every width. Locking it open bought
+     a tidier recording but cost the extra horizontal room that four
+     side-by-side shortlists actually need. */
   @media (min-width: 900px) {
-    button[data-testid="stSidebarCollapseButton"],
-    div[data-testid="stSidebarCollapsedControl"],
-    section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
-
-    section[data-testid="stSidebar"] { min-width: 260px !important; }
-    section[data-testid="stSidebar"][aria-expanded="false"] {
-      margin-left: 0 !important; transform: none !important; visibility: visible !important;
-    }
+    section[data-testid="stSidebar"] { min-width: 260px; }
   }
 
   @media (max-width: 899px) {
