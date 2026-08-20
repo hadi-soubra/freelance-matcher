@@ -35,36 +35,6 @@ st.set_page_config(
 # correctly on both Streamlit themes, rather than fixed light-mode values.
 CSS = """
 <style>
-  /* Strip the header's contents but keep the header itself: the control that
-     reopens a collapsed sidebar lives inside it, so display:none on the header
-     removed the only way back once you closed the sidebar. */
-  div[data-testid="stToolbar"],
-  div[data-testid="stDecoration"],
-  div[data-testid="stStatusWidget"] { display: none !important; }
-
-  header[data-testid="stHeader"] {
-    background: transparent !important;
-    height: 2.5rem !important;
-    pointer-events: none;               /* let clicks through to the page */
-  }
-  header[data-testid="stHeader"] * { pointer-events: auto; }  /* except its own controls */
-
-  /* The sidebar collapses and reopens at every width. Locking it open bought
-     a tidier recording but cost the extra horizontal room that four
-     side-by-side shortlists actually need. */
-  @media (min-width: 900px) {
-    section[data-testid="stSidebar"] { min-width: 260px; }
-  }
-
-  @media (max-width: 899px) {
-    .block-container { padding-left: .8rem; padding-right: .8rem; }
-    /* Side-by-side method columns are unreadable on a phone; let them stack. */
-    div[data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
-      min-width: 100% !important; flex: 1 1 100% !important;
-    }
-  }
-
   .block-container { padding-top: 1.1rem; max-width: 1250px; }
 
   .fm-eyebrow {
