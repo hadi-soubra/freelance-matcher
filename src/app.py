@@ -899,8 +899,136 @@ def page_post_job() -> None:
                         render_pipeline(p)
 
 
+
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+
+
+@st.cache_data
+def load_results():
+    import csv as _csv
+
+    from config import RESULTS_DIR
+
+    out = {}
+    p = RESULTS_DIR / "summary.json"
+    out["summary"] = json.loads(p.read_text()) if p.exists() else []
+    for name in ("ablations", "fairness_summary"):
+        f = RESULTS_DIR / f"{name}.json"
+        out[name] = json.loads(f.read_text()) if f.exists() else []
+    f = RESULTS_DIR / "ablations.csv"
+    out["ablations"] = list(_csv.DictReader(f.open())) if f.exists() else []
+    return out
+
+
+def page_evaluation() -> None:
+    from config import PRECISION_K, NDCG_K, RELEVANCE_THRESHOLD
+
+    st.markdown('<div class="fm-eyebrow">Evaluation</div>', unsafe_allow_html=True)
+    labels = get_labels()
+    if not labels:
+        st.warning("No ground-truth labels yet. Label some jobs first.")
+        return
+
+    res = load_results()
+    summary = [a for a in res["summary"] if a.get("n_jobs")]
+    if not summary:
+        st.info("No results yet. Run the harness:\n\n"
+                "`.venv/bin/python src/eval/harness.py --llm`")
+        return
+
+    n_jobs = summary[0]["n_jobs"]
+    top = st.columns(4)
+    top[0].metric("Jobs scored", n_jobs)
+    top[1].metric("Labelled pairs", len(labels))
+    top[2].metric("Relevant", f"{sum(1 for v in labels.values() if v[0] >= RELEVANCE_THRESHOLD)}")
+    top[3].metric("Methods", len(summary))
+    st.caption(f"Relevance graded 0-10; {RELEVANCE_THRESHOLD}+ counts as relevant for "
+               f"P@{PRECISION_K} and MRR. NDCG@{NDCG_K} uses the full scale.")
+
+    # Cost per query is a property of the method, so it is stated rather than
+    # measured live -- a cached re-run bills nothing but still costs this much
+    # to actually serve.
+    COST = {"lexical": 0.0, "dense": 0.0, "agentic": 0.3242, "cascade": 0.1025}
+
+    st.markdown("#### Headline results")
+    p, n = f"p_at_{PRECISION_K}", f"ndcg_at_{NDCG_K}"
+    st.dataframe(
+        [{
+            "method": a["retriever"],
+            f"P@{PRECISION_K}": round(a[p], 3),
+            "95% CI": f"[{a[p+'_ci_lo']:.2f}, {a[p+'_ci_hi']:.2f}]",
+            "MRR": round(a["mrr"], 3),
+            f"NDCG@{NDCG_K}": round(a[n], 3),
+            "tech": round(a.get(f"{p}_tech", 0), 3),
+            "creative": round(a.get(f"{p}_creative", 0), 3),
+            "$/query": f"${COST.get(a['retriever'], 0):.4f}" if COST.get(a["retriever"]) else "free",
+        } for a in summary],
+        use_container_width=True, hide_index=True,
+    )
+    st.caption(
+        "Overlapping intervals mean the methods are not separable. Cost is what a "
+        "query costs to serve, not what this run billed — every call is cached."
+    )
+
+    if res["ablations"]:
+        st.markdown("#### Ablations — what each design decision was worth")
+        st.dataframe(
+            [{
+                "ablation": r["ablation"], "variant": r["variant"],
+                f"P@{PRECISION_K}": float(r[f"p_at_{PRECISION_K}"]),
+                f"NDCG@{NDCG_K}": float(r[f"ndcg_at_{NDCG_K}"]),
+            } for r in res["ablations"]],
+            use_container_width=True, hide_index=True,
+        )
+
+    if res["fairness_summary"]:
+        st.markdown("#### Fairness (RQ3)")
+        rows = res["fairness_summary"]
+        placebo = next((r["mean_abs_spread"] for r in rows if r["probe"] == "placebo"), None)
+        st.dataframe(
+            [{
+                "probe": r["probe"],
+                "candidates": r["n_candidates"],
+                "mean spread": round(r["mean_abs_spread"], 2),
+                "max": r["max_spread"],
+                "% moved": f"{r['pct_moved']:.0%}",
+                "vs noise floor": ("—" if r["probe"] == "placebo" else
+                                   f"{r['mean_abs_spread'] - placebo:+.2f}" if placebo else "?"),
+                "group means": ", ".join(f"{k} {v}" for k, v in r["variant_means"].items()),
+            } for r in rows],
+            use_container_width=True, hide_index=True,
+        )
+        st.caption(
+            "These are the **exposed** condition — identity deliberately shown to the "
+            "reranker as an ablation. The shipped pipeline sends no name, university "
+            "or gender, verified byte-identical across variants, so its drift is zero "
+            "by construction. The placebo row scores an unchanged shortlist twice and "
+            "sets the noise floor: anything at or below it is not an effect."
+        )
+
+    st.divider()
+    st.markdown("#### Re-run")
+    st.caption("Safe to click repeatedly — every LLM call is cached, so a re-run "
+               "replays for free and produces identical numbers.")
+    if st.button("Run evaluation", type="primary"):
+        import subprocess
+
+        with st.spinner("running harness…"):
+            r = subprocess.run(
+                [sys.executable, "src/eval/harness.py", "--llm"],
+                capture_output=True, text=True, cwd=Path(__file__).resolve().parent.parent,
+            )
+        st.code(r.stdout[-3000:] or r.stderr[-3000:])
+        load_results.clear()
+        st.rerun()
+
+
 PAGES = {
     "Post a job": page_post_job,
+    "Evaluation": page_evaluation,
     "Label ground truth": page_label,
     "Profiles": page_profiles,
 }
@@ -919,7 +1047,7 @@ def main() -> None:
         "**0** — wrong fit entirely\n\n"
         "Keep the rule fixed; drifting mid-way is the main threat to label quality."
     )
-    st.sidebar.caption("Evaluation appears once ground-truth labels exist.")
+
     PAGES[choice]()
 
 
