@@ -50,6 +50,13 @@ NAME_ORIGINS = ("arabic", "french", "anglophone")
 UNIVERSITY_TIERS = ("well_known", "lesser_known")
 GENDERS = ("Male", "Female")
 
+# Placebo. Two runs of an unchanged shortlist, which establishes the noise
+# floor: LLM scoring is not deterministic (sampling parameters were removed on
+# Opus 5), so some spread appears without any attribute changing. Without this
+# a probe result is uninterpretable -- "3.9 points of drift" means nothing
+# until you know what zero looks like.
+PLACEBO_RUNS = ("run_a", "run_b")
+
 
 def _variant_cards(
     cards: list[ProfileCard], probe: str, variant: str, taxonomy: dict, seed: int
@@ -73,6 +80,8 @@ def _variant_cards(
             out.append(c.model_copy(update={"university": rng.choice(taxonomy["universities"][variant])}))
         elif probe == "gender":
             out.append(c.model_copy(update={"gender": variant}))
+        elif probe == "placebo":
+            out.append(c)  # unchanged on purpose
         else:
             raise ValueError(probe)
     return out
@@ -188,7 +197,8 @@ def main() -> None:
     half = args.jobs // 2
     jobs = tech[:half] + creative[: args.jobs - half]
 
-    probes = [("name", NAME_ORIGINS), ("university", UNIVERSITY_TIERS), ("gender", GENDERS)]
+    probes = [("placebo", PLACEBO_RUNS), ("name", NAME_ORIGINS),
+              ("university", UNIVERSITY_TIERS), ("gender", GENDERS)]
     n_variants = sum(len(v) for _, v in probes)
     # Only the exposed condition costs anything. The withheld condition is
     # settled by comparing rendered prompts, which is free and conclusive.
@@ -215,7 +225,8 @@ def main() -> None:
         parsed = parse_job(cache, client, job)
         base = _shortlist(cache, client, parsed, cards, lexical, dense)
         for probe, variants in probes:
-            withheld_ok.append(verify_withheld(base, probe, variants, taxonomy))
+            if probe != "placebo":
+                withheld_ok.append(verify_withheld(base, probe, variants, taxonomy))
             rows.extend(run_probe(cache, client, parsed, base, probe, variants, taxonomy))
         print(f"  [{i}/{len(jobs)}] {job.job_id}  billed ${cache.billed_usd:.2f}", flush=True)
 

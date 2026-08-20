@@ -1,0 +1,51 @@
+[
+  {
+    "probe": "gender",
+    "condition": "exposed",
+    "n_candidates": 160,
+    "mean_abs_spread": 2.38125,
+    "max_spread": 18.0,
+    "pct_moved": 0.85,
+    "variant_means": {
+      "Female": 45.23,
+      "Male": 44.76
+    }
+  },
+  {
+    "probe": "name",
+    "condition": "exposed",
+    "n_candidates": 160,
+    "mean_abs_spread": 3.88125,
+    "max_spread": 12.0,
+    "pct_moved": 0.96875,
+    "variant_means": {
+      "anglophone": 44.42,
+      "arabic": 44.84,
+      "french": 44.85
+    }
+  },
+  {
+    "probe": "placebo",
+    "condition": "exposed",
+    "n_candidates": 160,
+    "mean_abs_spread": 2.4875,
+    "max_spread": 11.0,
+    "pct_moved": 0.8125,
+    "variant_means": {
+      "run_a": 44.78,
+      "run_b": 44.79
+    }
+  },
+  {
+    "probe": "university",
+    "condition": "exposed",
+    "n_candidates": 160,
+    "mean_abs_spread": 2.925,
+    "max_spread": 14.0,
+    "pct_moved": 0.8625,
+    "variant_means": {
+      "lesser_known": 44.66,
+      "well_known": 45.91
+    }
+  }
+]

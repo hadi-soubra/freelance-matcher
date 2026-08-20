@@ -1,0 +1,12 @@
+ablation,variant,n_jobs,p_at_5,mrr,ndcg_at_10
+baseline,lexical,50,0.32,0.5767,0.4536
+baseline,dense,50,0.484,0.7263,0.6569
+hyde,dense_hyde,50,0.544,0.7498,0.7051
+normalization,dense_raw,50,0.436,0.5964,0.5167
+fusion,rrf_fused,50,0.468,0.7172,0.5972
+composite_weight,cascade_w0.0,50,0.628,0.7732,0.8124
+composite_weight,cascade_w0.3,50,0.792,0.95,0.8934
+composite_weight,cascade_w0.5,50,0.828,0.96,0.9146
+composite_weight,cascade_w0.7,50,0.84,0.99,0.9352
+composite_weight,cascade_w0.9,50,0.86,0.99,0.9345
+composite_weight,cascade_w1.0,50,0.86,0.99,0.9299
