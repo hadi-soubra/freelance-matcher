@@ -75,11 +75,21 @@ CSS = """
   .fm-jobtitle { font-size: 1.35rem; font-weight: 650; line-height: 1.3; margin: 0 0 .6rem; }
   .fm-jobtext { font-size: .94rem; line-height: 1.65; opacity: .88; white-space: pre-wrap; }
 
-  .fm-role { font-size: 1.5rem; font-weight: 680; line-height: 1.25; margin: 0; }
-  .fm-pid  { font-size: .78rem; opacity: .5; font-family: ui-monospace, monospace; }
+  .fm-role { font-size: 1.22rem; font-weight: 670; line-height: 1.25; margin: 0; }
+  .fm-pid  { font-size: .74rem; opacity: .5; font-family: ui-monospace, monospace; }
+
+  /* Right-aligned years, sized to sit level with the role rather than
+     dominating the card the way a full metric block did. */
+  .fm-headnum {
+    text-align: right; font-size: 1.22rem; font-weight: 670; line-height: 1.25;
+  }
+  .fm-headnum span { font-size: .8rem; font-weight: 500; opacity: .55; margin-left: .1rem; }
+
+  /* Denser than prose defaults: this is scanned against a job post dozens of
+     times in a session, not read once. */
   .fm-bio {
-    font-size: .98rem; line-height: 1.75; white-space: pre-wrap;
-    margin: .3rem 0 0;
+    font-size: .9rem; line-height: 1.58; white-space: pre-wrap;
+    margin: .25rem 0 0; opacity: .92;
   }
   .fm-summary {
     font-size: .9rem; line-height: 1.65; margin: .3rem 0 .8rem;
@@ -173,11 +183,11 @@ CSS = """
   /* Work history: shown to the person reading a shortlist, not fed to the
      matcher. The shape of a career -- many short bookings versus a few long
      engagements -- is legible here at a glance. */
-  .fm-exps { display: flex; flex-direction: column; gap: .5rem; margin-top: .3rem; }
+  .fm-exps { display: flex; flex-direction: column; gap: .4rem; margin-top: .25rem; }
   .fm-exp { display: flex; gap: .6rem; font-size: .78rem; line-height: 1.45; }
   .fm-exp-when {
-    flex: 0 0 6.6rem; font-family: ui-monospace, monospace; font-size: .72rem;
-    opacity: .55; padding-top: .1rem;
+    flex: 0 0 5.4rem; font-family: ui-monospace, monospace; font-size: .68rem;
+    opacity: .55; padding-top: .15rem; line-height: 1.35;
   }
   .fm-exp-what { flex: 1 1 auto; overflow-wrap: anywhere; }
   .fm-exp-what b { font-weight: 620; }
@@ -196,6 +206,18 @@ def chip(label: str, value: str, kind: str = "") -> str:
 
 def chips(items: list[str]) -> str:
     return f'<div class="fm-chips">{"".join(items)}</div>'
+
+
+def _tidy(text: str) -> str:
+    """Collapse runs of blank lines.
+
+    Bios are rendered with pre-wrap to keep their real line breaks, but some
+    carry three or four consecutive newlines, which turned into a hand-span of
+    empty card.
+    """
+    import re as _re
+
+    return _re.sub(r"\n{3,}", "\n\n", text.strip())
 
 
 @st.cache_resource
@@ -431,19 +453,21 @@ def page_label() -> None:
 
     with st.container(border=True):
         head = st.columns([3, 1])
+        # Header reads from the same source as the details below. Previously it
+        # showed the extracted years while the chips showed the real ones, so
+        # the same candidate displayed two different numbers.
+        _t = load_truth().get(pid)
+        _src = _t or prof
         head[0].markdown(
-            f'<div class="fm-role">{html.escape(prof["role"])}</div>'
-            f'<span class="fm-pid">{pid}</span>',
+            f'<div class="fm-role">{html.escape(_src["role"])}</div>'
+            f'<span class="fm-pid">{pid} · {html.escape(_src["name"])}</span>',
             unsafe_allow_html=True,
         )
         head[1].markdown(
-            f'<div style="text-align:right"><div class="fm-eyebrow">Experience</div>'
-            f'<div style="font-size:1.35rem;font-weight:650">{prof["years_exp"]:.1f} y</div>'
-            f'<div class="fm-meta">{html.escape(prof["seniority"])}</div></div>',
+            f'<div class="fm-headnum">{float(_src["years_exp"]):.1f}<span>y</span>'
+            f'<div class="fm-meta">{html.escape(_src["seniority"])}</div></div>',
             unsafe_allow_html=True,
         )
-
-        st.markdown("<hr>", unsafe_allow_html=True)
 
         # The bio is primary, the extracted card secondary. Judging from the
         # summary alone would mean labelling what the pipeline extracted rather
@@ -455,7 +479,7 @@ def page_label() -> None:
         with left:
             st.markdown(
                 '<div class="fm-eyebrow">Profile as written — judge from this</div>'
-                f'<div class="fm-bio">{html.escape(prof["raw_text"])}</div>',
+                f'<div class="fm-bio">{html.escape(_tidy(prof["raw_text"]))}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -475,26 +499,32 @@ def page_label() -> None:
                 job["delivery_mode"], "hybrid"
             )
 
+            # Labelled, because an unlabelled row of "$10-20/hr · full-time ·
+            # remote" makes the reader infer which value is which on every
+            # candidate.
             st.markdown('<div class="fm-eyebrow">Their actual details</div>',
                         unsafe_allow_html=True)
             meta = [
-                chip("", src["role"]),
-                chip("", f'{src["seniority"]} · {float(src["years_exp"]):.1f}y'),
-                chip("", ", ".join(src["languages"]), "" if lang_ok else "bad"),
-                chip("", src["delivery_mode"], "" if deliv_ok else "bad"),
-                chip("", src["rate_band"]),
-                chip("", src["availability"]),
+                chip("speaks ", ", ".join(src["languages"]), "" if lang_ok else "bad"),
+                chip("works ", src["delivery_mode"], "" if deliv_ok else "bad"),
+                chip("rate ", src["rate_band"]),
+                chip("available ", src["availability"]),
             ]
             if job["required_gender"]:
                 meta.append(chip("", src["gender"], "ok" if gender_ok else "bad"))
             if src.get("university"):
-                meta.append(chip("", src["university"]))
+                meta.append(chip("studied ", src["university"]))
             st.markdown(chips(meta), unsafe_allow_html=True)
-            st.markdown(
-                chips([chip("", s) for s in src["skills"]]
-                      + [chip("domain ", d) for d in src["domains"]]),
-                unsafe_allow_html=True,
-            )
+
+            st.markdown('<div class="fm-eyebrow" style="margin-top:.6rem">Skills</div>',
+                        unsafe_allow_html=True)
+            st.markdown(chips([chip("", sk) for sk in src["skills"]]),
+                        unsafe_allow_html=True)
+            if src.get("domains"):
+                st.markdown('<div class="fm-eyebrow" style="margin-top:.5rem">'
+                            'Industries worked in</div>', unsafe_allow_html=True)
+                st.markdown(chips([chip("", d) for d in src["domains"]]),
+                            unsafe_allow_html=True)
 
             if truth and truth.get("experience"):
                 st.markdown('<div class="fm-eyebrow" style="margin-top:.8rem">'
