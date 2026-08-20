@@ -35,20 +35,35 @@ st.set_page_config(
 # correctly on both Streamlit themes, rather than fixed light-mode values.
 CSS = """
 <style>
-  /* No toolbar and no way to collapse the sidebar -- the app is being screen
-     recorded, and a stray hamburger menu or a half-collapsed sidebar mid-take
-     is a re-record. */
+  /* The toolbar goes everywhere -- it is noise in a recording and offers
+     nothing the app needs. */
   header[data-testid="stHeader"],
   div[data-testid="stToolbar"],
   div[data-testid="stDecoration"],
-  div[data-testid="stStatusWidget"],
-  button[data-testid="stSidebarCollapseButton"],
-  div[data-testid="stSidebarCollapsedControl"],
-  section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
+  div[data-testid="stStatusWidget"] { display: none !important; }
 
-  section[data-testid="stSidebar"] { min-width: 260px !important; }
-  section[data-testid="stSidebar"][aria-expanded="false"] {
-    margin-left: 0 !important; transform: none !important; visibility: visible !important;
+  /* The sidebar is pinned open on desktop, where a stray click collapsing it
+     mid-take costs a re-record. On a narrow screen it must stay collapsible:
+     a locked 260px sidebar eats most of a phone viewport with no way to
+     dismiss it. */
+  @media (min-width: 900px) {
+    button[data-testid="stSidebarCollapseButton"],
+    div[data-testid="stSidebarCollapsedControl"],
+    section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
+
+    section[data-testid="stSidebar"] { min-width: 260px !important; }
+    section[data-testid="stSidebar"][aria-expanded="false"] {
+      margin-left: 0 !important; transform: none !important; visibility: visible !important;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .block-container { padding-left: .8rem; padding-right: .8rem; }
+    /* Side-by-side method columns are unreadable on a phone; let them stack. */
+    div[data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+      min-width: 100% !important; flex: 1 1 100% !important;
+    }
   }
 
   .block-container { padding-top: 1.6rem; max-width: 1250px; }
